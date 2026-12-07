@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ทฤษฎีพื้นฐานและสมการคำนวณน้ำท่วม — องค์การบริหารส่วนตำบลหนองปรือ (อบต.หนองปรือ) อ.บางพลี จ.สมุทรปราการ</title>
-  <link rel="stylesheet" href="./css/styles.css?v=20261207np3d" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261207np5" />
   <script type="importmap">
     {
       "imports": {
@@ -25,11 +25,12 @@
     </div>
   </header>
 
-  <nav class="page-nav" aria-label="เมนูหลัก 4 หน้า">
+  <nav class="page-nav" aria-label="เมนูหลัก 5 หน้า">
     <a class="page-nav-link" href="./index.html">1. ภาพรวมพื้นที่ &amp; ICS</a>
     <a class="page-nav-link" href="./rain-flood.html">2. น้ำท่วมจากฝน 12 ชม. (ทีละ 15 นาที)</a>
     <a class="page-nav-link" href="./msl-flood.html">3. น้ำท่วมตามระดับน้ำทะเล (ม.รทก.)</a>
     <a class="page-nav-link active" href="./theory.html">4. ทฤษฎี &amp; สมการคำนวณ</a>
+    <a class="page-nav-link" href="./references.html">5. เอกสารอ้างอิง &amp; งานวิจัย</a>
   </nav>
 
   <details id="data-status-banner" class="status-banner">
@@ -191,6 +192,15 @@
         <div class="theory-note-box">
           <strong>บริบทดินเหนียวเจ้าพระยา ต.หนองปรือ (HSG D):</strong> พื้นที่ อ.บางพลี ตั้งบนดินเหนียวที่ราบลุ่มปากน้ำเจ้าพระยา (กลุ่มดิน <strong>HSG D</strong> ซึมน้ำต่ำมาก) ทำให้ค่า <i>CN</i><sub>II</sub> อยู่ในเกณฑ์สูง (~80–95) โดยทั้ง 3 โซน ม.1, ม.2, ม.3 ใช้ค่าตั้งต้น <strong>89, 87, 90</strong> ตามลำดับ
         </div>
+        <p class="theory-prose"><strong>คำอธิบายกลไกเชิงพฤติกรรม:</strong> ในช่วงต้นพายุ น้ำฝนส่วนหนึ่งถูกกักซึมลงดินเหนียวและแอ่งผิวหน้าเป็น "ค่าสูญเสียเริ่มต้น (<i>I</i><sub>a</sub>)" ก่อน จึงยังไม่มีน้ำหลากทันที แต่เมื่อฝนสะสมเกิน <i>I</i><sub>a</sub> น้ำท่าส่วนเกินจะพุ่งชันตามความชื้นดินสะสม (<i>AMC</i>) — ยิ่งฝนตกต่อเนื่องหลายวันจนเข้าสู่ภาวะดินอิ่มน้ำ (<i>AMC</i> III) หน้าดินแทบไม่ซับน้ำเพิ่ม ทำให้ฝนลูกเดียวกันก่อให้เกิดปริมาณน้ำท่าสูงขึ้นมาก</p>
+        <details class="theory-example-box" open>
+          <summary>ตัวอย่างคำนวณจริง (ม.1 คลองหนองงูเห่า: CN<sub>II</sub> = 89, ฝนพายุ <i>P</i> = 160.1 มม.)</summary>
+          <ul>
+            <li><strong>กรณีภาวะปกติ (<i>AMC</i> II, CN = 89):</strong> <i>S</i> = (25,400 / 89) &minus; 254 = <strong>31.39 มม.</strong> &rarr; <i>I</i><sub>a</sub> = 0.2 &times; 31.39 = <strong>6.28 มม.</strong> &rarr; น้ำท่าสะสม <i>Q</i> = (160.1 &minus; 6.28)<sup>2</sup> / (160.1 + 0.8 &times; 31.39) = <strong>127.75 มม.</strong> (คิดเป็น <strong>79.8%</strong> ของน้ำฝน)</li>
+            <li><strong>กรณีดินอิ่มน้ำ (<i>AMC</i> III):</strong> <i>CN</i><sub>III</sub> = <strong>94.90</strong> &rarr; <i>S</i> = <strong>13.65 มม.</strong>, <i>I</i><sub>a</sub> = <strong>2.73 มม.</strong> &rarr; น้ำท่าสะสม <i>Q</i> = <strong>144.81 มม.</strong> (<strong>90.5%</strong> — เพิ่มขึ้นอีก <strong>+17.06 มม.</strong> จากฝนเท่าเดิม)</li>
+            <li><strong>พฤติกรรมราย 15 นาที (00:00–00:15 น.):</strong> หากฝนช่วงแรกตก 0.4 มม. (&le; <i>I</i><sub>a</sub> 6.28 มม.) จะได้น้ำท่า &Delta;<i>q</i> = <strong>0 มม.</strong> คลองยังไม่ขึ้น จนกว่าฝนสะสมจะทะลุ 6.28 มม.</li>
+          </ul>
+        </details>
       </section>
 
       <!-- ทฤษฎีที่ 2 -->
@@ -231,6 +241,15 @@
         <div class="theory-note-box">
           <strong>เหตุผลที่ใช้ Discrete UH:</strong> พื้นที่ ม.1 (9.6 ตร.กม.), ม.2 (8.4 ตร.กม.), ม.3 (9.8 ตร.กม.) มีความหน่วงต่างกันตามระยะทางและความลาดชัน การทำ Convolution จึงให้กราฟน้ำหลาก <i>Q</i><sub>in</sub>(<i>t</i>) ที่แสดงเวลาหน่วงยอดคลื่น (Peak Lag) จริงบนหน้า 2
         </div>
+        <p class="theory-prose"><strong>คำอธิบายกลไกเชิงพฤติกรรม:</strong> น้ำท่าส่วนเกินจากทุกมุมลุ่มน้ำไม่ได้ไหลมาถึงปากคลองพร้อมกันในวินาทีเดียว แต่ทยอยเดินทางตามความลาดเอียงราบเรียบของ อ.บางพลี (ราว 2.6 ซม. ต่อ 100 ม.) ส่งผลให้มียอดน้ำหลากสูงสุดเกิด <strong>หลัง</strong> ฝนหนักสุดไปแล้วหลายชั่วโมง (Peak Lag) ขณะที่สูตร <i>Rational</i> ใช้ประเมินยอดไหลฉับพลันสำหรับท่อหรือคลองย่อยที่ตอบสนองไว</p>
+        <details class="theory-example-box" open>
+          <summary>ตัวอย่างคำนวณจริง (ม.1 คลองหนองงูเห่า: <i>L</i> = 7,930 ม., <i>S</i> = 0.00026, <i>A</i> = 9.6 ตร.กม.)</summary>
+          <ul>
+            <li><strong>เวลาเดินทางน้ำ (Kirpich):</strong> <i>T</i><sub>c</sub> = 0.0195 &times; 7,930<sup>0.77</sup> &times; 0.00026<sup>&minus;0.385</sup> = <strong>470.7 นาที (7.84 ชม.)</strong></li>
+            <li><strong>รูปร่างกราฟหนึ่งหน่วย (SCS UH, &Delta;<i>t</i> = 0.25 ชม.):</strong> เวลายอดคลื่น <i>T</i><sub>p</sub> = 0.125 + 0.6 &times; 7.84 = <strong>4.83 ชม.</strong>, ฐานกราฟ <i>T</i><sub>b</sub> = 2.67 &times; 4.83 = <strong>12.90 ชม.</strong>, ยอดคลื่นต่อน้ำท่า 1 มม. <i>u</i><sub>p</sub> = 0.208 &times; 9.6 / 4.83 = <strong>0.41 m<sup>3</sup>/s ต่อน้ำท่า 1 มม.</strong></li>
+            <li><strong>เทียบยอดไหลฉับพลัน (Rational, <i>I</i> = 50 มม./ชม., <i>C</i> = 0.68):</strong> <i>Q</i><sub>p</sub> = 0.278 &times; 0.68 &times; 50 &times; 9.6 = <strong>90.74 m<sup>3</sup>/s</strong></li>
+          </ul>
+        </details>
       </section>
     </div>
 
@@ -279,8 +298,17 @@
         </div>
         <ul class="theory-var-list">
           <li><strong><i>Q</i><sub>cap,eff</sub> รวม 3 โซนเริ่มต้น</strong>: ประมาณ <strong>68.62 m<sup>3</sup>/s</strong> (ใน <code>nongprue_parameters.json</code>); หากน้ำหลากเกิน <i>Q</i><sub>cap,eff</sub> ส่วนเกินจะสะสมเป็นปริมาตรท่วมขัง <i>V</i><sub>pond</sub></li>
-          <li><strong>เงื่อนไขตั้งต้น 00:00</strong>: ปรับทั้งภาระน้ำค้างในคลอง (<i>Q</i><sub>init</sub> ทบกับคลอง 8 สาย) และระดับน้ำท่วมตั้งต้น ม.รทก. (<i>d</i><sub>init</sub> = max(0, <i>H</i><sub>init,MSL</sub> − <i>Z</i><sub>ground</sub>))</li>
+          <li><strong>เงื่อนไขตั้งต้น 00:00</strong>: ปรับทั้งภาระน้ำค้างในคลอง (<i>Q</i><sub>init</sub> ทบกับคลอง 8 สาย) และระดับน้ำท่วมตั้งต้น ม.รทก. (<i>d</i><sub>init</sub> = max(0, <i>H</i><sub>init,MSL</sub> &minus; <i>Z</i><sub>ground</sub>))</li>
         </ul>
+        <p class="theory-prose"><strong>คำอธิบายกลไกเชิงพฤติกรรม:</strong> ความสามารถระบายของคลองไม่คงที่ตลอดเวลา เพราะขึ้นกับ 3 ตัวแปรร่วมกัน ได้แก่ ความลึกหน้าตัดจริง, ความขรุขระของวัชพืชและโคลนตม (<i>n</i>), และระดับน้ำท้ายน้ำ (น้ำทะเลหนุนในคลองสำโรง) ที่คอยบีบความลาดชันผิวน้ำให้แบนลง เมื่อแรงดันปลายคลองหายไป น้ำจึงชะลอตัวและล้นตลิ่งสะสมเป็นปริมาตรขังทันที</p>
+        <details class="theory-example-box" open>
+          <summary>ตัวอย่างคำนวณจริง (คลองหนองงูเห่า: <i>b</i> = 7.0 ม., <i>y</i> = 2.6 ม., <i>z</i> = 1.5, <i>S</i><sub>0</sub> = 0.00026 + Mass Balance 15 นาที)</summary>
+          <ul>
+            <li><strong>เรขาคณิตหน้าตัดสี่เหลี่ยมคางหมู:</strong> <i>A</i><sub>c</sub> = (7.0 + 1.5 &times; 2.6) &times; 2.6 = <strong>28.34 ตร.ม.</strong>, ขอบเปียก <i>P</i><sub>w</sub> = 7.0 + 2 &times; 2.6 &times; &radic;(1 + 1.5<sup>2</sup>) = <strong>16.37 ม.</strong>, รัศมีชลศาสตร์ <i>R</i> = 28.34 / 16.37 = <strong>1.73 ม.</strong></li>
+            <li><strong>เทียบผลความสะอาด &amp; น้ำทะเลหนุน:</strong> คลองสะอาด (<i>n</i> = 0.025, <i>S</i><sub>0</sub> = 0.00026) ไหลได้ <i>V</i> = <strong>0.93 m/s</strong>, <i>Q</i> = <strong>26.35 m<sup>3</sup>/s</strong>; แต่เมื่อตื้นเขินมีวัชพืช (<i>n</i> = 0.040) ร่วมกับน้ำทะเลหนุน <strong>+2.2 ม.รทก.</strong> จนความลาดเหลือ <i>S</i><sub>eff</sub> = 0.00017 จะไหลได้เพียง <i>V</i> = <strong>0.47 m/s</strong>, <i>Q</i> = <strong>13.42 m<sup>3</sup>/s</strong> (ความจุหายไปเกือบครึ่ง!)</li>
+            <li><strong>สมดุลมวล 15 นาที (900 วินาที) ทั้ง 3 โซน:</strong> หากมีน้ำค้างคลอง 60% (<i>Q</i><sub>init</sub> = <strong>41.2 m<sup>3</sup>/s</strong>) บวกน้ำท่าฝน <i>Q</i><sub>rain</sub> = <strong>60.0 m<sup>3</sup>/s</strong> (รวม <strong>101.2 m<sup>3</sup>/s</strong>) เทียบความจุ <i>Q</i><sub>cap</sub> = <strong>68.62 m<sup>3</sup>/s</strong> &rarr; เกิดน้ำล้นสะสม = (101.2 &minus; 68.62) &times; 900 = <strong>+29,322 ลบ.ม.</strong> ใน 15 นาที</li>
+          </ul>
+        </details>
       </section>
 
       <!-- ทฤษฎีที่ 4 -->
@@ -337,6 +365,14 @@
             </tr>
           </tbody>
         </table>
+        <p class="theory-prose"><strong>คำอธิบายกลไกเชิงพฤติกรรม:</strong> การวิเคราะห์ D8 + TWI ช่วยชี้ "ร่องน้ำธรรมชาติและแอ่งลุ่มรับน้ำ" ของพื้นที่ก่อนฝนตกจริง โดยโมเดลหน้า 2 กับหน้า 3 ตอบโจทย์น้ำท่วมคนละกลไก — หน้า 2 อ่านความท่วมขังจากฝนไหลหลากเทียบความจุคลอง (<i>Water Balance</i>) ส่วนหน้า 3 เทียบระดับน้ำทะเลหนุน/ท่าเทียบกับความสูงพื้นดินจริงรายจุด (<i>Bathtub</i>)</p>
+        <details class="theory-example-box" open>
+          <summary>ตัวอย่างคำนวณจริง (เปรียบเทียบ Bathtub +2.0 ม.รทก. กับน้ำท่วมรอระบาย ม.3 ซอยอุดมทรัพย์)</summary>
+          <ul>
+            <li><strong>กรณี Bathtub น้ำคลอง/ทะเลหนุน <i>H</i> = +2.00 ม.รทก.:</strong> เส้นทางปั่นจักรยานสกายเลน (+1.20 ม.รทก.) ท่วมลึก max(0, 2.00 &minus; 1.20) = <strong>0.80 ม.</strong>; สำนักงาน อบต.หนองปรือ (+1.89 ม.รทก.) เริ่มเอ่อขัง <strong>0.11 ม.</strong>; วัดหนองปรือ (+5.18 ม.รทก.) พ้นน้ำปลอดภัย <strong>+3.18 ม.</strong></li>
+            <li><strong>กรณีฝนหนักเฉพาะจุด (ซอยอุดมทรัพย์ ม.3) ท่อตัน 40%:</strong> แม้ระดับน้ำคลองรวมยังต่ำกว่า +2.00 ม.รทก. แต่น้ำฝนไหลลงท่อระบายช้ากว่าอัตราฝนตก จึงเกิดน้ำรอระบายท่วมขังเฉพาะผิวถนน <strong>30–50 ซม.</strong> เป็นแอ่งชั่วคราวก่อนระดับคลองล้นจริง</li>
+          </ul>
+        </details>
       </section>
     </div>
 
@@ -371,6 +407,14 @@
           </thead>
           <tbody id="theory-ahp-tbody"></tbody>
         </table>
+        <p class="theory-prose"><strong>คำอธิบายกลไกเชิงพฤติกรรม:</strong> วิธี AHP รวม 7 ปัจจัยที่มาจากสาเหตุต่างกัน (ความต่ำของดิน, ความลาดชัน, ระยะใกล้คลอง, การซึมน้ำ, ความทึบของสิ่งปลูกสร้าง, การสะสมน้ำ และความหนาแน่นชุมชน) ให้เป็นคะแนนเดียว 1–5 เพื่อลำดับความสำคัญว่าพื้นที่ใดต้องลงเครื่องสูบน้ำหรือเปิดจุดอพยพก่อนเมื่อเกิดเหตุ</p>
+        <details class="theory-example-box" open>
+          <summary>ตัวอย่างคำนวณจริง (เทียบจุดเสี่ยงสูงริมคลองควาย ม.2 กับจุดเนินสูงวัดหนองปรือ ม.1)</summary>
+          <ul>
+            <li><strong>จุด A — ชุมชนแอ่งลุ่มริมคลองควาย ม.2 (คะแนนปัจจัย <i>R</i> = [5, 5, 4, 4, 4, 4, 5]):</strong> <i>FSI</i> = 5(0.2541) + 5(0.2209) + 4(0.1681) + 4(0.1383) + 4(0.0856) + 4(0.0725) + 5(0.0605) = <strong>4.54</strong> &rarr; <strong>เสี่ยงสูงมาก (เฝ้าระวังและเตรียมสูบน้ำ/อพยพทันที)</strong></li>
+            <li><strong>จุด B — เนินสูงวัดหนองปรือ ม.1 (+5.18 ม.รทก., คะแนน <i>R</i> = [2, 1, 3, 2, 2, 4, 5]):</strong> <i>FSI</i> = 2(0.2541) + 1(0.2209) + 3(0.1681) + 2(0.1383) + 2(0.0856) + 4(0.0725) + 5(0.0605) = <strong>2.27</strong> &rarr; <strong>เสี่ยงต่ำ (เหมาะเป็นจุดพักพิง/จอดรถชั่วคราว)</strong></li>
+          </ul>
+        </details>
       </section>
 
       <!-- ทฤษฎีที่ 6 -->
@@ -412,6 +456,15 @@
             <tr><td><strong>|PBIAS|</strong> (Percent Bias)</td><td>&lt; 25% (ยิ่งใกล้ 0 ยิ่งแม่นยำ)</td></tr>
           </tbody>
         </table>
+        <p class="theory-prose"><strong>คำอธิบายกลไกเชิงพฤติกรรม:</strong> เส้นโค้ง IDF ใช้แปลง "รอบปีเกิดซ้ำ (Return Period)" เป็นความรุนแรงฝนช่วงสั้นเพื่อใช้ออกแบบระบบระบายน้ำและประเมินความน่าจะเป็นสะสมตลอดอายุโครงสร้าง ส่วนระบบเตือนภัย ICS ใช้ตรรกะ <i>Worst-Signal</i> เพื่อไม่ให้ความท่วมขังด้านใดด้านหนึ่งถูกกลบด้วยค่าเฉลี่ย</p>
+        <details class="theory-example-box" open>
+          <summary>ตัวอย่างคำนวณจริง (IDF รอบปี <i>T</i> = 25 ปี ช่วงฝนสั้น 15 นาที + การตัดสินใจระดับ ICS)</summary>
+          <ul>
+            <li><strong>ความเข้มฝน IDF (<i>T</i> = 25 ปี, <i>t</i> = 15 นาที):</strong> <i>I</i> = 2050 &times; 25<sup>0.18</sup> / (15 + 18)<sup>0.82</sup> = <strong>208.1 มม./ชม.</strong> (ตกลงมาถึง <strong>52.0 มม.</strong> ภายในเวลาเพียง 15 นาที)</li>
+            <li><strong>โอกาสเกิดตลอดอายุโครงสร้าง 30 ปี:</strong> ความน่าจะเป็นรายปี <i>AEP</i> = 1/25 = <strong>4%/ปี</strong> &rarr; โอกาสเจอพายุระดับนี้อย่างน้อย 1 ครั้งใน 30 ปี = 1 &minus; (1 &minus; 0.04)<sup>30</sup> = <strong>70.6%</strong></li>
+            <li><strong>กฎ Worst-Signal (ICS):</strong> หากฝนได้สัญญาณ <i>S</i><sub>rain</sub> = <strong>2</strong> (95 มม.) แต่ระดับน้ำท่า/หนุนได้ <i>S</i><sub>MSL</sub> = <strong>3</strong> (+2.00 ม.รทก.) ระบบจะยึด max(2, 3) = <strong>ระดับ 3 วิกฤต/อพยพ</strong> ทันที และใช้ค่า NSE / R<sup>2</sup> / PBIAS ตรวจเทียบระดับน้ำจริงจากสนามอีกครั้งเมื่อได้ข้อมูลตรวจวัด</li>
+          </ul>
+        </details>
       </section>
     </div>
 

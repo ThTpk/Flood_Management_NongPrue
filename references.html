@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เอกสารอ้างอิง &amp; งานวิจัยที่เกี่ยวข้อง — องค์การบริหารส่วนตำบลหนองปรือ (อบต.หนองปรือ) อ.บางพลี จ.สมุทรปราการ</title>
+  <link rel="stylesheet" href="./css/styles.css?v=20261207np5" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>คลังเอกสารอ้างอิง งานวิจัย และแหล่งข้อมูล GIS — องค์การบริหารส่วนตำบลหนองปรือ (อบต.หนองปรือ)</h1>
+      <div class="subtitle">อ.บางพลี จ.สมุทรปราการ (DOPA 110309 | 27.844 ตร.กม. | ม.1–ม.3) | แยกชัดเจนระหว่างข้อมูลจริงภาคสนาม-ราชการ และค่าพารามิเตอร์สาธิต (Demo)</div>
+    </div>
+    <div class="topbar-right">
+      <div id="ref-count-badge" class="overall-badge" style="background:#0369a1;">กำลังโหลดรายการ...</div>
+    </div>
+  </header>
+
+  <nav class="page-nav" aria-label="เมนูหลัก 5 หน้า">
+    <a class="page-nav-link" href="./index.html">1. ภาพรวมพื้นที่ &amp; ICS</a>
+    <a class="page-nav-link" href="./rain-flood.html">2. น้ำท่วมจากฝน 12 ชม. (ทีละ 15 นาที)</a>
+    <a class="page-nav-link" href="./msl-flood.html">3. น้ำท่วมตามระดับน้ำทะเล (ม.รทก.)</a>
+    <a class="page-nav-link" href="./theory.html">4. ทฤษฎี &amp; สมการคำนวณ</a>
+    <a class="page-nav-link active" href="./references.html">5. เอกสารอ้างอิง &amp; งานวิจัย</a>
+  </nav>
+
+  <details id="data-status-banner" class="status-banner">
+    <summary><strong>หลักความโปร่งใสของโครงการ:</strong> ทุกข้อมูลตัวเลข แผนที่ และสมการบนเว็บทั้ง 5 หน้าสามารถตรวจสอบย้อนกลับไปยังเอกสารต้นทางและไฟล์ JSON ได้ <span class="badge-verified">DOPA 110309 | OSM 267 | Copernicus DEM</span></summary>
+    <div class="status-banner-body">
+      ระบบนี้จัดทำเพื่อสนับสนุนการวิเคราะห์เชิงพื้นที่ การซ้อมแผน และระบบบัญชาการเหตุการณ์ อบต.หนองปรือ อ.บางพลี จ.สมุทรปราการ โดยระบุขอบเขตข้อมูลจริง vs ค่าสาธิตตามวรรณกรรมไว้อย่างชัดเจนเพื่อป้องกันการนำผลจำลองเบื้องต้นไปใช้แทนแบบก่อสร้างหรือการรังวัดระดับ GNSS/RTK จริง
+    </div>
+  </details>
+
+  <main class="ref-page-wrap">
+    <!-- แถบค้นหาและกรอง 5 หมวด -->
+    <section class="ref-filter-bar" aria-label="ค้นหาและกรองเอกสารอ้างอิง">
+      <div class="ref-search-wrap">
+        <label for="ref-search-input" style="font-size:0.8rem;font-weight:700;white-space:nowrap;">🔎 ค้นหา:</label>
+        <input id="ref-search-input" class="ref-search-input" type="search" placeholder="พิมพ์คำค้น เช่น Saaty, SCS-CN, ชลหารพิจิตร, คลองหนองงูเห่า, DOPA, Demo..." />
+      </div>
+      <div class="ref-filter-pills" role="group" aria-label="กรองตามหมวดหมู่">
+        <button type="button" class="ref-cat-btn active" data-ref-cat="all">ทั้งหมด</button>
+        <button type="button" class="ref-cat-btn" data-ref-cat="academic">งานวิจัยวิชาการ</button>
+        <button type="button" class="ref-cat-btn" data-ref-cat="agency">หน่วยงานราชการ &amp; กฎหมาย</button>
+        <button type="button" class="ref-cat-btn" data-ref-cat="gis">ฐานข้อมูล GIS &amp; DEM</button>
+        <button type="button" class="ref-cat-btn" data-ref-cat="transparency">ความโปร่งใส &amp; Demo</button>
+      </div>
+    </section>
+
+    <!-- หมวด 0: ความโปร่งใสของข้อมูล Verified Real Data vs Demo Assumptions -->
+    <section class="theory-card" data-ref-section="transparency" aria-label="ความโปร่งใสของข้อมูลจริงและค่าสาธิต">
+      <h2>
+        <span>ความโปร่งใสของข้อมูล: ข้อมูลจริง 100% (Verified Real Data) vs ค่าสาธิตตามวรรณกรรม (Demo Assumptions)</span>
+        <span class="badge-demo">แนวทางการยกระดับสู่ภาคสนาม (GNSS/RTK)</span>
+      </h2>
+      <div class="table-scroll-x">
+        <table class="gantt-table" style="font-size:0.78rem;">
+          <thead>
+            <tr>
+              <th style="width:22%;">ชุดข้อมูล / องค์ประกอบ</th>
+              <th style="width:39%;">ข้อมูลจริง 100% (Verified Real Data)</th>
+              <th style="width:39%;">สมมติฐานสาธิต (Demo — รอสำรวจ/สอบเทียบจริง)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-ref-search="ขอบเขต ประชากร DOPA 110309 ldd 27.844 ตร.กม.">
+              <td><strong>แนวเขต &amp; ประชากร</strong></td>
+              <td><span class="badge-verified">ข้อมูลจริง</span> GeoThai/boundaries รหัส DOPA <code>110309</code> (72 จุดยอด, พื้นที่ <strong>27.844 ตร.กม.</strong>) &amp; กรมพัฒนาที่ดิน <code>ldd.go.th</code> (3 หมู่บ้าน ม.1–ม.3, 2,163 ครัวเรือน, 3,548 คน)</td>
+              <td>การจัดแบ่งพื้นที่รับน้ำ 3 โซนย่อย (9.6 / 8.4 / 9.8 ตร.กม.) เป็นขอบเขตเชิงอุทกวิทยาเพื่อจำลอง ควรยืนยันแนวแบ่งเขตท่อ/ซอยกับกองช่าง อบต.หนองปรือ</td>
+            </tr>
+            <tr data-ref-search="คลอง ทางน้ำ OSM 267 8 คลอง หน้าตัด Manning">
+              <td><strong>โครงข่ายคลอง 8 สาย</strong></td>
+              <td><span class="badge-verified">ข้อมูลจริง</span> OpenStreetMap Overpass API <strong>267 waterways</strong> + ความยาว <i>L</i> และความลาดชัน <i>S</i> จริงจาก OSM + Copernicus DEM สำหรับ 8 คลองหลัก</td>
+              <td><span class="badge-demo">Demo Cross-Section</span> ขนาดความกว้างก้นคลอง ความลึกตลิ่ง ความลาดเอียงข้าง และค่า <i>n</i> สภาพสะอาด/ตื้นเขิน — ต้องสำรวจหน้าตัดจริง</td>
+            </tr>
+            <tr data-ref-search="DEM ความสูง m MSL Copernicus GLO-90 GNSS RTK">
+              <td><strong>ระดับความสูง (DEM)</strong></td>
+              <td><span class="badge-verified">ข้อมูลจริง</span> <strong>Copernicus DEM GLO-90</strong> กริด 24×25 ภายใน ต.หนองปรือ ช่วง <strong>0.00–10.19 ม.รทก.</strong> (มัธยฐาน 1.30 ม.) พร้อมพิกัดสำคัญ 9 จุด</td>
+              <td>ความละเอียดเชิงราบ ~90 ม. มีความคลาดเคลื่อนแนวดิ่งในเขตเมือง/ซอยแคบ — งานออกแบบคันกั้นน้ำ/ท่อต้องใช้ <strong>GNSS/RTK</strong> หรือกล้องระดับจริง</td>
+            </tr>
+            <tr data-ref-search="ฝน WMO IDF 1702.1 สุวรรณภูมิ ชลหารพิจิตร 100 60">
+              <td><strong>ฝน, น้ำท่า &amp; สถานีสูบน้ำ</strong></td>
+              <td><span class="badge-verified">ข้อมูลจริง</span> สถิติฝน WMO 1991–2020 (เฉลี่ย <strong>1,702.1 มม./ปี</strong>, ก.ย. 335.9 มม.), เกณฑ์ ศภช./TMD, และกำลังสูบสถานีสูบน้ำสุวรรณภูมิ (<strong>100 cms</strong>) / ชลหารพิจิตร 3 (<strong>60 cms</strong>)</td>
+              <td><span class="badge-demo">Demo IDF/CN</span> สมการ Sherman IDF สมุทรปราการ (<code>a=2050, m=0.18, b=18, n=0.82</code>), น้ำหนัก AHP 7 ปัจจัย, และจำนวนเครื่องสูบ/กระสอบทรายตั้งต้นหน้างาน</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:10px 0 4px;font-size:0.84rem;color:#991b1b;">ความเสี่ยง ข้อจำกัด 4 ด้าน &amp; แนวทางยกระดับจาก <code>01_flood_management_framework.md</code></h3>
+      <ul id="ref-risks-list" class="gov-list" style="font-size:0.78rem;line-height:1.5;"></ul>
+    </section>
+
+    <!-- หมวด 1: งานวิจัยวิชาการนานาชาติ & การประยุกต์ในไทย -->
+    <section class="theory-card" data-ref-section="academic" aria-label="งานวิจัยวิชาการนานาชาติและการประยุกต์ในไทย">
+      <h2>
+        <span>หมวด 1 — งานวิจัยวิชาการนานาชาติ &amp; การประยุกต์เชิงวิธีการในพื้นที่ลุ่มต่ำบางพลี</span>
+        <span class="badge-verified">8 เอกสารหลัก</span>
+      </h2>
+      <div class="ref-cards-grid">
+        <article class="ref-item-card" data-ref-search="Saaty 1980 AHP Analytic Hierarchy Process CR RI น้ำหนัก 7 ปัจจัย">
+          <div class="ref-item-head">
+            <span class="ref-item-title">1. Saaty, T. L. (1980) — Analytic Hierarchy Process (AHP)</span>
+            <span class="badge-verified">MCDA Theory</span>
+          </div>
+          <div class="ref-item-citation">Saaty, T. L. (1980). <em>The Analytic Hierarchy Process</em>. McGraw-Hill. กำหนดมาตราส่วนเปรียบเทียบเชิงคู่ (1–9 Scale), ค่าความสอดคล้อง &lambda;<sub>max</sub> และเกณฑ์ Consistency Ratio (<i>CR = CI/RI &lt; 0.10</i>) โดยชุด 7 ปัจจัยของ อบต.หนองปรือ มี <strong>CR = 0.0101</strong></div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <a class="ref-usage-tag" href="./theory.html#sec-ahp">theory.html (#sec-ahp)</a>
+            <span class="ref-usage-tag">ahpRisk.js</span>
+            <span class="ref-usage-tag">nongprue_parameters.json</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="Kazakis Kougias Patsialis 2015 FIGUSED AHP 7 ปัจจัย FSI">
+          <div class="ref-item-head">
+            <span class="ref-item-title">2. Kazakis, Kougias &amp; Patsialis (2015) — กรอบ FIGUSED 7 ปัจจัย</span>
+            <span class="badge-verified">Peer-Reviewed</span>
+          </div>
+          <div class="ref-item-citation">Kazakis, N., Kougias, I., &amp; Patsialis, T. (2015). Assessment of flood hazard areas at a regional scale using an index-based approach and Analytical Hierarchy Process. <em>Science of the Total Environment</em>, 538, 555–563. (ต้นแบบดัชนี FSI จาก Flow accumulation, Rainfall, Geology, Land use, Slope, Elevation, Distance)</div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <a class="ref-usage-tag" href="./index.html">index.html (AHP Layer)</a>
+            <span class="ref-usage-tag">ahpRisk.js</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="Danumah 2016 Geoenvironmental Disasters urban GIS-MCDA">
+          <div class="ref-item-head">
+            <span class="ref-item-title">3. Danumah et al. (2016) — GIS-MCDA เขตเมืองขยายตัวเร็ว</span>
+            <span class="badge-verified">Peer-Reviewed</span>
+          </div>
+          <div class="ref-item-citation">Danumah, J. H., et al. (2016). Flood risk assessment and mapping in Abidjan district using multi-criteria evaluation (AHP) model and geoinformation techniques. <em>Geoenvironmental Disasters</em>, 3(1), 10. ประยุกต์ใช้กับการเพิ่มผิวทึบน้ำในพื้นที่ชานเมืองและเขตอุตสาหกรรม–สนามบิน</div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <a class="ref-usage-tag" href="./index.html">index.html</a>
+            <span class="ref-usage-tag">overland2d.js (LULC/HSG)</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="Vojtek Vojtekova 2019 Water AHP TWI Drainage Density CN">
+          <div class="ref-item-head">
+            <span class="ref-item-title">4. Vojtek &amp; Vojteková (2019) — AHP + TWI + Drainage Density</span>
+            <span class="badge-verified">Peer-Reviewed</span>
+          </div>
+          <div class="ref-item-citation">Vojtek, M., &amp; Vojteková, J. (2019). Flood Susceptibility Mapping on a National Scale in Slovakia Using the Analytical Hierarchy Process. <em>Water</em>, 11(2), 364. ผสาน TWI = ln(<i>A</i><sub>s</sub>/tan&beta;), ความหนาแน่นลำน้ำ <i>D</i><sub>d</sub>, ระยะห่างคลอง และ Curve Number เข้าด้วยกัน</div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <span class="ref-usage-tag">overland2d.js (TWI &amp; Dd)</span>
+            <span class="ref-usage-tag">ahpRisk.js</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="USDA NRCS 1986 TR-55 SCS Curve Number AMC Discrete UH">
+          <div class="ref-item-head">
+            <span class="ref-item-title">5. USDA-NRCS (1986) — TR-55 SCS-CN, AMC &amp; Triangular UH</span>
+            <span class="badge-verified">US Standard</span>
+          </div>
+          <div class="ref-item-citation">USDA Natural Resources Conservation Service (1986). <em>Urban Hydrology for Small Watersheds (Technical Release 55)</em>. สมการ <i>S, I</i><sub>a</sub> = 0.2<i>S</i>, <i>Q</i>, การแปลง <i>CN</i> ตาม <i>AMC I/II/III</i>, Incremental excess &Delta;<i>q</i><sub>k</sub> และกราฟหนึ่งหน่วยน้ำท่าสามเหลี่ยม SCS</div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <a class="ref-usage-tag" href="./rain-flood.html">rain-flood.html</a>
+            <a class="ref-usage-tag" href="./theory.html#sec-scs">theory.html (#sec-scs)</a>
+            <span class="ref-usage-tag">hydrology.js / hyetograph15mModel.js</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="Chow 1959 1988 Manning Kirpich Tc Rational Method Alternating Block Hyetograph">
+          <div class="ref-item-head">
+            <span class="ref-item-title">6. Chow (1959) &amp; Chow, Maidment &amp; Mays (1988) — Open-Channel &amp; Applied Hydrology</span>
+            <span class="badge-verified">Hydrology Textbook</span>
+          </div>
+          <div class="ref-item-citation">Chow, V. T. (1959). <em>Open-Channel Hydraulics</em>; Chow, V. T., Maidment, D. R., &amp; Mays, L. W. (1988). <em>Applied Hydrology</em> (McGraw-Hill). อ้างอิงสมการ Manning, เวลาไหลรวม Kirpich <i>T</i><sub>c</sub>, Rational Method และ Alternating Block Hyetograph</div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <a class="ref-usage-tag" href="./theory.html#sec-hydraulics">theory.html (#sec-hydraulics)</a>
+            <span class="ref-usage-tag">hydrology.js / canalCapacityModel.js</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="EPA SWMM Rossman HEC-HMS HEC-RAS Polder Tide-Locked Tailwater สจล บางพลี">
+          <div class="ref-item-head">
+            <span class="ref-item-title">7. US EPA SWMM (Rossman) &amp; กรอบเชื่อมโยง HEC-HMS → SWMM → HEC-RAS (Polder)</span>
+            <span class="badge-verified">Framework Adaptation</span>
+          </div>
+          <div class="ref-item-citation">Rossman, L. A. (US EPA). <em>Storm Water Management Model (SWMM) User's Manual</em> ร่วมกับแม่แบบวิธีการศึกษา HEC-HMS → EPA SWMM → HEC-RAS 1D/2D (ปรับประยุกต์เชิงวิธีการจากแม่แบบ สจล.) สำหรับบริบท <strong>พื้นที่ปิดล้อมลุ่มต่ำ Polder ชานเมืองกรุงเทพฯ–บางพลี–สมุทรปราการ</strong> และภาวะน้ำทะเลหนุน Tide-Locked Tailwater</div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <span class="ref-usage-tag">drainageModel.js</span>
+            <span class="ref-usage-tag">hyetograph15mModel.js</span>
+            <a class="ref-usage-tag" href="./theory.html#sec-flow">theory.html (#sec-flow)</a>
+          </div>
+        </article>
+
+        <article class="ref-item-card" data-ref-search="Moriasi 2007 NSE R2 PBIAS Calibration Validation">
+          <div class="ref-item-head">
+            <span class="ref-item-title">8. Moriasi et al. (2007) — เกณฑ์ประเมินความแม่นยำการสอบเทียบแบบจำลอง</span>
+            <span class="badge-verified">Calibration Standard</span>
+          </div>
+          <div class="ref-item-citation">Moriasi, D. N., et al. (2007). Model evaluation guidelines for systematic quantification of accuracy in watershed simulations. <em>Transactions of the ASABE</em>, 50(3), 885–900. กำหนดเกณฑ์ยอมรับ <strong>NSE &ge; 0.50</strong>, <strong>R² &ge; 0.60</strong>, <strong>|PBIAS| &lt; 25%</strong></div>
+          <div class="ref-usage-row">
+            <span class="muted" style="font-size:0.7rem;">นำไปใช้จริงใน:</span>
+            <a class="ref-usage-tag" href="./index.html">index.html (แท็บมาตรฐาน)</a>
+            <a class="ref-usage-tag" href="./theory.html#sec-idf-ics">theory.html (#sec-idf-ics)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- หมวด 2: เอกสารราชการ แผนปฏิบัติการ และหน่วยงานอ้างอิงจริง -->
+    <section class="theory-card" data-ref-section="agency" aria-label="เอกสารราชการ แผนปฏิบัติการ และหน่วยงานอ้างอิงจริง">
+      <h2>
+        <span>หมวด 2 — เอกสารราชการ แผนปฏิบัติการ และหน่วยงานอ้างอิงจริง (พื้นที่บางพลี–สมุทรปราการ)</span>
+        <span class="badge-verified">6 กลุ่มหน่วยงาน &amp; สายด่วนจริง</span>
+      </h2>
+      <div class="ref-cards-grid">
+        <article class="ref-item-card is-agency" data-ref-search="อบต.หนองปรือ 2568 แผนเผชิญเหตุ อุดมทรัพย์ คลองควาย ศรัทธาธรรม นายกสุขชาติ กุหลาบพัฒนา 02-300-9590">
+          <div class="ref-item-head">
+            <span class="ref-item-title">1. อบต.หนองปรือ (2568) — แผนเผชิญเหตุอุทกภัย ประจำปีงบประมาณ พ.ศ. 2568</span>
+            <span class="badge-verified">ท้องถิ่น / ปฏิบัติการ</span>
+          </div>
+          <div class="ref-item-citation">กองป้องกันและบรรเทาสาธารณภัย องค์การบริหารส่วนตำบลหนองปรือ อ.บางพลี จ.สมุทรปราการ (โทร. <strong>02-300-9590</strong>) — ระบุจุดเสี่ยงซอยอุดมทรัพย์ (ม.3), บ้านคลองควาย (ม.2), ซอยศรัทธาธรรม, ซอยนายกสุขชาติ, ซอยกุหลาบพัฒนา และ ถ.หนองปรือร่วมใจพัฒนา 8</div>
+          <div class="ref-usage-row">
+            <a class="ref-link-pill" href="https://www.nongpruesao.go.th/upload/20250909111300.pdf" target="_blank" rel="noopener noreferrer">📄 เปิด PDF แผนเผชิญเหตุ 2568</a>
+            <a class="ref-usage-tag" href="./index.html">index.html (ICS &amp; โหมดประชาชน)</a>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-agency" data-ref-search="กรมพัฒนาที่ดิน ldd.go.th ประชากร ครัวเรือน 3548 2163 HSG D ดินเหนียว">
+          <div class="ref-item-head">
+            <span class="ref-item-title">2. กรมพัฒนาที่ดิน (ldd.go.th) — ประชากร ครัวเรือน &amp; กลุ่มดิน HSG D</span>
+            <span class="badge-verified">ข้อมูลพื้นฐานจริง</span>
+          </div>
+          <div class="ref-item-citation">ข้อมูลพื้นฐาน ต.หนองปรือ 3 หมู่บ้าน: ม.1 บ้านคลองหนองงูเห่า (664 ครัวเรือน / 946 คน), ม.2 บ้านคลองควาย (388 ครัวเรือน / 1,183 คน), ม.3 บ้านร่วมใจพัฒนา (1,111 ครัวเรือน / 1,419 คน) รวม <strong>2,163 ครัวเรือน / 3,548 คน</strong> และชุดดินเหนียวเจ้าพระยา (HSG D)</div>
+          <div class="ref-usage-row">
+            <a class="ref-link-pill" href="https://www.ldd.go.th" target="_blank" rel="noopener noreferrer">🔗 ldd.go.th</a>
+            <span class="ref-usage-tag">nongprue_parameters.json</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-agency" data-ref-search="กรมชลประทาน ชลหารพิจิตร สุวรรณภูมิ 100 60 cms คลองด่าน opsmoac rid">
+          <div class="ref-item-head">
+            <span class="ref-item-title">3. กรมชลประทาน (สชป.11 / โครงการชลหารพิจิตร) — สถานีสูบน้ำขนาดใหญ่ปลายทาง</span>
+            <span class="badge-verified">กำลังสูบจริง</span>
+          </div>
+          <div class="ref-item-citation">สถานีสูบน้ำสุวรรณภูมิ (4×25 = <strong>100 ลบ.ม./วินาที</strong>) ปลายคลองระบายน้ำสุวรรณภูมิ และสถานีสูบน้ำชลหารพิจิตร 3 คลองด่าน (4×15 = <strong>60 ลบ.ม./วินาที</strong> ~5.18 ล้าน ลบ.ม./วัน) สำหรับระบายน้ำข้ามระดับน้ำทะเลหนุนอ่าวไทย</div>
+          <div class="ref-usage-row">
+            <a class="ref-link-pill" href="https://water.rid.go.th" target="_blank" rel="noopener noreferrer">🔗 water.rid.go.th</a>
+            <a class="ref-link-pill" href="https://www.opsmoac.go.th" target="_blank" rel="noopener noreferrer">🔗 opsmoac.go.th</a>
+            <span class="ref-usage-tag">canal_capacity_model.json</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-agency" data-ref-search="กรมอุตุนิยมวิทยา TMD WMO 1991 2020 กรุงเทพ บางนา สุวรรณภูมิ 1702.1">
+          <div class="ref-item-head">
+            <span class="ref-item-title">4. กรมอุตุนิยมวิทยา (TMD) &amp; WMO 1991–2020 Climate Normals</span>
+            <span class="badge-verified">สถิติฝนจริง</span>
+          </div>
+          <div class="ref-item-citation">สถิติภูมิอากาศปกติ 1991–2020 (กรุงเทพมหานคร / บางนา–สุวรรณภูมิ สมุทรปราการ): ปริมาณฝนเฉลี่ย <strong>1,702.1 มม./ปี</strong> เดือนฝนสูงสุด กันยายน (<strong>335.9 มม.</strong>) และตุลาคม (288.7 มม.) เดือนแล้งสุด ธันวาคม (11.6 มม.) พร้อมเกณฑ์ฝนรายวัน 5 ระดับ</div>
+          <div class="ref-usage-row">
+            <a class="ref-link-pill" href="https://www.tmd.go.th" target="_blank" rel="noopener noreferrer">🔗 tmd.go.th</a>
+            <span class="ref-usage-tag">drainage_rainfall_tiers.json</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-agency" data-ref-search="ศภช. สสน. thaiwater ปภ. 1784 วัดศรีวารีน้อย พ.ร.บ. 2550 CBS">
+          <div class="ref-item-head">
+            <span class="ref-item-title">5. ศภช. / สสน. (thaiwater.net) &amp; ปภ. (สายด่วน 1784) — กฎหมายและเกณฑ์เตือนภัย</span>
+            <span class="badge-verified">กฎหมาย &amp; EWS</span>
+          </div>
+          <div class="ref-item-citation">พ.ร.บ. ป้องกันและบรรเทาสาธารณภัย พ.ศ. 2550, แผน ปภ.แห่งชาติ พ.ศ. 2564–2570, เกณฑ์ฝนสะสม 24 ชม. (60 / 90 / &gt;150 มม.), การแจ้งเตือน Cell Broadcast (CBS), และข้อมูลระดับน้ำสถานีวัดศรีวารีน้อย</div>
+          <div class="ref-usage-row">
+            <a class="ref-link-pill" href="https://www.thaiwater.net" target="_blank" rel="noopener noreferrer">🔗 thaiwater.net</a>
+            <a class="ref-link-pill" href="https://www.disaster.go.th" target="_blank" rel="noopener noreferrer">🔗 disaster.go.th</a>
+            <span class="ref-usage-tag">ics_system_spec.json</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-agency" data-ref-search="บางพลี ทอท สุวรรณภูมิ MEA 1130 MWA 1125 ทล.34 1586 HDMS รพ.บางพลี 1669">
+          <div class="ref-item-head">
+            <span class="ref-item-title">6. เครือข่ายประสานงานฉุกเฉินพื้นที่ อ.บางพลี จ.สมุทรปราการ</span>
+            <span class="badge-verified">สายด่วนปฏิบัติการ</span>
+          </div>
+          <div class="ref-item-citation">อ.บางพลี (<code>02-337-3489</code>), ทอท.ท่าอากาศยานสุวรรณภูมิ (<code>02-132-1888 / 1722</code>), กฟน. บางพลี (<strong>MEA 1130</strong> / <code>02-769-5200</code>), กปน. (<strong>MWA 1125</strong>), แขวงทางหลวงสมุทรปราการ (<strong>1586</strong> / <code>hdms.doh.go.th</code>) และ รพ.บางพลี (<strong>1669</strong> / <code>02-752-4500</code>)</div>
+          <div class="ref-usage-row">
+            <a class="ref-link-pill" href="https://hdms.doh.go.th" target="_blank" rel="noopener noreferrer">🔗 hdms.doh.go.th</a>
+            <a class="ref-usage-tag" href="./index.html">index.html (แท็บ ICS / ประชาชน)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- หมวด 3: ฐานข้อมูล GIS, DEM และตาราง 8 คลองจริง + 9 พิกัดจริง -->
+    <section class="theory-card" data-ref-section="gis" aria-label="ฐานข้อมูล GIS, DEM และโครงข่ายคลองจริง">
+      <h2>
+        <span>หมวด 3 — ฐานข้อมูล GIS, Copernicus DEM GLO-90 และโครงข่าย 8 คลองจริง ต.หนองปรือ</span>
+        <span class="badge-verified">Live JSON Tables</span>
+      </h2>
+      <div class="ref-cards-grid" style="margin-bottom:10px;">
+        <article class="ref-item-card is-gis" data-ref-search="GeoThai boundaries DOPA 110309 nongprue_boundary.geojson 27.844">
+          <div class="ref-item-head">
+            <span class="ref-item-title">GeoThai / boundaries — แนวเขต ต.หนองปรือ (DOPA 110309)</span>
+            <span class="badge-verified">72 Vertices • 27.844 km²</span>
+          </div>
+          <div class="ref-item-citation">ขอบเขตการปกครองจริง <code>nongprue_boundary.geojson</code> ใช้คำนวณ Point-in-Polygon ตัดขอบ Raster `L.imageOverlay` บนแผนที่ Leaflet ทั้ง 3 หน้า และอ้างอิงสัดส่วนพื้นที่ท่วม</div>
+          <div class="ref-usage-row"><span class="ref-usage-tag">overland2d.js / gisMap.js</span></div>
+        </article>
+
+        <article class="ref-item-card is-gis" data-ref-search="OpenStreetMap Overpass API 267 waterways nongprue_waterways.geojson Basemap Esri OpenTopo">
+          <div class="ref-item-head">
+            <span class="ref-item-title">OpenStreetMap Overpass API (267 Features) &amp; Basemap Tiles</span>
+            <span class="badge-verified">Real Geometry</span>
+          </div>
+          <div class="ref-item-citation">ข้อมูลเส้นทางน้ำจริง <code>nongprue_waterways.geojson</code> (267 features: คลอง, แม่น้ำ, คูระบายน้ำ, บ่อหน่วง) เชื่อมกับแผนที่ฐาน OpenStreetMap, Esri World Imagery และ OpenTopoMap</div>
+          <div class="ref-usage-row">
+            <a class="ref-link-pill" href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">🔗 openstreetmap.org</a>
+            <span class="ref-usage-tag">canalCapacityModel.js</span>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-gis" data-ref-search="Copernicus DEM GLO-90 AWS Open Data TIFF 0.00 10.19 MSL 24x25">
+          <div class="ref-item-head">
+            <span class="ref-item-title">Copernicus DEM GLO-90 (AWS Open Data TIFF)</span>
+            <span class="badge-verified">0.00–10.19 ม.รทก.</span>
+          </div>
+          <div class="ref-item-citation">ไฟล์ต้นทาง <code>Copernicus_DSM_COG_30_N13_00_E100_00_DEM.tif</code> สุ่มกริด 24×25 (<code>nongprue_dem_elevation.json</code>) ใช้คำนวณ 2D D8 Slope, Bathtub m MSL (หน้า 3) และ 3D Terrain Mesh (หน้า 4)</div>
+          <div class="ref-usage-row">
+            <a class="ref-usage-tag" href="./msl-flood.html">msl-flood.html</a>
+            <a class="ref-usage-tag" href="./theory.html#sec-3d-animation">theory.html (3D DEM)</a>
+          </div>
+        </article>
+
+        <article class="ref-item-card is-gis" data-ref-search="พิกัดอ้างอิงจริง 9 จุด สกายเลน อบต.หนองปรือ ราชวินิต วัดหนองปรือ">
+          <div class="ref-item-head">
+            <span class="ref-item-title">ฐานพิกัดอ้างอิงจริง 9 จุด ต.หนองปรือ (Nominatim / ท้องถิ่น)</span>
+            <span class="badge-verified">EPSG:4326</span>
+          </div>
+          <div class="ref-item-citation">ดึงค่าระดับความสูง Copernicus DEM ของจุดสำคัญ (เช่น สกายเลน +1.20 ม., สนง. อบต.หนองปรือ +1.89 ม., รร.ราชวินิตฯ +3.37 ม., วัดหนองปรือ +5.18 ม.) มาตรวจสอบเทียบระดับน้ำในหน้า 1, 3 และ 4</div>
+          <div class="ref-usage-row"><span class="ref-usage-tag">inundationMsl.js / gisMap.js</span></div>
+        </article>
+      </div>
+
+      <h3 style="margin:6px 0 4px;font-size:0.86rem;color:#0c4a6e;">ตารางโครงข่าย 8 คลองหลัก ต.หนองปรือ (โหลดสดจาก <code>canal_capacity_model.json</code>)</h3>
+      <div class="table-scroll-x" style="margin-bottom:12px;">
+        <table class="gantt-table" style="font-size:0.74rem;">
+          <thead>
+            <tr>
+              <th>ลำดับ &amp; ชื่อคลอง / แนวพื้นที่</th>
+              <th>OSM Way IDs</th>
+              <th style="text-align:right;">ความยาว (ม.)</th>
+              <th style="text-align:right;">ลาดชัน (<i>S</i>)</th>
+              <th style="text-align:right;">หัว→ท้าย (ม.รทก.)</th>
+              <th style="text-align:right;">Q<sub>cap</sub> สะอาด/ตื้นเขิน</th>
+            </tr>
+          </thead>
+          <tbody id="ref-canals-tbody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:6px 0 4px;font-size:0.86rem;color:#0c4a6e;">ตารางพิกัดอ้างอิงจริง 9 จุด (โหลดสดจาก <code>nongprue_parameters.json</code> &amp; <code>nongprue_dem_elevation.json</code>)</h3>
+      <div class="table-scroll-x">
+        <table class="gantt-table" style="font-size:0.74rem;">
+          <thead>
+            <tr>
+              <th>สถานที่ / จุดอ้างอิง</th>
+              <th>พิกัด (Lat, Lon)</th>
+              <th style="text-align:right;">ระดับ DEM (ม.รทก.)</th>
+              <th>แหล่งที่มา (Source)</th>
+            </tr>
+          </thead>
+          <tbody id="ref-points-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/referencesApp.js?v=20261207np5"></script>
+</body>
+</html>
