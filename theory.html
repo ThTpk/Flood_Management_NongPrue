@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ทฤษฎีพื้นฐานและสมการคำนวณน้ำท่วม — องค์การบริหารส่วนตำบลหนองปรือ (อบต.หนองปรือ) อ.บางพลี จ.สมุทรปราการ</title>
+  <link rel="stylesheet" href="./css/styles.css?v=20261207np" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>ทฤษฎีพื้นฐาน สมการทางคณิตศาสตร์ และกรอบจำลองน้ำท่วม — องค์การบริหารส่วนตำบลหนองปรือ (อบต.หนองปรือ)</h1>
+      <div class="subtitle">อ.บางพลี จ.สมุทรปราการ (DOPA 110309 | 27.844 ตร.กม. | ม.1–ม.3) | อธิบายสมการที่ใช้งานจริงในโมเดล JavaScript ของเว็บ GIS ทั้ง 3 หน้า</div>
+    </div>
+    <div class="topbar-right">
+      <div class="overall-badge" style="background:#0369a1;">6 โมดูลคำนวณหลัก</div>
+    </div>
+  </header>
+
+  <nav class="page-nav" aria-label="เมนูหลัก 4 หน้า">
+    <a class="page-nav-link" href="./index.html">1. ภาพรวมพื้นที่ &amp; ICS</a>
+    <a class="page-nav-link" href="./rain-flood.html">2. น้ำท่วมจากฝน 12 ชม. (ทีละ 15 นาที)</a>
+    <a class="page-nav-link" href="./msl-flood.html">3. น้ำท่วมตามระดับน้ำทะเล (ม.รทก.)</a>
+    <a class="page-nav-link active" href="./theory.html">4. ทฤษฎี &amp; สมการคำนวณ</a>
+  </nav>
+
+  <details id="data-status-banner" class="status-banner">
+    <summary><strong>ความโปร่งใสทางวิชาการ:</strong> สมการทุกข้อในหน้านี้ตรงกับโค้ดคำนวณจริงใน <code>js/models/*.js</code> ของ อบต.หนองปรือ พร้อมแยกชัดเจนระหว่างค่าภูมิประเทศจริง (DEM/OSM) และพารามิเตอร์ตั้งต้นสาธิต <span class="badge-demo">คลิกดูหมายเหตุ</span></summary>
+    <div class="status-banner-body">
+      ค่าภูมิประเทศอ้างอิง Copernicus DEM GLO-90 (0.00–10.19 ม.รทก.), แนวเขต DOPA 110309 (27.844 ตร.กม.) และคลองจริงจาก OpenStreetMap 267 features ส่วนหน้าตัดคลองสี่เหลี่ยมคางหมู สมการ IDF สมุทรปราการ (`a=2050, m=0.18, b=18, n=0.82`) และน้ำหนัก AHP baseline เป็นค่าสาธิตตามวรรณกรรมเพื่อใช้ฝึกซ้อมและวางแผนจนกว่าจะตรวจวัดหน้างานจริง
+    </div>
+  </details>
+
+  <main class="theory-page-wrap">
+    <!-- สารบัญลัด (Quick Jump Pills) -->
+    <nav class="theory-toc" aria-label="สารบัญหัวข้อทฤษฎี">
+      <span class="theory-toc-label">ข้ามไปยังหัวข้อ:</span>
+      <a class="theory-jump-pill" href="#sec-flow">ห่วงโซ่คำนวณ 6 ขั้น</a>
+      <a class="theory-jump-pill" href="#sec-scs">1. SCS-CN &amp; AMC</a>
+      <a class="theory-jump-pill" href="#sec-uh">2. Kirpich Tc &amp; UH 15 นาที</a>
+      <a class="theory-jump-pill" href="#sec-hydraulics">3. Manning + น้ำหนุน + เก็บกัก</a>
+      <a class="theory-jump-pill" href="#sec-2d-msl">4. D8 / Overbank vs Bathtub ม.รทก.</a>
+      <a class="theory-jump-pill" href="#sec-ahp">5. AHP / FSI 7 ปัจจัย</a>
+      <a class="theory-jump-pill" href="#sec-idf-ics">6. IDF, ICS &amp; Moriasi</a>
+      <a class="theory-jump-pill" href="#sec-calc">ทดลองคำนวณ SCS-CN สด</a>
+      <a class="theory-jump-pill" href="#sec-refs">เอกสารอ้างอิง</a>
+    </nav>
+
+    <!-- แผนภาพห่วงโซ่การคำนวณ (Model Chain Flow SVG) -->
+    <section id="sec-flow" class="theory-card" aria-label="แผนภาพห่วงโซ่การคำนวณ 6 ขั้นตอน">
+      <h2>
+        <span>แผนภาพห่วงโซ่การคำนวณ (Model Chain Flow: ฝน 15 นาที → น้ำท่า → คลอง &amp; น้ำหนุน → แผนที่น้ำท่วม → ICS)</span>
+        <span class="badge-verified">เชื่อมโยงครบทั้ง 3 หน้าเว็บ</span>
+      </h2>
+      <svg class="model-flow-svg" viewBox="0 0 980 124" role="img" aria-label="แผนผังลำดับการคำนวณแบบจำลองน้ำท่วม 6 ขั้น">
+        <defs>
+          <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <polygon points="0 0, 8 3.5, 0 7" fill="#0284c7" />
+          </marker>
+        </defs>
+        <g font-family="Sarabun, sans-serif">
+          <rect x="10" y="18" width="140" height="86" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" />
+          <text x="80" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">1. ฝน 12–24 ชม.</text>
+          <text x="80" y="60" text-anchor="middle" font-size="10.5" fill="#1e293b">Hyetograph 48 ช่วง</text>
+          <text x="80" y="76" text-anchor="middle" font-size="10.5" fill="#1e293b">Sherman IDF (T ปี)</text>
+          <text x="80" y="93" text-anchor="middle" font-size="9.5" fill="#0369a1">หน้า 2 (rain-flood)</text>
+
+          <line x1="150" y1="61" x2="170" y2="61" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+          <rect x="172" y="18" width="142" height="86" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6" />
+          <text x="243" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#164e63">2. น้ำท่า (SCS-CN)</text>
+          <text x="243" y="60" text-anchor="middle" font-size="10.5" fill="#1e293b">ดินเหนียว HSG D (CN 80–95)</text>
+          <text x="243" y="76" text-anchor="middle" font-size="10.5" fill="#1e293b">AMC I/II/III + SuDS</text>
+          <text x="243" y="93" text-anchor="middle" font-size="9.5" fill="#0e7490">Δq_k ราย 15 นาที</text>
+
+          <line x1="314" y1="61" x2="334" y2="61" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+          <rect x="336" y="18" width="144" height="86" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+          <text x="408" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">3. Unit Hydrograph</text>
+          <text x="408" y="60" text-anchor="middle" font-size="10.5" fill="#1e293b">Kirpich T_c &amp; T_p</text>
+          <text x="408" y="76" text-anchor="middle" font-size="10.5" fill="#1e293b">Discrete UH Convolution</text>
+          <text x="408" y="93" text-anchor="middle" font-size="9.5" fill="#1d4ed8">Q_in(t) 3 โซน ม.1–ม.3</text>
+
+          <line x1="480" y1="61" x2="500" y2="61" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+          <rect x="502" y="18" width="146" height="86" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" />
+          <text x="575" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">4. ชลศาสตร์คลอง</text>
+          <text x="575" y="60" text-anchor="middle" font-size="10.5" fill="#1e293b">Manning + สูบน้ำ Polder</text>
+          <text x="575" y="76" text-anchor="middle" font-size="10.5" fill="#1e293b">น้ำหนุน + Routing 15น.</text>
+          <text x="575" y="93" text-anchor="middle" font-size="9.5" fill="#15803d">Q_cap ≈ 68.62 m³/s</text>
+
+          <line x1="648" y1="61" x2="668" y2="61" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+          <rect x="670" y="18" width="146" height="86" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6" />
+          <text x="743" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12">5. น้ำท่วม 2D &amp; MSL</text>
+          <text x="743" y="60" text-anchor="middle" font-size="10.5" fill="#1e293b">D8 + TWI + ล้นคลอง ≤450ม.</text>
+          <text x="743" y="76" text-anchor="middle" font-size="10.5" fill="#1e293b">vs Bathtub ม.รทก. (หน้า 3)</text>
+          <text x="743" y="93" text-anchor="middle" font-size="9.5" fill="#c2410c">DEM 0.00–10.19 ม.รทก.</text>
+
+          <line x1="816" y1="61" x2="836" y2="61" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowBlue)" />
+
+          <rect x="838" y="18" width="132" height="86" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
+          <text x="904" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">6. AHP &amp; ICS 0–3</text>
+          <text x="904" y="60" text-anchor="middle" font-size="10.5" fill="#1e293b">FSI 7 ปัจจัย (CR 0.01)</text>
+          <text x="904" y="76" text-anchor="middle" font-size="10.5" fill="#1e293b">Worst-Signal 4 สัญญาณ</text>
+          <text x="904" y="93" text-anchor="middle" font-size="9.5" fill="#b91c1c">SitRep / CBS / ประชาชน</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- ทฤษฎีที่ 1 & 2 (Grid 2 คอลัมน์) -->
+    <div class="theory-grid-2">
+      <!-- ทฤษฎีที่ 1 -->
+      <section id="sec-scs" class="theory-card">
+        <h2>
+          <span>ทฤษฎีที่ 1: อุทกวิทยาน้ำท่า (SCS-CN, AMC I/II/III &amp; Incremental 15 นาที)</span>
+          <span class="badge-verified">USDA-NRCS TR-55</span>
+        </h2>
+        <div class="citation-line">ใช้งานจริงใน <code>hydrology.js</code> (<code>computeScsCnRunoff</code>, <code>adjustCnForAmc</code>) และ <code>hyetograph15mModel.js</code></div>
+
+        <h3>1.1 สมการกักเก็บผิวดินและน้ำท่าสุทธิ (Cumulative Runoff)</h3>
+        <div class="formula-box">
+          <div class="formula-row">
+            <span class="formula-eq"><i>S</i> = <span class="frac"><span>25,400</span><span><i>CN</i><sub>eff</sub></span></span> − 254 (มม.),</span>
+            <span class="formula-eq"><i>I</i><sub>a</sub> = 0.2 · <i>S</i>,</span>
+            <span class="formula-eq">
+              <i>Q</i> =
+              <span class="frac"><span>(<i>P</i> − <i>I</i><sub>a</sub>)<sup>2</sup></span><span><i>P</i> − <i>I</i><sub>a</sub> + <i>S</i></span></span>
+              (เมื่อ <i>P</i> &gt; <i>I</i><sub>a</sub>; มิฉะนั้น <i>Q</i> = 0)
+            </span>
+          </div>
+        </div>
+
+        <h3>1.2 สมการปรับความชื้นดินเริ่มต้น (Antecedent Moisture Condition: AMC)</h3>
+        <div class="formula-box">
+          <div class="formula-row">
+            <span class="formula-eq"><i>CN</i><sub>I</sub> (ดินแห้ง) = <span class="frac"><span>4.2 · <i>CN</i><sub>II</sub></span><span>10 − 0.058 · <i>CN</i><sub>II</sub></span></span></span>
+            <span class="formula-eq"><i>CN</i><sub>III</sub> (ดินอิ่มน้ำ) = <span class="frac"><span>23 · <i>CN</i><sub>II</sub></span><span>10 + 0.13 · <i>CN</i><sub>II</sub></span></span></span>
+          </div>
+        </div>
+
+        <h3>1.3 วิธี Incremental SCS-CN ราย 15 นาที (หน้า 2)</h3>
+        <div class="formula-box">
+          <div class="formula-row">
+            <span class="formula-eq"><i>P</i><sub>cum</sub>[<i>k</i>] = &Sigma;<sub>j=0..k</sub> <i>p</i>[<i>j</i>],</span>
+            <span class="formula-eq">&Delta;<i>q</i><sub>k</sub> = max(0, <i>Q</i><sub>cum</sub>[<i>k</i>] − <i>Q</i><sub>cum</sub>[<i>k</i> − 1])</span>
+          </div>
+        </div>
+
+        <ul class="theory-var-list">
+          <li><strong><i>CN</i><sub>II</sub></strong>: ดัชนีน้ำท่าสภาพชื้นปกติ (จำกัดช่วง <code>30–99</code> หลังหักมาตรการ SuDS ลดทึบน้ำ)</li>
+          <li><strong><i>S</i>, <i>I</i><sub>a</sub></strong>: ศักยภาพการซึมกักเก็บสูงสุด (มม.) และการสูญเสียเริ่มต้นก่อนเกิดน้ำไหลบ่า (มม.)</li>
+          <li><strong>&Delta;<i>q</i><sub>k</sub></strong>: น้ำท่าส่วนเพิ่มในช่วง 15 นาทีที่ <i>k</i> (มม.) เพื่อใช้ทำ Convolution โดยไม่ละเมิดกฎสมดุลความสูญเสียสะสมของ SCS-CN</li>
+        </ul>
+
+        <div class="theory-note-box">
+          <strong>บริบทดินเหนียวเจ้าพระยา ต.หนองปรือ (HSG D):</strong> พื้นที่ อ.บางพลี ตั้งบนดินเหนียวที่ราบลุ่มปากน้ำเจ้าพระยา (กลุ่มดิน <strong>HSG D</strong> ซึมน้ำต่ำมาก) ทำให้ค่า <i>CN</i><sub>II</sub> อยู่ในเกณฑ์สูง (~80–95) โดยทั้ง 3 โซน ม.1, ม.2, ม.3 ใช้ค่าตั้งต้น <strong>89, 87, 90</strong> ตามลำดับ
+        </div>
+      </section>
+
+      <!-- ทฤษฎีที่ 2 -->
+      <section id="sec-uh" class="theory-card">
+        <h2>
+          <span>ทฤษฎีที่ 2: เวลาไหลถึงจุดรวมน้ำ (Kirpich T<sub>c</sub>), Rational &amp; Discrete SCS UH</span>
+          <span class="badge-verified">Chow et al. (1988)</span>
+        </h2>
+        <div class="citation-line">ใช้งานจริงใน <code>hydrology.js</code> (<code>computeTimeOfConcentration</code>) และ <code>hyetograph15mModel.js</code> (<code>buildZoneUnitHydrograph</code>)</div>
+
+        <h3>2.1 Kirpich Time of Concentration และ Rational Peak Discharge</h3>
+        <div class="formula-box">
+          <div class="formula-row">
+            <span class="formula-eq"><i>T</i><sub>c</sub> = 0.0195 · <i>L</i><sup>0.77</sup> · <i>S</i><sup>−0.385</sup> (นาที),</span>
+            <span class="formula-eq"><i>Q</i><sub>p</sub> = 0.278 · <i>C</i><sub>adj</sub> · <i>I</i> · <i>A</i> (ม<sup>3</sup>/วินาที)</span>
+          </div>
+        </div>
+
+        <h3>2.2 Discrete SCS Triangular Unit Hydrograph (&Delta;<i>t</i> = 0.25 ชม. = 900 วินาที)</h3>
+        <div class="formula-box">
+          <div class="formula-row">
+            <span class="formula-eq"><i>T</i><sub>p</sub> = 0.5 · &Delta;<i>t</i> + 0.6 · (<i>T</i><sub>c</sub>/60) = 0.125 + 0.6 · <i>T</i><sub>c,hr</sub>,</span>
+            <span class="formula-eq"><i>T</i><sub>b</sub> = 2.67 · <i>T</i><sub>p</sub>,</span>
+            <span class="formula-eq"><i>u</i><sub>p</sub> = <span class="frac"><span>0.208 · <i>A</i></span><span><i>T</i><sub>p</sub></span></span></span>
+          </div>
+          <div class="formula-row" style="margin-top:6px;">
+            <span class="formula-eq">ปรับสมดุลมวล: &Sigma;<sub>m=0..M</sub> (<i>u</i><sub>m</sub> · 900) = <i>A</i> · 1,000,</span>
+            <span class="formula-eq"><i>Q</i><sub>rain</sub>[<i>k</i>] = &Sigma;<sub>m=0..min(k,M)</sub> &Delta;<i>q</i><sub>k−m</sub> · <i>u</i><sub>m</sub></span>
+          </div>
+        </div>
+
+        <ul class="theory-var-list">
+          <li><strong><i>L</i>, <i>S</i></strong>: ความยาวเส้นทางการไหล (ม.) และความลาดชันเฉลี่ยของลุ่มน้ำย่อย (ม./ม.)</li>
+          <li><strong><i>C</i><sub>adj</sub>, <i>I</i>, <i>A</i></strong>: สัมประสิทธิ์น้ำท่า Rational (ปรับลดตาม SuDS), ความเข้มฝน (มม./ชม.) และพื้นที่รับน้ำ (ตร.กม.)</li>
+          <li><strong><i>u</i><sub>m</sub></strong>: กราฟหนึ่งหน่วยน้ำท่ารายช่วง 15 นาที (m<sup>3</sup>/s ต่อน้ำท่า 1 มม.) ที่ปรับสเกลสมดุลมวลแล้วเพื่อให้ปริมาตรรวมตรงกับ 1 มม. บนพื้นที่ <i>A</i> ตร.กม. (= <i>A</i> × 1,000 ลบ.ม.)</li>
+        </ul>
+
+        <div class="theory-note-box">
+          <strong>เหตุผลที่ใช้ Discrete UH:</strong> พื้นที่ ม.1 (9.6 ตร.กม.), ม.2 (8.4 ตร.กม.), ม.3 (9.8 ตร.กม.) มีความหน่วงต่างกันตามระยะทางและความลาดชัน การทำ Convolution จึงให้กราฟน้ำหลาก <i>Q</i><sub>in</sub>(<i>t</i>) ที่แสดงเวลาหน่วงยอดคลื่น (Peak Lag) จริงบนหน้า 2
+        </div>
+      </section>
+    </div>
+
+    <!-- ทฤษฎีที่ 3 & 4 -->
+    <div class="theory-grid-2">
+      <!-- ทฤษฎีที่ 3 -->
+      <section id="sec-hydraulics" class="theory-card">
+        <h2>
+          <span>ทฤษฎีที่ 3: ชลศาสตร์ Manning, น้ำทะเลหนุน &amp; Storage-Drainage Routing</span>
+          <span class="badge-verified">Chow (1959) &amp; EPA SWMM</span>
+        </h2>
+        <div class="citation-line">ใช้งานจริงใน <code>hydrology.js</code> (<code>computeTrapezoidalManning</code>), <code>canalCapacityModel.js</code> และ <code>hyetograph15mModel.js</code></div>
+
+        <h3>3.1 สมการ Manning หน้าตัดสี่เหลี่ยมคางหมู + กำลังสูบ Polder</h3>
+        <div class="formula-box">
+          <div class="formula-row">
+            <span class="formula-eq"><i>A</i><sub>eff</sub> = (<i>b</i> + <i>z</i>·<i>y</i>)·<i>y</i> · (1 − 0.8·&alpha;<sub>block</sub>),</span>
+            <span class="formula-eq"><i>R</i> = <span class="frac"><span><i>A</i><sub>eff</sub></span><span><i>b</i> + 2<i>y</i>&radic;(1 + <i>z</i><sup>2</sup>)</span></span></span>
+          </div>
+          <div class="formula-row" style="margin-top:6px;">
+            <span class="formula-eq"><i>V</i> = <span class="frac"><span>1</span><span><i>n</i></span></span> · <i>R</i><sup>2/3</sup> · <i>S</i><sub>eff</sub><sup>1/2</sup>,</span>
+            <span class="formula-eq"><i>Q</i><sub>cap,eff</sub> = <i>A</i><sub>eff</sub> · <i>V</i> + <i>Q</i><sub>pump,active</sub></span>
+          </div>
+        </div>
+
+        <h3>3.2 การลดทอนความลาดชันจากน้ำทะเลหนุน (Tailwater / Tide-Locked)</h3>
+        <div class="formula-box">
+          <div class="formula-row">
+            <span class="formula-eq"><i>S</i><sub>eff</sub> = <i>S</i><sub>0</sub> · clamp(1 − 0.28 · &Delta;<i>H</i><sub>tailwater</sub>, 0.45, 1.15)</span>
+          </div>
+        </div>
+        <div class="theory-note-box">
+          <strong>ภาวะ Tide-Locked ใน อ.บางพลี:</strong> เมื่อระดับน้ำทะเลอ่าวไทย/คลองจระเข้ใหญ่หนุนสูงกว่าน้ำในคลองซอย ต้องปิดประตูระบายน้ำเพื่อกันน้ำเค็ม-น้ำหนุนไหลย้อน (แรงโน้มถ่วงระบายลงสู่ 0) และต้องพึ่งสถานีสูบน้ำปลายทาง เช่น <strong>สถานีสูบน้ำสุวรรณภูมิ (100 ลบ.ม./วิ)</strong> และ <strong>ชลหารพิจิตร 3 (60 ลบ.ม./วิ)</strong> ร่วมกับเครื่องสูบ Polder
+        </div>
+
+        <h3>3.3 สมดุลปริมาตรราย 15 นาที &amp; เงื่อนไขตั้งต้น ณ 00:00</h3>
+        <div class="formula-box">
+          <div class="formula-row">
+            <span class="formula-eq"><i>Q</i><sub>init</sub> = <i>Q</i><sub>cap,eff</sub> · (<span class="frac"><span>% น้ำในคลอง<sub>00:00</sub></span><span>100</span></span>),</span>
+            <span class="formula-eq"><i>W</i><sub>k</sub> = <i>V</i><sub>pond</sub>[<i>k</i>−1] + (<i>Q</i><sub>init</sub> + <i>Q</i><sub>rain</sub>[<i>k</i>]) · 900</span>
+          </div>
+          <div class="formula-row" style="margin-top:6px;">
+            <span class="formula-eq"><i>V</i><sub>pond</sub>[<i>k</i>] = max(0, <i>W</i><sub>k</sub> − <i>Q</i><sub>cap,eff</sub> · 900 − <i>D</i><sub>det,used</sub>),</span>
+            <span class="formula-eq"><i>h</i><sub>total</sub> = <i>h</i><sub>init,MSL</sub> + <i>h</i><sub>rain,2D</sub></span>
+          </div>
+        </div>
+        <ul class="theory-var-list">
+          <li><strong><i>Q</i><sub>cap,eff</sub> รวม 3 โซนเริ่มต้น</strong>: ประมาณ <strong>68.62 m<sup>3</sup>/s</strong> (ใน <code>nongprue_parameters.json</code>); หากน้ำหลากเกิน <i>Q</i><sub>cap,eff</sub> ส่วนเกินจะสะสมเป็นปริมาตรท่วมขัง <i>V</i><sub>pond</sub></li>
+          <li><strong>เงื่อนไขตั้งต้น 00:00</strong>: ปรับทั้งภาระน้ำค้างในคลอง (<i>Q</i><sub>init</sub> ทบกับคลอง 8 สาย) และระดับน้ำท่วมตั้งต้น ม.รทก. (<i>d</i><sub>init</sub> = max(0, <i>H</i><sub>init,MSL</sub> − <i>Z</i><sub>ground</sub>))</li>
+        </ul>
+      </section>
+
+      <!-- ทฤษฎีที่ 4 -->
+      <section id="sec-2d-msl" class="theory-card">
+        <h2>
+          <span>ทฤษฎีที่ 4: ภูมิประเทศ 2D (D8, TWI, Overbank) vs Bathtub ม.รทก.</span>
+          <span class="badge-verified">Copernicus DEM GLO-90</span>
+        </h2>
+        <div class="citation-line">ใช้งานจริงใน <code>overland2d.js</code> (24×25 กริด ≈ 405 ม./เซลล์) และ <code>inundationMsl.js</code></div>
+
+        <h3>4.1 ทิศทางการไหล D8, ดัชนี TWI และน้ำล้นตลิ่งริมคลอง</h3>
+        <div class="formula-box">
+          <div class="formula-row">
+            <span class="formula-eq">Drop<sub>i&rarr;j</sub> = <span class="frac"><span><i>Z</i><sub>i</sub> − <i>Z</i><sub>j</sub></span><span><i>d</i><sub>ij</sub></span></span> (เลือกชันสุด 8 ทิศ),</span>
+            <span class="formula-eq"><i>TWI</i> = ln(<span class="frac"><span><i>A</i><sub>s</sub></span><span>tan &beta;</span></span>)</span>
+          </div>
+          <div class="formula-row" style="margin-top:6px;">
+            <span class="formula-eq"><i>d</i><sub>cell</sub> = <i>d</i><sub>overland</sub>(<i>V</i><sub>accum</sub>, slope) + <i>d</i><sub>overbank</sub> (เมื่อคลอง <i>L</i><sub>R</sub> &gt; 1.0 และระยะ &le; 450 ม.)</span>
+          </div>
+        </div>
+
+        <h3>4.2 แบบจำลองระดับน้ำทะเล Bathtub Flood Surface (หน้า 3: <code>msl-flood.html</code>)</h3>
+        <div class="formula-box">
+          <div class="formula-row">
+            <span class="formula-eq"><i>Depth</i><sub>MSL</sub> = max(0, <i>H</i><sub>flood</sub> − <i>Z</i><sub>ground</sub>)</span>
+            <span class="formula-eq">(<i>Z</i><sub>ground</sub> ใน ต.หนองปรือ: 0.00–10.19 ม.รทก.)</span>
+          </div>
+        </div>
+
+        <h3>4.3 เปรียบเทียบความแตกต่างระหว่างหน้า 2 (ฝน 2D) กับหน้า 3 (Bathtub ม.รทก.)</h3>
+        <table class="gantt-table" style="margin-top:4px;">
+          <thead>
+            <tr>
+              <th style="width:26%;">มิติเปรียบเทียบ</th>
+              <th style="width:37%;">หน้า 2: แบบจำลองฝน 2D (<code>rain-flood.html</code>)</th>
+              <th style="width:37%;">หน้า 3: Bathtub ม.รทก. (<code>msl-flood.html</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>กลไกหลัก</strong></td>
+              <td>ปริมาณฝน 12 ชม. → น้ำท่า SCS-CN → ไหลตาม D8 + คลอง 8 สายล้นตลิ่ง + ปั๊ม/SuDS</td>
+              <td>เปรียบเทียบระดับน้ำอ้างอิง <i>H</i><sub>flood</sub> (0.0–6.0 ม.รทก.) กับพื้นดิน DEM โดยตรง</td>
+            </tr>
+            <tr>
+              <td><strong>จุดเด่นการใช้งาน</strong></td>
+              <td>จำลองท่ออุดตัน น้ำขังเฉพาะซอยเมื่อฝนหนักสั้นๆ และดูคลื่นน้ำขึ้น–ลดทุก 15 นาที</td>
+              <td>ตรวจความสูงปลอดภัยของศูนย์พักพิง/สนง. อบต. (+1.89 ม.) และพื้นที่ลุ่มหากไร้คันกั้น Polder</td>
+            </tr>
+            <tr>
+              <td><strong>ข้อจำกัดสำคัญ</strong></td>
+              <td>ขนาดกริด ~405 ม. และหน้าตัดคลองยังเป็นค่าสาธิต (Demo Cross-Section)</td>
+              <td>ไม่รวมผลของท่อระบายน้ำหรือแรงต้านจากคันกั้นสนามบินสุวรรณภูมิ (+3.5–3.7 ม.รทก.)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- ทฤษฎีที่ 5 & 6 -->
+    <div class="theory-grid-2">
+      <!-- ทฤษฎีที่ 5 -->
+      <section id="sec-ahp" class="theory-card">
+        <h2>
+          <span>ทฤษฎีที่ 5: GIS-MCDA / AHP &amp; ดัชนีเสี่ยงน้ำท่วม FSI 7 ปัจจัย</span>
+          <span class="badge-demo">Demo Baseline (CR = 0.0101)</span>
+        </h2>
+        <div class="citation-line">ใช้งานจริงใน <code>ahpRisk.js</code> (<code>computeAhpFloodRisk</code>) ร่วมกับค่าจาก <code>nongprue_parameters.json</code></div>
+
+        <div class="formula-box">
+          <div class="formula-row">
+            <span class="formula-eq"><i>CI</i> = <span class="frac"><span>&lambda;<sub>max</sub> − <i>n</i></span><span><i>n</i> − 1</span></span>,</span>
+            <span class="formula-eq"><i>CR</i> = <span class="frac"><span><i>CI</i></span><span><i>RI</i></span></span> &lt; 0.10 (<i>RI</i><sub>7</sub> = 1.32),</span>
+            <span class="formula-eq"><i>FSI</i> = &Sigma;<sub>i=1..7</sub> (<i>w</i><sub>i</sub> · <i>R</i><sub>i</sub>) + &Delta;<sub>hyd</sub> + &Delta;<sub>canal</sub></span>
+          </div>
+        </div>
+        <div class="citation-line" id="ahp-consistency-line" style="margin-bottom:6px;">
+          ค่าความสอดคล้องจากข้อมูลจริง: &lambda;<sub>max</sub> = 7.07982 | CI = 0.0133 | RI = 1.32 | <strong>CR = 0.01008 (&lt; 0.10)</strong>
+        </div>
+
+        <table class="gantt-table">
+          <thead>
+            <tr>
+              <th>ลำดับ &amp; ปัจจัย AHP (7 ปัจจัย)</th>
+              <th style="text-align:right;">น้ำหนัก (<i>w</i><sub>i</sub>)</th>
+              <th style="text-align:right;">สัดส่วน (%)</th>
+            </tr>
+          </thead>
+          <tbody id="theory-ahp-tbody"></tbody>
+        </table>
+      </section>
+
+      <!-- ทฤษฎีที่ 6 -->
+      <section id="sec-idf-ics" class="theory-card">
+        <h2>
+          <span>ทฤษฎีที่ 6: Sherman IDF, AEP = 1/T, Worst-Signal ICS &amp; Moriasi</span>
+          <span class="badge-demo">IDF Demo สมุทรปราการ</span>
+        </h2>
+        <div class="citation-line">ใช้งานจริงใน <code>hydrology.js</code> และ <code>icsEscalation.js</code> (<code>nongprue_ics_ops_state_v1</code>)</div>
+
+        <h3>6.1 สมการ Sherman IDF และความน่าจะเป็นรายปี AEP</h3>
+        <div class="formula-box">
+          <div class="formula-row">
+            <span class="formula-eq"><i>I</i> = <span class="frac"><span><i>a</i> · <i>T</i><sup>m</sup></span><span>(<i>t</i><sub>min</sub> + <i>b</i>)<sup>n</sup></span></span> (<i>a</i>=2050, <i>m</i>=0.18, <i>b</i>=18, <i>n</i>=0.82),</span>
+            <span class="formula-eq"><i>AEP</i> = <span class="frac"><span>1</span><span><i>T</i></span></span></span>
+          </div>
+        </div>
+        <div class="citation-line">หมายเหตุ: รอบปี <i>T</i> = 25 ปี มี <i>AEP</i> = 4%/ปี ในทุกๆ ปี ไม่ได้หมายความว่าจะเกิด 25 ปีต่อครั้ง</div>
+
+        <h3>6.2 การยกระดับบัญชาการ Worst-Signal Escalation (ICS ระดับ 0–3)</h3>
+        <div class="formula-box">
+          <div class="formula-row">
+            <span class="formula-eq">ICS Level = max(<i>S</i><sub>rain</sub>, <i>S</i><sub>canal L_R</sub>, <i>S</i><sub>tide &amp; downstream</sub>, <i>S</i><sub>MSL</sub>) &isin; {0, 1, 2, 3}</span>
+          </div>
+        </div>
+        <ul class="theory-var-list">
+          <li><strong><i>S</i><sub>rain</sub> (ฝน 24 ชม.)</strong>: &lt;60 (0), 60–89.9 (1), 90–150 (2), &gt;150 มม. (3)</li>
+          <li><strong><i>S</i><sub>canal</sub> (ภาระคลอง 8 สาย)</strong>: L<sub>R</sub> &lt;0.80 (0), 0.80–0.99 (1), คลองหลัก &ge;1.00 (2), คลองหลัก &ge;1.50 (3)</li>
+          <li><strong><i>S</i><sub>tide</sub> (น้ำทะเลหนุน/ชลหารพิจิตร)</strong>: ระดับ 0–3 จากการประสานงาน ปตร. และสถานีสูบน้ำ</li>
+          <li><strong><i>S</i><sub>MSL</sub> (ระดับน้ำอ้างอิง ม.รทก.)</strong>: &lt;+1.00 (0), +1.00–1.49 (1), +1.50–1.99 (2), &ge;+2.00 ม. (3; เตือนย้าย กอปภ. เมื่อใกล้ +1.89 ม.)</li>
+        </ul>
+
+        <h3>6.3 เกณฑ์สอบเทียบภาคสนาม (Moriasi et al., 2007)</h3>
+        <table class="gantt-table" style="margin-top:4px;">
+          <thead><tr><th>ตัวชี้วัดสอบเทียบ</th><th>เกณฑ์ยอมรับมาตรฐาน</th></tr></thead>
+          <tbody id="theory-cal-tbody">
+            <tr><td><strong>NSE</strong> (Nash-Sutcliffe Efficiency)</td><td>&ge; 0.50 (ดีมากเมื่อ &gt; 0.75)</td></tr>
+            <tr><td><strong>R<sup>2</sup></strong> (Coefficient of Determination)</td><td>&ge; 0.60</td></tr>
+            <tr><td><strong>|PBIAS|</strong> (Percent Bias)</td><td>&lt; 25% (ยิ่งใกล้ 0 ยิ่งแม่นยำ)</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- กล่องทดลองคำนวณเร็ว SCS-CN + Quick Action Links -->
+    <section id="sec-calc" class="theory-card" aria-label="กล่องทดลองคำนวณ SCS-CN แบบโต้ตอบ">
+      <h2>
+        <span>ทดลองคำนวณเร็ว (Interactive Micro-Calculator): SCS-CN, AMC &amp; น้ำท่าจริง (ใช้ฟังก์ชันเดียวกับหน้า 2)</span>
+        <span class="badge-verified">Live JS Engine</span>
+      </h2>
+      <div class="theory-calc-grid">
+        <div class="theory-calc-controls">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;">
+              <label for="calc-cn">ค่า CN (AMC II):</label>
+              <strong id="calc-cn-val" style="color:#0369a1;">89 (ม.1 คลองหนองงูเห่า)</strong>
+            </div>
+            <input id="calc-cn" type="range" min="60" max="95" step="1" value="89" style="width:100%;" />
+            <div class="preset-row" style="margin:4px 0 0;">
+              <button class="preset-btn active-preset" data-calc-cn="89" type="button">ม.1 (CN 89)</button>
+              <button class="preset-btn" data-calc-cn="87" type="button">ม.2 (CN 87)</button>
+              <button class="preset-btn" data-calc-cn="90" type="button">ม.3 (CN 90)</button>
+              <button class="preset-btn" data-calc-cn="80" type="button">ลุ่มน้ำเปิด (CN 80)</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;">
+              <label for="calc-rain">ปริมาณฝนสะสม P (มม.):</label>
+              <strong id="calc-rain-val" style="color:#0369a1;">160.1 มม.</strong>
+            </div>
+            <input id="calc-rain" type="range" min="10" max="300" step="0.5" value="160.1" style="width:100%;" />
+            <div class="preset-row" style="margin:4px 0 0;">
+              <button class="preset-btn" data-calc-rain="53.4" type="button">53.4 มม.</button>
+              <button class="preset-btn" data-calc-rain="115.5" type="button">115.5 มม.</button>
+              <button class="preset-btn active-preset" data-calc-rain="160.1" type="button">160.1 มม.</button>
+              <button class="preset-btn" data-calc-rain="226.0" type="button">226.0 มม.</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <label for="calc-amc" style="font-size:0.76rem;font-weight:700;">ความชื้นดิน (AMC)</label>
+              <select id="calc-amc" style="width:100%;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;font-size:0.78rem;">
+                <option value="AMC_I">AMC I — ดินแห้ง</option>
+                <option value="AMC_II" selected>AMC II — ชื้นปกติ</option>
+                <option value="AMC_III">AMC III — ดินอิ่มน้ำ</option>
+              </select>
+            </div>
+            <div>
+              <label for="calc-suds" style="font-size:0.76rem;font-weight:700;">ลดด้วย SuDS: <strong id="calc-suds-val">-0 CN</strong></label>
+              <input id="calc-suds" type="range" min="0" max="12" step="1" value="0" style="width:100%;" />
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+            <a class="preset-btn" href="./rain-flood.html" style="text-decoration:none;background:#e0f2fe;border-color:#0284c7;color:#0c4a6e;">🌧️ ลองจำลองฝน 12 ชม. ในหน้า 2 →</a>
+            <a class="preset-btn" href="./msl-flood.html" style="text-decoration:none;background:#eff6ff;border-color:#2563eb;color:#1e3a8a;">🌊 ทดสอบระดับน้ำ ม.รทก. ในหน้า 3 →</a>
+          </div>
+        </div>
+
+        <div class="theory-calc-outputs">
+          <div class="theory-calc-kpi">
+            <div class="theory-calc-kpi-lbl">ค่า CN ประสิทธิผล (CN<sub>eff</sub>)</div>
+            <div class="theory-calc-kpi-val" id="out-cn-eff">89.0</div>
+            <div class="theory-calc-kpi-sub" id="out-cn-note">ปรับจาก CN_II ตามความชื้นดิน AMC</div>
+          </div>
+          <div class="theory-calc-kpi">
+            <div class="theory-calc-kpi-lbl">ศักยภาพกักเก็บ S &amp; สูญเสียเริ่มต้น I<sub>a</sub></div>
+            <div class="theory-calc-kpi-val" id="out-s-ia">S = 31.4 มม.</div>
+            <div class="theory-calc-kpi-sub" id="out-ia-sub">I_a = 0.2S = 6.3 มม.</div>
+          </div>
+          <div class="theory-calc-kpi" style="border-left-color:#1d4ed8;">
+            <div class="theory-calc-kpi-lbl">ความลึกน้ำท่าสุทธิ Q (มม.)</div>
+            <div class="theory-calc-kpi-val" id="out-q-mm" style="color:#1d4ed8;">127.6 มม.</div>
+            <div class="theory-calc-kpi-sub" id="out-q-ratio">สัดส่วนเป็นน้ำท่า 79.7% ของฝน</div>
+          </div>
+          <div class="theory-calc-kpi" style="border-left-color:#16a34a;">
+            <div class="theory-calc-kpi-lbl">ปริมาตรน้ำท่าทั่ว อบต.หนองปรือ (27.844 ตร.กม.)</div>
+            <div class="theory-calc-kpi-val" id="out-vol-m3" style="color:#15803d;">3.55 ล้าน ลบ.ม.</div>
+            <div class="theory-calc-kpi-sub" id="out-drain-hint">เทียบกำลังสูบ 68.6 m³/s ≈ 14.4 ชม.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- รายการเอกสารอ้างอิงวิชาการและราชการ -->
+    <section id="sec-refs" class="theory-card" aria-label="เอกสารอ้างอิงทางวิชาการและราชการ">
+      <h2>
+        <span>รายการเอกสารอ้างอิงทางวิชาการและหน่วยงานราชการ (References)</span>
+        <span class="badge-verified">อบต.หนองปรือ / กรมชลประทาน / สากล</span>
+      </h2>
+      <ol id="theory-refs-list" class="gov-list" style="font-size:0.78rem;line-height:1.55;"></ol>
+    </section>
+  </main>
+
+  <script type="module" src="./js/theoryApp.js?v=20261207np"></script>
+</body>
+</html>
