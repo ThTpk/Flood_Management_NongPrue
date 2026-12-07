@@ -6,6 +6,7 @@
 
 import { loadJson } from './models/dataLoader.js?v=20261207np';
 import { computeScsCnRunoff } from './models/hydrology.js?v=20261207np';
+import { mountTheory3dStage } from './ui/theory3dStage.js?v=20261207np';
 
 const FALLBACK_AHP_FACTORS = [
   { name_th: 'ระยะห่างจากลำน้ำ/คลอง', weight: 0.2541 },
@@ -146,12 +147,26 @@ function initMicroCalculator() {
 
 async function initTheoryApp() {
   initMicroCalculator();
+  let params = null;
+  let demData = null;
   try {
-    const params = await loadJson('./data/nongprue_parameters.json');
+    [params, demData] = await Promise.all([
+      loadJson('./data/nongprue_parameters.json'),
+      loadJson('./data/nongprue_dem_elevation.json')
+    ]);
     renderAhpAndRefs(params);
   } catch (err) {
     console.warn('Fallback theory params used:', err);
     renderAhpAndRefs(null);
+  }
+
+  const stageEl = document.getElementById('sec-3d-animation');
+  if (stageEl) {
+    await mountTheory3dStage({
+      containerEl: stageEl,
+      demData,
+      nongprueParams: params
+    });
   }
 }
 

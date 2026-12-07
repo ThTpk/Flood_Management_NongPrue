@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ทฤษฎีพื้นฐานและสมการคำนวณน้ำท่วม — องค์การบริหารส่วนตำบลหนองปรือ (อบต.หนองปรือ) อ.บางพลี จ.สมุทรปราการ</title>
   <link rel="stylesheet" href="./css/styles.css?v=20261207np" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -36,6 +44,7 @@
     <nav class="theory-toc" aria-label="สารบัญหัวข้อทฤษฎี">
       <span class="theory-toc-label">ข้ามไปยังหัวข้อ:</span>
       <a class="theory-jump-pill" href="#sec-flow">ห่วงโซ่คำนวณ 6 ขั้น</a>
+      <a class="theory-jump-pill" href="#sec-3d-animation">ภาพเคลื่อนไหว 3D (Three.js)</a>
       <a class="theory-jump-pill" href="#sec-scs">1. SCS-CN &amp; AMC</a>
       <a class="theory-jump-pill" href="#sec-uh">2. Kirpich Tc &amp; UH 15 นาที</a>
       <a class="theory-jump-pill" href="#sec-hydraulics">3. Manning + น้ำหนุน + เก็บกัก</a>
@@ -106,6 +115,32 @@
           <text x="904" y="93" text-anchor="middle" font-size="9.5" fill="#b91c1c">SitRep / CBS / ประชาชน</text>
         </g>
       </svg>
+    </section>
+
+    <!-- ภาพเคลื่อนไหว 3D Interactive Simulation (Three.js) -->
+    <section id="sec-3d-animation" class="theory-card" aria-label="แบบจำลองภาพเคลื่อนไหว 3 มิติด้วย Three.js">
+      <h2>
+        <span>ภาพเคลื่อนไหว 3 มิติเชิงกลไก (3D Interactive Simulation — Three.js หมุน/ซูมกล้อง 360°)</span>
+        <span class="badge-demo">สาธิตเชิงภาพ 3D (Illustrative 3D Simulation)</span>
+      </h2>
+
+      <div class="three-toolbar">
+        <div class="three-scene-tabs" role="tablist" aria-label="เลือกฉากจำลอง 3 มิติ">
+          <button type="button" class="three-scene-btn active" data-3d-scene="rain_d8">1. น้ำฝน (SCS-CN) → D8 2D</button>
+          <button type="button" class="three-scene-btn" data-3d-scene="canal_tide">2. คลอง (Manning) + น้ำหนุน + สูบน้ำ</button>
+          <button type="button" class="three-scene-btn" data-3d-scene="bathtub_msl">3. Bathtub ม.รทก. (3D DEM)</button>
+          <button type="button" class="three-scene-btn" data-3d-scene="ahp_stack">4. GIS-MCDA / AHP 7 ชั้น</button>
+        </div>
+        <div class="three-cam-actions">
+          <button id="btn-3d-play" type="button" class="preset-btn">⏸ หยุด</button>
+          <button id="btn-3d-reset-cam" type="button" class="preset-btn">↺ รีเซ็ตมุมกล้อง</button>
+          <span class="muted" style="font-size:0.71rem;">ลากซ้ายหมุน 360° • เลื่อนลูกกลิ้งซูม</span>
+        </div>
+      </div>
+
+      <div id="threejs-scene-controls" class="three-controls-bar"></div>
+      <div id="threejs-canvas-wrap" class="threejs-canvas-wrap">กำลังโหลดฉากจำลอง 3 มิติ...</div>
+      <div id="threejs-scene-caption" class="theory-note-box"></div>
     </section>
 
     <!-- ทฤษฎีที่ 1 & 2 (Grid 2 คอลัมน์) -->

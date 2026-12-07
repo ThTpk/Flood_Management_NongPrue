@@ -2067,3 +2067,117 @@ body.citizen-mode .workspace {
     grid-template-columns: 1fr;
   }
 }
+
+/* Three.js Interactive 3D Stage (theory.html) */
+.three-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.three-scene-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.three-scene-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.three-scene-btn:hover {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+}
+
+.three-scene-btn.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0369a1;
+}
+
+.three-cam-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.three-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 7px 10px;
+  margin-bottom: 8px;
+  font-size: 0.77rem;
+}
+
+.three-ctrl-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.three-ctrl-item input[type="range"] {
+  width: 135px;
+}
+
+.three-live-stat {
+  margin-left: auto;
+  font-size: 0.76rem;
+  color: #0369a1;
+  font-weight: 600;
+}
+
+.threejs-canvas-wrap {
+  width: 100%;
+  height: 440px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+  background: #0b172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+
+.threejs-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.theory-webgl-fallback {
+  padding: 20px;
+  text-align: center;
+  color: #fef3c7;
+  max-width: 560px;
+}
+
+@media (max-width: 760px) {
+  .threejs-canvas-wrap {
+    height: 340px;
+  }
+  .three-live-stat {
+    margin-left: 0;
+  }
+}
