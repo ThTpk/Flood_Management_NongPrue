@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ข้อมูลพื้นฐานการรับมือน้ำท่วม — องค์การบริหารส่วนตำบลหนองปรือ (อบต.หนองปรือ) อ.บางพลี จ.สมุทรปราการ</title>
+  <link rel="stylesheet" href="./css/styles.css?v=20261207np6p" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>ข้อมูลพื้นฐานและการเตรียมพร้อมรับมือน้ำท่วม — องค์การบริหารส่วนตำบลหนองปรือ (อบต.หนองปรือ)</h1>
+      <div class="subtitle">อ.บางพลี จ.สมุทรปราการ (DOPA 110309 | 27.844 ตร.กม. | ม.1–ม.3) | อ้างอิงแผนเผชิญเหตุ อบต.หนองปรือ พ.ศ. 2568, ThaiWater, กรมอุทกศาสตร์, MEA 1130 &amp; MWA 1125</div>
+    </div>
+    <div class="topbar-right">
+      <div id="fr-summary-badge" class="overall-badge" style="background:#0369a1;">กำลังโหลดข้อมูล...</div>
+    </div>
+  </header>
+
+  <nav class="page-nav" aria-label="เมนูหลัก 6 หน้า">
+    <a class="page-nav-link" href="./index.html">1. ภาพรวมพื้นที่ &amp; ICS</a>
+    <a class="page-nav-link" href="./rain-flood.html">2. น้ำท่วมจากฝน 12 ชม. (ทีละ 15 นาที)</a>
+    <a class="page-nav-link" href="./msl-flood.html">3. น้ำท่วมตามระดับน้ำทะเล (ม.รทก.)</a>
+    <a class="page-nav-link" href="./theory.html">4. ทฤษฎี &amp; สมการคำนวณ</a>
+    <a class="page-nav-link" href="./references.html">5. เอกสารอ้างอิง &amp; งานวิจัย</a>
+    <a class="page-nav-link active" href="./flood-response.html">6. ข้อมูลรับมือน้ำท่วม</a>
+  </nav>
+
+  <details id="data-status-banner" class="status-banner">
+    <summary><strong>ขอบเขตข้อมูลภาคสนาม (แผนเผชิญเหตุ 2568 &amp; API ทางการ):</strong> แยกชัดเจนระหว่างข้อมูลจริงที่ตรวจยืนยันแล้ว กับจุดที่ยังต้องสำรวจ/รับรองหน้างาน <span class="badge-demo">รอตรวจรับรองจุดพักพิงและจุดวัดในคลองย่อย</span></summary>
+    <div class="status-banner-body">
+      1) ภายในเขต ต.หนองปรือ <strong>ยังไม่มีสถานีโทรมาตรวัดระดับน้ำของ อบต.</strong> (ตามบัญชีหน้า 25 แผนเผชิญเหตุ 2568) จึงใช้อ้างอิงจากสถานีรอบข้าง (<code>BKK017</code> วัดศรีวารีน้อย, <code>FW.LKB.01</code>, <code>GLF001</code> ป้อมพระจุลฯ, <code>48429 VTBS</code> สุวรรณภูมิ) • 2) ค่าความสูงจากดาวเทียมบนตัวอาคาร (DSM เช่น วัดหนองปรือ +5.18 ม. หรือ รร.ราชวินิตฯ +3.37 ม.) เป็นยอดหลังคา ไม่ใช่ระดับพื้นถนนรอบข้าง (+1.34 ถึง +1.59 ม.รทก.) ทุกศูนย์พักพิงจึงติดสถานะ <strong>รอตรวจรับรองหน้างานโดย กอปภ.อบต.หนองปรือ</strong>
+    </div>
+  </details>
+
+  <main class="fr-page-wrap">
+    <!-- แถบค้นหาและปุ่มกรองเร็ว 6 หมวด -->
+    <section class="ref-filter-bar" aria-label="กรองข้อมูลรับมือน้ำท่วม">
+      <div class="ref-search-wrap">
+        <label for="fr-search-input" style="font-size:0.8rem;font-weight:700;white-space:nowrap;">🔎 ค้นหา:</label>
+        <input id="fr-search-input" class="ref-search-input" type="search" placeholder="พิมพ์คำค้น เช่น BKK017, ร.ส.ท., ซอยอุดมทรัพย์, 88600, 1130, วัดหนองปรือ..." />
+      </div>
+      <div class="ref-filter-pills" role="group" aria-label="กรองหมวดข้อมูลรับมือน้ำท่วม">
+        <button type="button" class="ref-cat-btn active" data-fr-cat="all">ทั้งหมด</button>
+        <button type="button" class="ref-cat-btn" data-fr-cat="telemetry">ตรวจวัด &amp; น้ำหนุน</button>
+        <button type="button" class="ref-cat-btn" data-fr-cat="citizen">ประชาชน (ก่อน-ระหว่าง-หลัง)</button>
+        <button type="button" class="ref-cat-btn" data-fr-cat="shelters">ศูนย์พักพิง &amp; เครื่องสูบ</button>
+        <button type="button" class="ref-cat-btn" data-fr-cat="relief">เยียวยา &amp; ถนน</button>
+        <button type="button" class="ref-cat-btn" data-fr-cat="hotlines">สายด่วน</button>
+      </div>
+    </section>
+
+    <!-- ส่วนที่ 1: แถบเตือนภัย สถานีตรวจวัด เครื่องมือแปลง ร.ส.ท. ↔ ม.รทก. และลำดับการไหล -->
+    <section class="theory-card" data-fr-section="telemetry" aria-label="การตรวจวัดระดับน้ำ ฝน และน้ำทะเลหนุน">
+      <h2>
+        <span>1. ระบบตรวจวัดระดับน้ำ–ฝน–น้ำทะเลหนุนจริง &amp; เครื่องมือแปลง ร.ส.ท. ↔ ม.รทก.</span>
+        <span class="badge-verified">ThaiWater / BMA DDS / กรมอุทกศาสตร์</span>
+      </h2>
+
+      <div class="fr-alert-notice">
+        <strong>ข้อเท็จจริงสำคัญจากแผนเผชิญเหตุ อบต.หนองปรือ พ.ศ. 2568 (หน้า 25):</strong> ภายในเขต ต.หนองปรือ <strong>ไม่มีสถานีโทรมาตรวัดระดับน้ำของ อบต.</strong> การติดตามระดับน้ำหลากจึงอ้างอิงจากสถานีรอบข้าง (เช่น <code>BKK017</code> คลองจระเข้ใหญ่ ข้างวัดศรีวารีน้อย, <code>FW.LKB.01</code> ปตร.ลาดกระบัง) ร่วมกับสถานีฝน <code>48429 (VTBS)</code> ในเขตตำบล
+      </div>
+
+      <!-- เครื่องมือแปลงหน่วย ร.ส.ท. <-> ม.รทก. + แถบลิงก์ดูสด -->
+      <div class="fr-two-col">
+        <div class="fr-datum-box" aria-label="เครื่องมือแปลงหน่วยระดับน้ำทะเลป้อมพระจุลฯ">
+          <div class="fr-box-title">
+            <span>🌊 เครื่องมือแปลงหน่วยระดับน้ำทะเลป้อมพระจุลจอมเกล้าฯ (GLF001 / กรมอุทกศาสตร์)</span>
+            <span class="badge-verified">ม.รทก. = ร.ส.ท. − 1.84 ม.</span>
+          </div>
+          <div class="fr-datum-grid">
+            <label class="fr-datum-field">
+              <span>ค่าระดับในตารางน้ำกรมอุทกศาสตร์ (<strong>ม. ร.ส.ท. / Chart Datum</strong>)</span>
+              <input id="fr-rst-input" type="number" step="0.01" value="3.64" />
+            </label>
+            <div class="fr-datum-arrow" aria-hidden="true">⇄</div>
+            <label class="fr-datum-field">
+              <span>ระดับเทียบพื้นดินบนบก (<strong>ม.รทก. / MSL</strong>)</span>
+              <input id="fr-msl-input" type="number" step="0.01" value="1.80" />
+            </label>
+          </div>
+          <div id="fr-datum-status" class="fr-datum-status"></div>
+          <div class="preset-row" style="margin-top:6px;">
+            <span class="muted" style="font-size:0.72rem;font-weight:700;">ค่าทดสอบเร็ว:</span>
+            <button type="button" class="preset-btn" data-rst-preset="2.67">2.67 ร.ส.ท. (+0.83 ม.)</button>
+            <button type="button" class="preset-btn" data-rst-preset="3.54">3.54 ร.ส.ท. (+1.70 ม.)</button>
+            <button type="button" class="preset-btn active-preset" data-rst-preset="3.64">3.64 ร.ส.ท. (+1.80 วิกฤต)</button>
+            <button type="button" class="preset-btn" data-rst-preset="3.84">3.84 ร.ส.ท. (+2.00 วิกฤต)</button>
+          </div>
+          <p class="muted" style="font-size:0.72rem;margin:6px 0 0;">หมายเหตุ: ข้อมูลโทรมาตร <code>GLF001</code> บน <code>thaiwater.net</code> แปลงเป็น <strong>ม.รทก.</strong> แล้วโดยตรง ส่วนเกณฑ์วิกฤตน้ำทะเลหนุนสูงเริ่มตั้งแต่ <strong>+1.70 ถึง +1.80+ ม.รทก.</strong> (~3.54–3.84+ ม. ร.ส.ท.) พื้นที่ดินทรุดควรเทียบภาคผนวกมาตราน้ำประจำปี</p>
+        </div>
+
+        <div class="fr-live-links-box">
+          <div class="fr-box-title">
+            <span>📡 เปิดดูข้อมูลโทรมาตรและเรดาร์ฝนแบบเรียลไทม์</span>
+            <span class="badge-demo">เวลาเรดาร์ TMD เป็น UTC (+7 ชม.)</span>
+          </div>
+          <div class="fr-live-links-grid">
+            <a class="fr-ext-link" href="https://www.thaiwater.net/water/wl" target="_blank" rel="noopener noreferrer">
+              <strong>ThaiWater: ระดับน้ำ BKK017 / GLF001</strong>
+              <span>คลองจระเข้ใหญ่ วัดศรีวารีน้อย &amp; ป้อมพระจุลฯ</span>
+            </a>
+            <a class="fr-ext-link" href="https://www.thaiwater.net/weather/rain" target="_blank" rel="noopener noreferrer">
+              <strong>ThaiWater: ฝน 48429 (VTBS) / BKK017</strong>
+              <span>ปริมาณฝนใน ต.หนองปรือ และเขตรอบข้าง</span>
+            </a>
+            <a class="fr-ext-link" href="https://dds.bangkok.go.th" target="_blank" rel="noopener noreferrer">
+              <strong>สนน. กทม. (BMA DDS): คลองประเวศฯ</strong>
+              <span>ปตร.ลาดกระบัง (FW.LKB.01) &amp; วัดขจรศิริ</span>
+            </a>
+            <a class="fr-ext-link" href="https://weather.tmd.go.th" target="_blank" rel="noopener noreferrer">
+              <strong>เรดาร์ฝน กรมอุตุฯ (TMD สุวรรณภูมิ)</strong>
+              <span>คำเตือน: เวลาภาพเรดาร์เป็น UTC ให้บวก +7 ชม.</span>
+            </a>
+            <a class="fr-ext-link" href="https://weather.bangkok.go.th" target="_blank" rel="noopener noreferrer">
+              <strong>เรดาร์ กทม. (หนองจอก / บางขุนเทียน)</strong>
+              <span>ตรวจกลุ่มฝนความละเอียดสูงเขตลาดกระบัง–บางพลี</span>
+            </a>
+            <a class="fr-ext-link" href="https://www.hydro.navy.mi.th/tide.html" target="_blank" rel="noopener noreferrer">
+              <strong>กรมอุทกศาสตร์: ตารางน้ำป้อมพระจุลฯ</strong>
+              <span>เช็กน้ำขึ้น–ลงหน่วย ม. ร.ส.ท. (นำมา − 1.84 ม.)</span>
+            </a>
+          </div>
+          <div id="fr-tmd-thresholds" class="fr-tmd-row"></div>
+        </div>
+      </div>
+
+      <h3>1.1 ตารางสถานีตรวจวัดระดับน้ำจริง &amp; จุดที่รอตรวจสอบ (Telemetry Audit)</h3>
+      <div class="table-scroll-x">
+        <table class="gantt-table" style="font-size:0.76rem;">
+          <thead>
+            <tr>
+              <th>รหัสสถานี</th>
+              <th>ชื่อสถานี &amp; ลำน้ำ</th>
+              <th>หน่วยงาน</th>
+              <th style="text-align:right;">ระดับตลิ่ง (ม.รทก.)</th>
+              <th>เกณฑ์เฝ้าระวัง / สถานะข้อมูล</th>
+              <th>ดูสด / พิกัด</th>
+            </tr>
+          </thead>
+          <tbody id="fr-stations-tbody"></tbody>
+        </table>
+      </div>
+
+      <h3>1.2 สถานีตรวจวัดน้ำฝนหลัก (TMD / ThaiWater / สนน. กทม.)</h3>
+      <div id="fr-rain-stations-grid" class="fr-mini-cards"></div>
+
+      <h3>1.3 ลำดับการไหลของน้ำข้ามหน่วยงาน (8 ลำน้ำหนองปรือ → อ่าวไทย)</h3>
+      <div id="fr-flow-chain-wrap" class="fr-flow-wrap"></div>
+    </section>
+
+    <!-- ส่วนที่ 2: คู่มือประชาชน 3 ระยะ + Checklist localStorage + MEA/MWA -->
+    <section class="theory-card" data-fr-section="citizen" aria-label="คู่มือประชาชน 3 ระยะและกฎไฟฟ้า-ประปา">
+      <h2>
+        <span>2. คู่มือประชาชน 3 ระยะ (ก่อน – ระหว่าง – หลัง น้ำท่วม) &amp; Checklist เตรียมพร้อม</span>
+        <span class="badge-verified">บันทึกอัตโนมัติ (nongprue_citizen_prep_v1)</span>
+      </h2>
+
+      <!-- แถบสีเตือนภัย 5 ระดับตามแผนฯ 2568 -->
+      <div class="fr-eop-colors" aria-label="ระดับสีแจ้งเตือนภัย อบต.หนองปรือ แผนฯ 2568">
+        <div class="fr-color-chip" style="background:#dcfce7;border-color:#16a34a;color:#14532d;"><strong>1. เขียว</strong> ปกติ</div>
+        <div class="fr-color-chip" style="background:#dbeafe;border-color:#2563eb;color:#1e3a8a;"><strong>2. น้ำเงิน</strong> เฝ้าระวัง 24 ชม.</div>
+        <div class="fr-color-chip" style="background:#fef9c3;border-color:#eab308;color:#713f12;"><strong>3. เหลือง</strong> เตรียมพร้อม</div>
+        <div class="fr-color-chip" style="background:#ffedd5;border-color:#ea580c;color:#7c2d12;"><strong>4. ส้ม</strong> เสี่ยงสูง/อพยพ</div>
+        <div class="fr-color-chip" style="background:#fee2e2;border-color:#dc2626;color:#7f1d1d;"><strong>5. แดง</strong> อันตรายสูงสุด</div>
+        <span class="fr-pa-note">📢 หอกระจายข่าว 15 จุด | 🏳️ แขวน<strong>ธงขาว</strong>หน้าบ้านเมื่อขอความช่วยเหลือด่วน</span>
+      </div>
+
+      <div class="fr-checklist-header">
+        <div id="fr-prep-progress" class="fr-progress-text">ความคืบหน้าเตรียมพร้อม: กำลังโหลด...</div>
+        <button id="fr-reset-prep" type="button" class="preset-btn">↺ รีเซ็ต Checklist</button>
+      </div>
+
+      <div id="fr-phases-grid" class="fr-phases-grid"></div>
+
+      <h3>2.1 กฎความปลอดภัยไฟฟ้า กฟน. (MEA 1130) &amp; น้ำประปา กปน. (MWA 1125)</h3>
+      <div id="fr-utilities-grid" class="ref-cards-grid"></div>
+    </section>
+
+    <!-- ส่วนที่ 3: เกณฑ์ระดับน้ำบนถนน & สิทธิ์เยียวยาความเสียหาย -->
+    <section class="theory-card" data-fr-section="relief" aria-label="เกณฑ์ระดับน้ำบนถนนและสิทธิ์เยียวยาความเสียหาย">
+      <h2>
+        <span>3. เกณฑ์ระดับน้ำบนถนน (0–80+ ซม.) &amp; สิทธิ์เยียวยาผู้ประสบอุทกภัย (9,000 / 88,600 บาท)</span>
+        <span class="badge-verified">พ.ร.บ. ปภ. 2550 &amp; ระเบียบคลัง พ.ศ. 2568</span>
+      </h2>
+
+      <h3>3.1 ความลึกน้ำบนผิวจราจรต่อยานพาหนะ &amp; คำเตือนเส้นทางหลัก ต.หนองปรือ</h3>
+      <div id="fr-road-depths-grid" class="fr-depth-cards"></div>
+      <div id="fr-road-advisories-grid" class="fr-mini-cards" style="margin-top:8px;"></div>
+
+      <h3>3.2 เงินช่วยเหลือเยียวยา เอกสารหลักฐาน และขั้นตอนยื่นคำร้อง</h3>
+      <div id="fr-relief-wrap"></div>
+
+      <h3>3.3 บันทึกเหตุการณ์น้ำท่วมย้อนหลังในพื้นที่ (พ.ศ. 2554–2569)</h3>
+      <div class="table-scroll-x">
+        <table class="gantt-table" style="font-size:0.75rem;">
+          <thead>
+            <tr>
+              <th style="width:14%;">ปี / ช่วงเวลา</th>
+              <th style="width:32%;">พื้นที่ได้รับผลกระทบ</th>
+              <th style="width:16%;">ความลึก / ระยะเวลา</th>
+              <th>สาเหตุสำคัญ &amp; เอกสารอ้างอิง</th>
+            </tr>
+          </thead>
+          <tbody id="fr-history-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ส่วนที่ 4: ศูนย์พักพิง 3 แห่ง + DEM Caveat & บัญชีเครื่องสูบน้ำ กอปภ. -->
+    <section class="theory-card" data-fr-section="shelters" aria-label="ศูนย์พักพิงชั่วคราวและบัญชีเครื่องสูบน้ำ อบต.หนองปรือ">
+      <h2>
+        <span>4. ศูนย์พักพิงชั่วคราว 6 จุด (คำเตือน DEM หลังคา vs พื้นดิน) &amp; ทรัพยากรเครื่องสูบน้ำ อบต.หนองปรือ</span>
+        <span class="badge-demo">ทุกศูนย์พักพิงรอตรวจรับรองหน้างาน</span>
+      </h2>
+
+      <div class="fr-alert-notice" style="background:#fff7ed;border-color:#fdba74;color:#7c2d12;">
+        <strong>คำเตือนเชิงเทคนิค (DSM Roof Bias):</strong> ค่าความสูงจากดาวเทียม Copernicus GLO-90 บนตัวอาคาร (เช่น วัดหนองปรือ <code>+5.18 ม.รทก.</code> หรือ รร.ราชวินิตฯ <code>+3.37 ม.รทก.</code>) สะท้อนระดับ<strong>หลังคาอาคาร/ยอดไม้</strong> แต่ระดับพื้นดิน/ถนนโดยรอบจริงอยู่ที่ <strong>+1.34 ถึง +1.59 ม.รทก.</strong> — ศูนย์พักพิงทุกแห่งต้องติดสถานะ <strong>รอตรวจรับรองหน้างานโดย กอปภ.อบต.หนองปรือ</strong> และให้ใช้อาคารชั้น 2 ขึ้นไปเมื่อน้ำล้อมซอย
+      </div>
+
+      <h3>4.1 ศูนย์พักพิงอย่างเป็นทางการ 3 แห่ง จุดบัญชาการ และจุดสำรอง (6 แห่ง)</h3>
+      <div class="table-scroll-x">
+        <table class="gantt-table" style="font-size:0.75rem;">
+          <thead>
+            <tr>
+              <th>สถานที่ &amp; บทบาท</th>
+              <th>ความจุ / ผู้ประสานงาน</th>
+              <th>ระดับพื้นจริง vs DSM อาคาร</th>
+              <th>ความเสี่ยงตัดขาด &amp; สถานะรับรอง</th>
+            </tr>
+          </thead>
+          <tbody id="fr-shelters-tbody"></tbody>
+        </table>
+      </div>
+
+      <h3>4.2 บัญชีเครื่องสูบน้ำ &amp; เครื่องจักรกล กอ.ปภ.อบต.หนองปรือ (แผนฯ 2568 หน้า 23–24) + โครงข่ายปลายน้ำ</h3>
+      <div id="fr-assets-grid" class="fr-two-col"></div>
+    </section>
+
+    <!-- ส่วนที่ 5: สมุดสายด่วนฉุกเฉินบางพลี–สมุทรปราการ & ความถี่วิทยุ -->
+    <section class="theory-card" data-fr-section="hotlines" aria-label="สมุดสายด่วนฉุกเฉินและคลื่นความถี่วิทยุสื่อสาร">
+      <h2>
+        <span>5. สมุดสายด่วนฉุกเฉินบางพลี–สมุทรปราการ &amp; ความถี่วิทยุสื่อสาร (กดโทร / คัดลอก)</span>
+        <span class="badge-verified">เขตบางพลีใช้ กฟน. MEA 1130 &amp; กปน. MWA 1125</span>
+      </h2>
+      <div id="fr-hotlines-grid" class="ref-cards-grid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/floodResponseApp.js?v=20261207np6p"></script>
+</body>
+</html>
