@@ -2379,3 +2379,19 @@ body.citizen-mode .workspace {
     grid-template-columns: 1fr;
   }
 }
+
+/* Inline SVG Visualizations per Theory Card (theory.html) */
+.theory-viz-box {
+  margin: 10px 0 6px;
+  padding: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+.theory-viz-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

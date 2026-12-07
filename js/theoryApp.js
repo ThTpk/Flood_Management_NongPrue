@@ -4,9 +4,10 @@
  * พร้อมขับเคลื่อน Micro-Calculator ทดลองคำนวณ SCS-CN + AMC ด้วยฟังก์ชันจริงจาก hydrology.js
  */
 
-import { loadJson } from './models/dataLoader.js?v=20261207np';
-import { computeScsCnRunoff } from './models/hydrology.js?v=20261207np';
-import { mountTheory3dStage } from './ui/theory3dStage.js?v=20261207np3d';
+import { loadJson } from './models/dataLoader.js?v=20261207np6viz';
+import { computeScsCnRunoff } from './models/hydrology.js?v=20261207np6viz';
+import { mountTheory3dStage } from './ui/theory3dStage.js?v=20261207np6viz';
+import { mountTheoryVisuals } from './ui/theoryVisuals.js?v=20261207np6viz';
 
 const FALLBACK_AHP_FACTORS = [
   { name_th: 'ระยะห่างจากลำน้ำ/คลอง', weight: 0.2541 },
@@ -155,9 +156,11 @@ async function initTheoryApp() {
       loadJson('./data/nongprue_dem_elevation.json')
     ]);
     renderAhpAndRefs(params);
+    mountTheoryVisuals(params);
   } catch (err) {
     console.warn('Fallback theory params used:', err);
     renderAhpAndRefs(null);
+    mountTheoryVisuals(null);
   }
 
   const stageEl = document.getElementById('sec-3d-animation');

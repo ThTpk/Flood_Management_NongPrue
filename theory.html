@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ทฤษฎีพื้นฐานและสมการคำนวณน้ำท่วม — องค์การบริหารส่วนตำบลหนองปรือ (อบต.หนองปรือ) อ.บางพลี จ.สมุทรปราการ</title>
-  <link rel="stylesheet" href="./css/styles.css?v=20261207np5" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261207np6viz" />
   <script type="importmap">
     {
       "imports": {
@@ -126,11 +126,13 @@
       </h2>
 
       <div class="three-toolbar">
-        <div class="three-scene-tabs" role="tablist" aria-label="เลือกฉากจำลอง 3 มิติ">
-          <button type="button" class="three-scene-btn active" data-3d-scene="rain_d8">1. น้ำฝน (SCS-CN) → D8 2D</button>
-          <button type="button" class="three-scene-btn" data-3d-scene="canal_tide">2. คลอง (Manning) + น้ำหนุน + สูบน้ำ</button>
-          <button type="button" class="three-scene-btn" data-3d-scene="bathtub_msl">3. Bathtub ม.รทก. (3D DEM)</button>
-          <button type="button" class="three-scene-btn" data-3d-scene="ahp_stack">4. GIS-MCDA / AHP 7 ชั้น</button>
+        <div class="three-scene-tabs" role="tablist" aria-label="เลือกฉากจำลอง 3 มิติ ครบ 6 ทฤษฎี">
+          <button type="button" class="three-scene-btn active" data-3d-scene="rain_d8">1. ทฤษฎี 1: น้ำฝน (SCS-CN) → D8 2D</button>
+          <button type="button" class="three-scene-btn" data-3d-scene="uh_convolution">2. ทฤษฎี 2: Unit Hydrograph 3D</button>
+          <button type="button" class="three-scene-btn" data-3d-scene="canal_tide">3. ทฤษฎี 3: คลอง (Manning) + น้ำหนุน</button>
+          <button type="button" class="three-scene-btn" data-3d-scene="bathtub_msl">4. ทฤษฎี 4: Bathtub ม.รทก. (3D DEM)</button>
+          <button type="button" class="three-scene-btn" data-3d-scene="ahp_stack">5. ทฤษฎี 5: GIS-MCDA / AHP 7 ชั้น</button>
+          <button type="button" class="three-scene-btn" data-3d-scene="idf_ics">6. ทฤษฎี 6: 3D Sherman IDF &amp; ICS</button>
         </div>
         <div class="three-cam-actions">
           <button id="btn-3d-play" type="button" class="preset-btn">⏸ หยุด</button>
@@ -192,6 +194,7 @@
         <div class="theory-note-box">
           <strong>บริบทดินเหนียวเจ้าพระยา ต.หนองปรือ (HSG D):</strong> พื้นที่ อ.บางพลี ตั้งบนดินเหนียวที่ราบลุ่มปากน้ำเจ้าพระยา (กลุ่มดิน <strong>HSG D</strong> ซึมน้ำต่ำมาก) ทำให้ค่า <i>CN</i><sub>II</sub> อยู่ในเกณฑ์สูง (~80–95) โดยทั้ง 3 โซน ม.1, ม.2, ม.3 ใช้ค่าตั้งต้น <strong>89, 87, 90</strong> ตามลำดับ
         </div>
+        <div id="viz-sec-1" class="theory-viz-box" aria-label="กราฟ SCS-CN ฝนกับน้ำท่า"></div>
         <p class="theory-prose"><strong>คำอธิบายกลไกเชิงพฤติกรรม:</strong> ในช่วงต้นพายุ น้ำฝนส่วนหนึ่งถูกกักซึมลงดินเหนียวและแอ่งผิวหน้าเป็น "ค่าสูญเสียเริ่มต้น (<i>I</i><sub>a</sub>)" ก่อน จึงยังไม่มีน้ำหลากทันที แต่เมื่อฝนสะสมเกิน <i>I</i><sub>a</sub> น้ำท่าส่วนเกินจะพุ่งชันตามความชื้นดินสะสม (<i>AMC</i>) — ยิ่งฝนตกต่อเนื่องหลายวันจนเข้าสู่ภาวะดินอิ่มน้ำ (<i>AMC</i> III) หน้าดินแทบไม่ซับน้ำเพิ่ม ทำให้ฝนลูกเดียวกันก่อให้เกิดปริมาณน้ำท่าสูงขึ้นมาก</p>
         <details class="theory-example-box" open>
           <summary>ตัวอย่างคำนวณจริง (ม.1 คลองหนองงูเห่า: CN<sub>II</sub> = 89, ฝนพายุ <i>P</i> = 160.1 มม.)</summary>
@@ -241,6 +244,7 @@
         <div class="theory-note-box">
           <strong>เหตุผลที่ใช้ Discrete UH:</strong> พื้นที่ ม.1 (9.6 ตร.กม.), ม.2 (8.4 ตร.กม.), ม.3 (9.8 ตร.กม.) มีความหน่วงต่างกันตามระยะทางและความลาดชัน การทำ Convolution จึงให้กราฟน้ำหลาก <i>Q</i><sub>in</sub>(<i>t</i>) ที่แสดงเวลาหน่วงยอดคลื่น (Peak Lag) จริงบนหน้า 2
         </div>
+        <div id="viz-sec-2" class="theory-viz-box" aria-label="แผนภาพ Discrete SCS Triangular UH และ Peak Lag"></div>
         <p class="theory-prose"><strong>คำอธิบายกลไกเชิงพฤติกรรม:</strong> น้ำท่าส่วนเกินจากทุกมุมลุ่มน้ำไม่ได้ไหลมาถึงปากคลองพร้อมกันในวินาทีเดียว แต่ทยอยเดินทางตามความลาดเอียงราบเรียบของ อ.บางพลี (ราว 2.6 ซม. ต่อ 100 ม.) ส่งผลให้มียอดน้ำหลากสูงสุดเกิด <strong>หลัง</strong> ฝนหนักสุดไปแล้วหลายชั่วโมง (Peak Lag) ขณะที่สูตร <i>Rational</i> ใช้ประเมินยอดไหลฉับพลันสำหรับท่อหรือคลองย่อยที่ตอบสนองไว</p>
         <details class="theory-example-box" open>
           <summary>ตัวอย่างคำนวณจริง (ม.1 คลองหนองงูเห่า: <i>L</i> = 7,930 ม., <i>S</i> = 0.00026, <i>A</i> = 9.6 ตร.กม.)</summary>
@@ -300,6 +304,7 @@
           <li><strong><i>Q</i><sub>cap,eff</sub> รวม 3 โซนเริ่มต้น</strong>: ประมาณ <strong>68.62 m<sup>3</sup>/s</strong> (ใน <code>nongprue_parameters.json</code>); หากน้ำหลากเกิน <i>Q</i><sub>cap,eff</sub> ส่วนเกินจะสะสมเป็นปริมาตรท่วมขัง <i>V</i><sub>pond</sub></li>
           <li><strong>เงื่อนไขตั้งต้น 00:00</strong>: ปรับทั้งภาระน้ำค้างในคลอง (<i>Q</i><sub>init</sub> ทบกับคลอง 8 สาย) และระดับน้ำท่วมตั้งต้น ม.รทก. (<i>d</i><sub>init</sub> = max(0, <i>H</i><sub>init,MSL</sub> &minus; <i>Z</i><sub>ground</sub>))</li>
         </ul>
+        <div id="viz-sec-3" class="theory-viz-box" aria-label="แผนภาพหน้าตัดคลองคางหมูและการลดลงของความจุจากน้ำหนุน"></div>
         <p class="theory-prose"><strong>คำอธิบายกลไกเชิงพฤติกรรม:</strong> ความสามารถระบายของคลองไม่คงที่ตลอดเวลา เพราะขึ้นกับ 3 ตัวแปรร่วมกัน ได้แก่ ความลึกหน้าตัดจริง, ความขรุขระของวัชพืชและโคลนตม (<i>n</i>), และระดับน้ำท้ายน้ำ (น้ำทะเลหนุนในคลองสำโรง) ที่คอยบีบความลาดชันผิวน้ำให้แบนลง เมื่อแรงดันปลายคลองหายไป น้ำจึงชะลอตัวและล้นตลิ่งสะสมเป็นปริมาตรขังทันที</p>
         <details class="theory-example-box" open>
           <summary>ตัวอย่างคำนวณจริง (คลองหนองงูเห่า: <i>b</i> = 7.0 ม., <i>y</i> = 2.6 ม., <i>z</i> = 1.5, <i>S</i><sub>0</sub> = 0.00026 + Mass Balance 15 นาที)</summary>
@@ -365,6 +370,7 @@
             </tr>
           </tbody>
         </table>
+        <div id="viz-sec-4" class="theory-viz-box" aria-label="แผนภาพ D8 กริด 3x3 และภาพตัดขวาง Bathtub"></div>
         <p class="theory-prose"><strong>คำอธิบายกลไกเชิงพฤติกรรม:</strong> การวิเคราะห์ D8 + TWI ช่วยชี้ "ร่องน้ำธรรมชาติและแอ่งลุ่มรับน้ำ" ของพื้นที่ก่อนฝนตกจริง โดยโมเดลหน้า 2 กับหน้า 3 ตอบโจทย์น้ำท่วมคนละกลไก — หน้า 2 อ่านความท่วมขังจากฝนไหลหลากเทียบความจุคลอง (<i>Water Balance</i>) ส่วนหน้า 3 เทียบระดับน้ำทะเลหนุน/ท่าเทียบกับความสูงพื้นดินจริงรายจุด (<i>Bathtub</i>)</p>
         <details class="theory-example-box" open>
           <summary>ตัวอย่างคำนวณจริง (เปรียบเทียบ Bathtub +2.0 ม.รทก. กับน้ำท่วมรอระบาย ม.3 ซอยอุดมทรัพย์)</summary>
@@ -407,6 +413,7 @@
           </thead>
           <tbody id="theory-ahp-tbody"></tbody>
         </table>
+        <div id="viz-sec-5" class="theory-viz-box" aria-label="กราฟแท่งน้ำหนัก 7 ปัจจัย AHP และคะแนน FSI"></div>
         <p class="theory-prose"><strong>คำอธิบายกลไกเชิงพฤติกรรม:</strong> วิธี AHP รวม 7 ปัจจัยที่มาจากสาเหตุต่างกัน (ความต่ำของดิน, ความลาดชัน, ระยะใกล้คลอง, การซึมน้ำ, ความทึบของสิ่งปลูกสร้าง, การสะสมน้ำ และความหนาแน่นชุมชน) ให้เป็นคะแนนเดียว 1–5 เพื่อลำดับความสำคัญว่าพื้นที่ใดต้องลงเครื่องสูบน้ำหรือเปิดจุดอพยพก่อนเมื่อเกิดเหตุ</p>
         <details class="theory-example-box" open>
           <summary>ตัวอย่างคำนวณจริง (เทียบจุดเสี่ยงสูงริมคลองควาย ม.2 กับจุดเนินสูงวัดหนองปรือ ม.1)</summary>
@@ -456,6 +463,7 @@
             <tr><td><strong>|PBIAS|</strong> (Percent Bias)</td><td>&lt; 25% (ยิ่งใกล้ 0 ยิ่งแม่นยำ)</td></tr>
           </tbody>
         </table>
+        <div id="viz-sec-6" class="theory-viz-box" aria-label="กราฟเส้นโค้ง Sherman IDF และตรรกะ Worst-Signal ICS"></div>
         <p class="theory-prose"><strong>คำอธิบายกลไกเชิงพฤติกรรม:</strong> เส้นโค้ง IDF ใช้แปลง "รอบปีเกิดซ้ำ (Return Period)" เป็นความรุนแรงฝนช่วงสั้นเพื่อใช้ออกแบบระบบระบายน้ำและประเมินความน่าจะเป็นสะสมตลอดอายุโครงสร้าง ส่วนระบบเตือนภัย ICS ใช้ตรรกะ <i>Worst-Signal</i> เพื่อไม่ให้ความท่วมขังด้านใดด้านหนึ่งถูกกลบด้วยค่าเฉลี่ย</p>
         <details class="theory-example-box" open>
           <summary>ตัวอย่างคำนวณจริง (IDF รอบปี <i>T</i> = 25 ปี ช่วงฝนสั้น 15 นาที + การตัดสินใจระดับ ICS)</summary>
@@ -560,6 +568,6 @@
     </section>
   </main>
 
-  <script type="module" src="./js/theoryApp.js?v=20261207np3d"></script>
+  <script type="module" src="./js/theoryApp.js?v=20261207np6viz"></script>
 </body>
 </html>

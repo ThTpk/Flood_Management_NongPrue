@@ -15,7 +15,7 @@
    - ปรับระดับน้ำ `0.0–6.0 ม.รทก.` (ขั้นละ `0.1 ม.`) พร้อม 5 ค่าตั้งต้น (`+0.5 / +1.2 / +2.0 / +3.0 / +3.7 ม.รทก.`)
    - ตารางเทียบระดับพื้นดินจริงจาก Copernicus DEM GLO-90 ของจุดสำคัญทั้ง 9 จุด (เช่น สกายเลน `+1.20 ม.`, สนง. อบต.หนองปรือ `+1.89 ม.`, รร.ราชวินิตสุวรรณภูมิ `+3.37 ม.`, วัดหนองปรือ `+5.18 ม.`)
 4. **`theory.html` — ทฤษฎีพื้นฐานและสมการคำนวณน้ำท่วม**
-   - แผนภาพห่วงโซ่การคำนวณ 6 ขั้น, **3D Interactive Animation ด้วย Three.js r170 (`theory3dStage.js`)** ครบ 4 ฉากหมุน/ซูม 360° (`น้ำฝน SCS-CN → D8 2D`, `คลอง Manning + น้ำทะเลหนุน Backwater + สูบน้ำ Polder`, `Bathtub ม.รทก. 3D`, และ `GIS-MCDA / AHP Exploded 7 ชั้น`)
+   - แผนภาพห่วงโซ่การคำนวณ 6 ขั้น, **3D Interactive Animation ด้วย Three.js r170 (`theory3dStage.js`) ครบ 6 ฉากตรงกับทฤษฎีที่ 1–6** (`SCS-CN → D8 2D`, `Unit Hydrograph Convolution 3D + Slider Tc`, `Manning + น้ำหนุน + สูบน้ำ Polder`, `Bathtub ม.รทก. 3D`, `AHP 7 ชั้นซ้อนทับ`, และ `3D Sherman IDF Surface & Worst-Signal ICS 4 สัญญาณ`) พร้อม **แผนภาพ/กราฟ SVG (`theoryVisuals.js`) ครบทั้ง 6 การ์ดทฤษฎี**
    - สมการคณิตศาสตร์จริงที่ใช้ในระบบ (`SCS-CN + AMC`, `Kirpich Tc`, `Discrete SCS UH 15 นาที`, `Manning + Tailwater + Routing`, `D8 / TWI / Overbank` เทียบ `Bathtub m MSL`, `AHP FSI 7 ปัจจัย`, `Sherman IDF / AEP = 1/T`, `Worst-Signal ICS 0–3`, และเกณฑ์สอบเทียบ `Moriasi et al., 2007`) พร้อม **คำอธิบายกลไกเชิงพฤติกรรมและตัวอย่างคำนวณจริงครบทั้ง 6 ทฤษฎี** และกล่องทดลองคำนวณเร็ว SCS-CN + AMC แบบโต้ตอบ
 5. **`references.html` — เอกสารอ้างอิง & งานวิจัยที่เกี่ยวข้อง (`referencesApp.js`)**
    - แผนความโปร่งใสแยก **ข้อมูลจริงภาคสนาม/ราชการ (DOPA `110309`, OSM `267` คลอง, Copernicus DEM GLO-90)** เทียบกับ **สมมติฐานสาธิต (Demo Cross-Section, Demo IDF/CN, AHP Weights)** พร้อมข้อจำกัดทั้ง 4 ด้านและแนวทางสำรวจ GNSS/RTK

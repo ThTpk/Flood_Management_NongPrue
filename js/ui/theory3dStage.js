@@ -2,14 +2,16 @@
  * theory3dStage.js
  * เวที 3D Interactive Animation ด้วย Three.js (v0.170.0) บนหน้า theory.html
  * สำหรับ องค์การบริหารส่วนตำบลหนองปรือ (อบต.หนองปรือ) อ.บางพลี จ.สมุทรปราการ
- * ประกอบด้วย 4 ฉากจำลอง 3 มิติหมุน/ซูม 360°:
+ * ประกอบด้วย 6 ฉากจำลอง 3 มิติหมุน/ซูม 360° ตรงกับทฤษฎีที่ 1–6:
  *   1. น้ำฝน (SCS-CN) -> ซึมดิน -> ไหลบ่า 2D (D8 Slope) บน DEM จริงหนองปรือ
- *   2. ชลศาสตร์คลอง (Manning's V) + น้ำทะเลหนุน (Backwater / Tide-Locked) + สูบน้ำ Polder
- *   3. เปรียบเทียบ Bathtub ม.รทก. (ระนาบน้ำทะเล 0.0-5.5 ม.) กับจุดอ้างอิงจริง 3 มิติ
- *   4. GIS-MCDA Overlay: Exploded 3D Stack 7 แผ่นปัจจัย AHP -> รวมเป็นแผนที่ FSI
+ *   2. กราฟหนึ่งหน่วยน้ำท่า (Unit Hydrograph Convolution & Peak Lag) 3 โซน ม.1–ม.3
+ *   3. ชลศาสตร์คลอง (Manning's V) + น้ำทะเลหนุน (Backwater / Tide-Locked) + สูบน้ำ Polder
+ *   4. เปรียบเทียบ Bathtub ม.รทก. (ระนาบน้ำทะเล 0.0-5.5 ม.) กับจุดอ้างอิงจริง 3 มิติ
+ *   5. GIS-MCDA Overlay: Exploded 3D Stack 7 แผ่นปัจจัย AHP -> รวมเป็นแผนที่ FSI
+ *   6. 3D Sherman IDF Surface & Worst-Signal ICS Escalation (4 สัญญาณ)
  */
 
-import { computeScsCnRunoff } from '../models/hydrology.js?v=20261207np';
+import { computeScsCnRunoff } from '../models/hydrology.js?v=20261207np6viz';
 
 const DEFAULT_FALLBACK_FACTORS = [
   { id: 'distance_from_river', name_th: 'ระยะห่างจากลำน้ำ/คลอง', weight: 0.2541, color: '#0284c7' },
@@ -289,24 +291,29 @@ export async function mountTheory3dStage({ containerEl, demData = null, nongprue
     return [x, z];
   };
 
-  // Shared state
+  // Shared state (6 scenes aligned 1-to-1 with Theories 1..6)
   let activeSceneId = 'rain_d8';
   let isPlaying = true;
   const clock = new THREE.Clock();
   const state = {
     s1RainMm: 160,
     s1Cn: 89,
+    uhTcHr: 7.8,
     s2TideM: 1.8,
     s2PumpOn: true,
     s3MslM: 1.5,
-    s4SpreadPct: 75
+    s4SpreadPct: 75,
+    s6ReturnYr: 25,
+    s6SurgeSignal: 3.0
   };
 
   const sceneGroups = {
     rain_d8: new THREE.Group(),
+    uh_convolution: new THREE.Group(),
     canal_tide: new THREE.Group(),
     bathtub_msl: new THREE.Group(),
-    ahp_stack: new THREE.Group()
+    ahp_stack: new THREE.Group(),
+    idf_ics: new THREE.Group()
   };
   Object.values(sceneGroups).forEach((g) => scene.add(g));
 
@@ -563,15 +570,307 @@ export async function mountTheory3dStage({ containerEl, demData = null, nongprue
   });
 
   // =========================================================================
+  // SCENE 2 (THEORY 2): 3D Unit Hydrograph Convolution & Peak Lag (ม.1–ม.3)
+  // =========================================================================
+  const sUh = sceneGroups.uh_convolution;
+  const uhBase = new THREE.Mesh(
+    new THREE.BoxGeometry(13.2, 0.16, 10.6),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 })
+  );
+  uhBase.position.set(0, -0.08, 0);
+  sUh.add(uhBase);
+
+  const UH_ZONES = [
+    { name: 'ม.1 คลองหนองงูเห่า (9.6 ตร.กม.)', area: 9.6, lagMult: 1.0, z: -3.2, color: 0x0ea5e9 },
+    { name: 'ม.2 คลองควาย (8.4 ตร.กม.)', area: 8.4, lagMult: 0.84, z: 0.0, color: 0x10b981 },
+    { name: 'ม.3 ร่วมใจพัฒนา (9.8 ตร.กม.)', area: 9.8, lagMult: 1.12, z: 3.2, color: 0xf59e0b }
+  ];
+  const UH_STEPS = 28;
+  const uhRainPulses = [0.42, 1.0, 0.58]; // 3 incremental excess rain bursts Δq
+  const uhRainMeshes = [];
+  uhRainPulses.forEach((p, idx) => {
+    const h = p * 2.1;
+    const bar = new THREE.Mesh(
+      new THREE.BoxGeometry(0.45, h, 0.9),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0369a1, emissiveIntensity: 0.35 })
+    );
+    bar.position.set(-5.6 + idx * 0.72, h * 0.5, -4.4);
+    sUh.add(bar);
+    uhRainMeshes.push({ bar, baseH: h, idx });
+  });
+  const uhRainLbl = makeSpriteLabel(THREE, 'ฝนส่วนเกิน Δq 3 ช่วง', 'rgba(3, 105, 161, 0.9)');
+  uhRainLbl.scale.set(2.9, 0.55, 1);
+  uhRainLbl.position.set(-4.8, 2.75, -4.4);
+  sUh.add(uhRainLbl);
+
+  const uhZoneObjects = UH_ZONES.map((zInfo) => {
+    const bars = [];
+    for (let i = 0; i < UH_STEPS; i++) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: zInfo.color,
+        transparent: true,
+        opacity: 0.82,
+        roughness: 0.4
+      });
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1, 1.25), mat);
+      const x = -5.2 + (i / (UH_STEPS - 1)) * 10.6;
+      mesh.position.set(x, 0.5, zInfo.z);
+      sUh.add(mesh);
+      bars.push(mesh);
+    }
+    const lbl = makeSpriteLabel(THREE, zInfo.name, 'rgba(15, 23, 42, 0.88)');
+    lbl.scale.set(3.4, 0.58, 1);
+    lbl.position.set(-3.9, 2.65, zInfo.z);
+    sUh.add(lbl);
+    return { zInfo, bars };
+  });
+
+  // Combined Convolved Runoff Q_in(t) bars along front strip + glowing lag marker
+  const uhSumBars = [];
+  for (let i = 0; i < UH_STEPS; i++) {
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(0.34, 1, 0.85),
+      new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0x9f1239, emissiveIntensity: 0.4 })
+    );
+    const x = -5.2 + (i / (UH_STEPS - 1)) * 10.6;
+    mesh.position.set(x, 0.5, 4.7);
+    sUh.add(mesh);
+    uhSumBars.push(mesh);
+  }
+  const uhPeakOrb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.26, 16, 16),
+    new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 0.8 })
+  );
+  sUh.add(uhPeakOrb);
+  const uhPeakLbl = makeSpriteLabel(THREE, 'ยอดคลื่นรวม Q_in(t) — Peak Lag', 'rgba(185, 28, 28, 0.92)');
+  uhPeakLbl.scale.set(3.8, 0.6, 1);
+  sUh.add(uhPeakLbl);
+
+  function evalTriangularUh(tHr, tp, tb, up) {
+    if (tHr <= 0 || tHr >= tb) return 0;
+    if (tHr <= tp) return up * (tHr / tp);
+    return up * ((tb - tHr) / (tb - tp));
+  }
+
+  function updateSceneUhGeometry() {
+    const tcM1 = state.uhTcHr;
+    const totalSeries = new Float32Array(UH_STEPS);
+    for (const zo of uhZoneObjects) {
+      const tc = tcM1 * zo.zInfo.lagMult;
+      const tp = 0.125 + 0.6 * tc;
+      const tb = 2.67 * tp;
+      const up = (0.208 * zo.zInfo.area) / tp;
+      for (let i = 0; i < UH_STEPS; i++) {
+        const tHr = (i / (UH_STEPS - 1)) * 16.0;
+        // Convolve the 3 excess rain bursts spaced 0.75h apart starting at t = 0.5h
+        let q = 0;
+        uhRainPulses.forEach((pulse, pIdx) => {
+          q += pulse * evalTriangularUh(tHr - (0.5 + pIdx * 0.75), tp, tb, up);
+        });
+        totalSeries[i] += q;
+        const h = clamp(q * 2.8, 0.06, 3.3);
+        zo.bars[i].scale.y = h;
+        zo.bars[i].position.y = h * 0.5;
+      }
+    }
+
+    let maxSum = 0.01;
+    let maxIdx = 0;
+    for (let i = 0; i < UH_STEPS; i++) {
+      if (totalSeries[i] > maxSum) {
+        maxSum = totalSeries[i];
+        maxIdx = i;
+      }
+      const h = clamp(totalSeries[i] * 1.45, 0.08, 4.2);
+      uhSumBars[i].scale.y = h;
+      uhSumBars[i].position.y = h * 0.5;
+    }
+
+    const peakH = uhSumBars[maxIdx].scale.y;
+    const peakX = uhSumBars[maxIdx].position.x;
+    uhPeakOrb.position.set(peakX, peakH + 0.35, 4.7);
+    const tpM1 = 0.125 + 0.6 * tcM1;
+    const tbM1 = 2.67 * tpM1;
+    const upM1 = (0.208 * 9.6) / tpM1;
+    updateSpriteLabel(
+      uhPeakLbl,
+      `ยอดคลื่นรวม Peak Lag (Tp=${tpM1.toFixed(1)} ชม.)`,
+      'rgba(185, 28, 28, 0.92)'
+    );
+    uhPeakLbl.position.set(clamp(peakX, -2.5, 3.2), peakH + 1.05, 4.7);
+
+    const lblTc = controlsBar?.querySelector('#lbl-3d-tc');
+    const lblStat = controlsBar?.querySelector('#lbl-3d-uh-stat');
+    if (lblTc) lblTc.textContent = `${tcM1.toFixed(1)} ชม.`;
+    if (lblStat) {
+      lblStat.innerHTML = `ม.1: T<sub>p</sub> = <strong>${tpM1.toFixed(2)} ชม.</strong> | T<sub>b</sub> = <strong>${tbM1.toFixed(2)} ชม.</strong> | u<sub>p</sub> = <strong>${upM1.toFixed(2)} m³/s/มม.</strong>`;
+    }
+  }
+
+  // =========================================================================
+  // SCENE 6 (THEORY 6): 3D Sherman IDF Surface & Worst-Signal ICS Escalation
+  // =========================================================================
+  const s6 = sceneGroups.idf_ics;
+  const s6Floor = new THREE.Mesh(
+    new THREE.BoxGeometry(13.8, 0.16, 10.2),
+    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 })
+  );
+  s6Floor.position.set(0, -0.08, 0);
+  s6.add(s6Floor);
+
+  const IDF_DURATIONS = [15, 30, 60, 120, 180, 360];
+  const IDF_RETURNS = [2, 10, 25, 100];
+  const shermanI = (T, tMin) => (2050 * Math.pow(T, 0.18)) / Math.pow(tMin + 18, 0.82);
+
+  const idfBarGrid = [];
+  const rowColors = [0x38bdf8, 0x22c55e, 0xf59e0b, 0xef4444];
+  IDF_RETURNS.forEach((T, rIdx) => {
+    const zPos = -3.0 + rIdx * 2.0;
+    IDF_DURATIONS.forEach((tMin, cIdx) => {
+      const xPos = -5.6 + cIdx * 1.15;
+      const intensity = shermanI(T, tMin);
+      const barH = clamp((intensity / 266) * 4.6, 0.15, 4.8);
+      const mat = new THREE.MeshStandardMaterial({
+        color: rowColors[rIdx],
+        emissive: 0x000000,
+        roughness: 0.35
+      });
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.66, barH, 0.95), mat);
+      mesh.position.set(xPos, barH * 0.5, zPos);
+      s6.add(mesh);
+      idfBarGrid.push({ T, tMin, rIdx, cIdx, intensity, barH, mesh, mat });
+    });
+  });
+
+  // Glowing beacon highlighting selected Return Period T at t = 15 min
+  const idfBeacon = new THREE.Mesh(
+    new THREE.TorusGeometry(0.55, 0.08, 12, 24),
+    new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 0.9 })
+  );
+  idfBeacon.rotation.x = Math.PI / 2;
+  s6.add(idfBeacon);
+
+  const idfTitleLbl = makeSpriteLabel(THREE, 'Sherman IDF (แกน X=เวลา, Z=รอบปี T, Y=I มม./ชม.)', 'rgba(15, 23, 42, 0.88)');
+  idfTitleLbl.scale.set(4.5, 0.56, 1);
+  idfTitleLbl.position.set(-2.7, 5.2, -3.5);
+  s6.add(idfTitleLbl);
+
+  // Right Side: 4 Worst-Signal ICS Pillars + Horizontal Threshold Planes (0..3)
+  const ICS_THRESHOLDS = [
+    { lvl: 0, y: 0.75, color: 0x22c55e, label: 'ICS 0 ปกติ' },
+    { lvl: 1, y: 1.75, color: 0xeab308, label: 'ICS 1 เฝ้าระวัง' },
+    { lvl: 2, y: 2.75, color: 0xf97316, label: 'ICS 2 แจ้งเตือน' },
+    { lvl: 3, y: 3.75, color: 0xef4444, label: 'ICS 3 วิกฤต/อพยพ' }
+  ];
+  ICS_THRESHOLDS.forEach((th) => {
+    const plane = new THREE.Mesh(
+      new THREE.PlaneGeometry(5.0, 5.8),
+      new THREE.MeshBasicMaterial({ color: th.color, transparent: true, opacity: 0.14, side: THREE.DoubleSide })
+    );
+    plane.rotation.x = -Math.PI / 2;
+    plane.position.set(4.1, th.y, 0.1);
+    s6.add(plane);
+  });
+
+  const ICS_PILLARS_DEF = [
+    { key: 'rain', name: 'S_rain (ฝน)', x: 2.3, z: -1.4 },
+    { key: 'canal', name: 'S_canal (คลอง)', x: 5.2, z: -1.4 },
+    { key: 'tide', name: 'S_tide (น้ำหนุน)', x: 2.3, z: 1.5 },
+    { key: 'msl', name: 'S_MSL (ม.รทก.)', x: 5.2, z: 1.5 }
+  ];
+  const icsPillarObjs = ICS_PILLARS_DEF.map((p) => {
+    const mat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.35 });
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1, 0.95), mat);
+    mesh.position.set(p.x, 0.5, p.z);
+    s6.add(mesh);
+
+    const lbl = makeSpriteLabel(THREE, p.name, 'rgba(15, 23, 42, 0.86)');
+    lbl.scale.set(2.3, 0.48, 1);
+    lbl.position.set(p.x, 4.45, p.z);
+    s6.add(lbl);
+    return { p, mesh, mat, lbl };
+  });
+
+  const icsTopBadge = makeSpriteLabel(THREE, 'Worst-Signal ICS = ระดับ 3', 'rgba(185, 28, 28, 0.94)');
+  icsTopBadge.scale.set(4.2, 0.62, 1);
+  icsTopBadge.position.set(3.8, 5.25, 0.1);
+  s6.add(icsTopBadge);
+
+  function updateScene6IdfAndIcs() {
+    const T = state.s6ReturnYr;
+    const surgeVal = state.s6SurgeSignal;
+    const i15 = shermanI(T, 15);
+    const aepPct = 100 / T;
+
+    // Nearest discrete IDF row for beacon highlight
+    let bestRow = IDF_RETURNS[0];
+    let bestDist = Infinity;
+    for (const r of IDF_RETURNS) {
+      const d = Math.abs(Math.log(T) - Math.log(r));
+      if (d < bestDist) {
+        bestDist = d;
+        bestRow = r;
+      }
+    }
+    idfBarGrid.forEach((b) => {
+      const isActiveRow = b.T === bestRow;
+      b.mat.emissive.set(isActiveRow ? 0x334155 : 0x000000);
+      b.mat.opacity = isActiveRow ? 1.0 : 0.72;
+      if (b.T === bestRow && b.tMin === 15) {
+        idfBeacon.position.set(b.mesh.position.x, b.barH + 0.18, b.mesh.position.z);
+      }
+    });
+
+    const sRain = T >= 50 ? 3 : (T >= 10 ? 2 : 1);
+    const sCanal = clamp(Math.round(surgeVal * 0.75), 0, 3);
+    const sTide = clamp(Math.round(surgeVal * 0.55), 0, 3);
+    const sMsl = clamp(Math.round(surgeVal), 0, 3);
+    const sigMap = { rain: sRain, canal: sCanal, tide: sTide, msl: sMsl };
+    const maxLvl = Math.max(sRain, sCanal, sTide, sMsl);
+
+    const lvlColors = [0x22c55e, 0xeab308, 0xf97316, 0xef4444];
+    const lvlBg = ['rgba(22, 101, 52, 0.92)', 'rgba(161, 98, 7, 0.92)', 'rgba(194, 65, 12, 0.92)', 'rgba(185, 28, 28, 0.95)'];
+    const lvlNames = ['ปกติ (0)', 'เฝ้าระวัง (1)', 'แจ้งเตือน (2)', 'วิกฤต/อพยพ (3)'];
+
+    icsPillarObjs.forEach((obj) => {
+      const val = sigMap[obj.p.key];
+      const h = 0.75 + val * 1.0;
+      obj.mesh.scale.y = h;
+      obj.mesh.position.y = h * 0.5;
+      obj.mat.color.set(lvlColors[val]);
+      obj.mat.emissive.set(val === maxLvl && maxLvl >= 2 ? lvlColors[val] : 0x000000);
+      obj.mat.emissiveIntensity = val === maxLvl && maxLvl >= 2 ? 0.35 : 0;
+      updateSpriteLabel(obj.lbl, `${obj.p.name}: ${val}`, lvlBg[val]);
+    });
+
+    updateSpriteLabel(icsTopBadge, `Worst-Signal MAX → ICS ${lvlNames[maxLvl]}`, lvlBg[maxLvl]);
+
+    const lblT = controlsBar?.querySelector('#lbl-3d-t');
+    const lblSurge = controlsBar?.querySelector('#lbl-3d-surge');
+    const lblStat = controlsBar?.querySelector('#lbl-3d-s6-stat');
+    if (lblT) lblT.textContent = `${T} ปี`;
+    if (lblSurge) lblSurge.textContent = `ระดับ ${surgeVal.toFixed(0)}`;
+    if (lblStat) {
+      lblStat.innerHTML = `I(15น.) = <strong>${i15.toFixed(1)} มม./ชม.</strong> | AEP = <strong>${aepPct.toFixed(1)}%/ปี</strong> | ICS = <strong style="color:${maxLvl >= 3 ? '#dc2626' : '#0369a1'}">${lvlNames[maxLvl]}</strong>`;
+    }
+  }
+
+  // =========================================================================
   // UI Synchronization, Controls & Scene Switching
   // =========================================================================
   function resetCameraForScene(id) {
-    if (id === 'canal_tide') {
+    if (id === 'uh_convolution') {
+      camera.position.set(1.2, 8.6, 12.8);
+      controls.target.set(0, 1.3, 0.6);
+    } else if (id === 'canal_tide') {
       camera.position.set(7.8, 5.4, 8.6);
       controls.target.set(0, 1.4, 0.8);
     } else if (id === 'ahp_stack') {
       camera.position.set(9.6, 8.5, 11.4);
       controls.target.set(0, 3.0, 0);
+    } else if (id === 'idf_ics') {
+      camera.position.set(2.4, 7.8, 12.4);
+      controls.target.set(0.4, 2.0, 0.2);
     } else {
       camera.position.set(0.4, 9.6, 13.4);
       controls.target.set(0, 1.1, 0);
@@ -604,7 +903,20 @@ export async function mountTheory3dStage({ containerEl, demData = null, nongprue
         state.s1Cn = Number(e.target.value);
         updateScene1Physics();
       });
-      captionEl.innerHTML = `<strong>ฉาก 1 (SCS-CN + D8 Overland):</strong> เม็ดฝนสีฟ้าตกบนพื้นดินจริง <code>Copernicus DEM 24×25</code> ต.หนองปรือ เกิดน้ำท่า <code>Q = (P − I<sub>a</sub>)² / (P − I<sub>a</sub> + S)</code> แล้วอนุภาคสีเหลืองไหลตามความชันชันสุด 8 ทิศ (<code>D8</code>) ลงแอ่งลุ่มต่ำจนระดับน้ำขังยกตัวขึ้น`;
+      captionEl.innerHTML = `<strong>ฉาก 1 (ทฤษฎีที่ 1 — SCS-CN + D8 Overland):</strong> เม็ดฝนสีฟ้าตกบนพื้นดินจริง <code>Copernicus DEM 24×25</code> ต.หนองปรือ เกิดน้ำท่า <code>Q = (P − I<sub>a</sub>)² / (P − I<sub>a</sub> + S)</code> แล้วอนุภาคสีเหลืองไหลตามความชันชันสุด 8 ทิศ (<code>D8</code>) ลงแอ่งลุ่มต่ำจนระดับน้ำขังยกตัวขึ้น`;
+    } else if (activeSceneId === 'uh_convolution') {
+      controlsBar.innerHTML = `
+        <label class="three-ctrl-item">เวลาเดินทางน้ำ T<sub>c</sub> (ม.1): <strong id="lbl-3d-tc">${state.uhTcHr.toFixed(1)} ชม.</strong>
+          <input id="in-3d-tc" type="range" min="3.0" max="11.0" step="0.2" value="${state.uhTcHr}" />
+        </label>
+        <span id="lbl-3d-uh-stat" class="three-live-stat">กำลังคำนวณ Unit Hydrograph...</span>
+      `;
+      controlsBar.querySelector('#in-3d-tc')?.addEventListener('input', (e) => {
+        state.uhTcHr = Number(e.target.value);
+        updateSceneUhGeometry();
+      });
+      updateSceneUhGeometry();
+      captionEl.innerHTML = `<strong>ฉาก 2 (ทฤษฎีที่ 2 — Unit Hydrograph Convolution 3D):</strong> แท่งฝนส่วนเกิน <code>Δq</code> 3 ช่วงซ้อนทับกับกราฟหนึ่งหน่วยของ ม.1, ม.2, ม.3 กลายเป็นคลื่นน้ำหลากรวมด้านหน้า <code>Q<sub>in</sub>(t)</code> แสดงให้เห็นว่ายอดน้ำสูงสุดเกิดช้ากว่ายอดฝน (<strong>Peak Lag</strong>) และเมื่อเพิ่มเวลาเดินทาง <i>T</i><sub>c</sub> ยอด <i>u</i><sub>p</sub> จะลดต่ำและฐานคลื่น <i>T</i><sub>b</sub> แผ่กว้างออก`;
     } else if (activeSceneId === 'canal_tide') {
       controlsBar.innerHTML = `
         <label class="three-ctrl-item">ระดับน้ำทะเลหนุนปลายทาง: <strong id="lbl-3d-tide">+${state.s2TideM.toFixed(1)} ม.</strong>
@@ -625,7 +937,7 @@ export async function mountTheory3dStage({ containerEl, demData = null, nongprue
         updateScene2Physics();
       });
       updateScene2Physics();
-      captionEl.innerHTML = `<strong>ฉาก 2 (Manning's V + Backwater / Tide-Locked):</strong> เมื่อระดับน้ำทะเลหนุนปลายทางสูงขึ้น ต้องปิดประตูระบายน้ำและลดความลาดชันประสิทธิผล <code>S<sub>eff</sub> = S<sub>0</sub>·(1 − 0.28·ΔH)</code> ทำให้อนุภาคการไหลช้าลงและน้ำอั้นเอ่อล้นตลิ่งทั้ง 2 ฝั่ง (สีแดง) หากไม่เปิดสถานีสูบน้ำ Polder ช่วยยกข้ามประตู`;
+      captionEl.innerHTML = `<strong>ฉาก 3 (ทฤษฎีที่ 3 — Manning's V + Backwater / Tide-Locked):</strong> เมื่อระดับน้ำทะเลหนุนปลายทางสูงขึ้น ต้องปิดประตูระบายน้ำและลดความลาดชันประสิทธิผล <code>S<sub>eff</sub> = S<sub>0</sub>·(1 − 0.28·ΔH)</code> ทำให้อนุภาคการไหลช้าลงและน้ำอั้นเอ่อล้นตลิ่งทั้ง 2 ฝั่ง (สีแดง) หากไม่เปิดสถานีสูบน้ำ Polder ช่วยยกข้ามประตู`;
     } else if (activeSceneId === 'bathtub_msl') {
       controlsBar.innerHTML = `
         <label class="three-ctrl-item">ระดับน้ำอ้างอิง ม.รทก.: <strong id="lbl-3d-msl">+${state.s3MslM.toFixed(1)} ม.รทก.</strong>
@@ -638,7 +950,7 @@ export async function mountTheory3dStage({ containerEl, demData = null, nongprue
         updateScene3Physics();
       });
       updateScene3Physics();
-      captionEl.innerHTML = `<strong>ฉาก 3 (Bathtub Flood Surface):</strong> ระนาบน้ำทะเลเทียบตรงกับความสูงภูมิประเทศ <code>Depth = max(0, H<sub>flood</sub> − Z<sub>ground</sub>)</code> — หมุดสีเขียว = พ้นน้ำ, หมุดสีแดง = จมใต้ระนาบน้ำ (เช่น สกายเลน +1.20 ม., สนง. อบต.หนองปรือ +1.89 ม., รร.ราชวินิตฯ +3.37 ม., วัดหนองปรือ +5.18 ม.)`;
+      captionEl.innerHTML = `<strong>ฉาก 4 (ทฤษฎีที่ 4 — Bathtub Flood Surface):</strong> ระนาบน้ำทะเลเทียบตรงกับความสูงภูมิประเทศ <code>Depth = max(0, H<sub>flood</sub> − Z<sub>ground</sub>)</code> — หมุดสีเขียว = พ้นน้ำ, หมุดสีแดง = จมใต้ระนาบน้ำ (เช่น สกายเลน +1.20 ม., สนง. อบต.หนองปรือ +1.89 ม., รร.ราชวินิตฯ +3.37 ม., วัดหนองปรือ +5.18 ม.)`;
     } else if (activeSceneId === 'ahp_stack') {
       controlsBar.innerHTML = `
         <label class="three-ctrl-item">ระยะแยก/รวมชั้นซ้อนทับ 3D: <strong id="lbl-3d-spread">${state.s4SpreadPct}%</strong>
@@ -651,7 +963,27 @@ export async function mountTheory3dStage({ containerEl, demData = null, nongprue
         updateScene4Positions(0);
       });
       updateScene4Positions(0);
-      captionEl.innerHTML = `<strong>ฉาก 4 (GIS-MCDA / AHP Overlay Stack):</strong> จำลองการซ้อนทับชั้นข้อมูลเชิงพื้นที่ทั้ง 7 ปัจจัยตามน้ำหนัก <code>FSI = Σ(w<sub>i</sub>·R<sub>i</sub>)</code> ลงบนฐานภูมิประเทศจริง เพื่อจำแนกดัชนีความเสี่ยงน้ำท่วม 5 ระดับใน ต.หนองปรือ`;
+      captionEl.innerHTML = `<strong>ฉาก 5 (ทฤษฎีที่ 5 — GIS-MCDA / AHP Overlay Stack):</strong> จำลองการซ้อนทับชั้นข้อมูลเชิงพื้นที่ทั้ง 7 ปัจจัยตามน้ำหนัก <code>FSI = Σ(w<sub>i</sub>·R<sub>i</sub>)</code> ลงบนฐานภูมิประเทศจริง เพื่อจำแนกดัชนีความเสี่ยงน้ำท่วม 5 ระดับใน ต.หนองปรือ`;
+    } else if (activeSceneId === 'idf_ics') {
+      controlsBar.innerHTML = `
+        <label class="three-ctrl-item">รอบปีเกิดซ้ำ T (IDF): <strong id="lbl-3d-t">${state.s6ReturnYr} ปี</strong>
+          <input id="in-3d-t" type="range" min="2" max="100" step="1" value="${state.s6ReturnYr}" />
+        </label>
+        <label class="three-ctrl-item">สัญญาณน้ำหนุน/คลองสูงสุด: <strong id="lbl-3d-surge">ระดับ ${state.s6SurgeSignal.toFixed(0)}</strong>
+          <input id="in-3d-surge" type="range" min="0" max="3" step="1" value="${state.s6SurgeSignal}" />
+        </label>
+        <span id="lbl-3d-s6-stat" class="three-live-stat">กำลังคำนวณ IDF &amp; ICS...</span>
+      `;
+      controlsBar.querySelector('#in-3d-t')?.addEventListener('input', (e) => {
+        state.s6ReturnYr = Number(e.target.value);
+        updateScene6IdfAndIcs();
+      });
+      controlsBar.querySelector('#in-3d-surge')?.addEventListener('input', (e) => {
+        state.s6SurgeSignal = Number(e.target.value);
+        updateScene6IdfAndIcs();
+      });
+      updateScene6IdfAndIcs();
+      captionEl.innerHTML = `<strong>ฉาก 6 (ทฤษฎีที่ 6 — 3D Sherman IDF Surface &amp; Worst-Signal ICS):</strong> ฝั่งซ้ายแสดงเมทริกซ์ความเข้มฝน <i>I</i>(<i>T</i>, <i>t</i>) และความน่าจะเป็น <code>AEP = 1/T</code> ส่วนฝั่งขวาแสดงเสา 4 สัญญาณ (<code>S<sub>rain</sub>, S<sub>canal</sub>, S<sub>tide</sub>, S<sub>MSL</sub></code>) ที่ทะลุระนาบเกณฑ์ <code>ICS 0–3</code> — แม้ฝนอยู่ระดับ 2 แต่หากน้ำหนุนทะลุระดับ 3 ระบบยกระดับเป็นวิกฤตทันที`;
     }
   }
 
@@ -810,6 +1142,14 @@ export async function mountTheory3dStage({ containerEl, demData = null, nongprue
           }
         }
         fp.needsUpdate = true;
+      } else if (activeSceneId === 'uh_convolution') {
+        const pulse = Math.sin(elapsed * 2.6) * 0.12;
+        uhRainMeshes.forEach((rm) => {
+          const h = rm.baseH * (1 + pulse * (rm.idx === 1 ? 1.4 : 0.7));
+          rm.bar.scale.y = h / rm.baseH;
+          rm.bar.position.y = h * 0.5;
+        });
+        uhPeakOrb.rotation.y += dt * 2.2;
       } else if (activeSceneId === 'canal_tide') {
         const dH = Math.max(0, state.s2TideM - 1.0);
         const slopeFactor = clamp(1 - 0.28 * dH, 0.45, 1.15);
@@ -840,6 +1180,9 @@ export async function mountTheory3dStage({ containerEl, demData = null, nongprue
         s3WaterPlane.position.y = elevToY(state.s3MslM) + Math.sin(elapsed * 2.0) * 0.025;
       } else if (activeSceneId === 'ahp_stack') {
         updateScene4Positions(Math.sin(elapsed * 1.4) * 0.04 * (state.s4SpreadPct / 100));
+      } else if (activeSceneId === 'idf_ics') {
+        idfBeacon.rotation.z += dt * 1.8;
+        idfBeacon.position.y += Math.sin(elapsed * 3.0) * 0.002;
       }
     }
 
