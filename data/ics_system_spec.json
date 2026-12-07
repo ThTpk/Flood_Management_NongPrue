@@ -1,0 +1,330 @@
+{
+  "metadata": {
+    "title": "ICS Information System Technical Specification — อบต.หนองปรือ อ.บางพลี จ.สมุทรปราการ",
+    "version": "1.0.0",
+    "last_updated": "2026-12-07",
+    "prepared_by": "ผู้บริหารเหตุการณ์ฉุกเฉินน้ำท่วม (Flood Incident Commander) — ทีม GIS_Flooding",
+    "target_developer": "Agent 2 (GIS & Flood Web Developer)",
+    "target_webapp_root": "webapp/",
+    "hosting_architecture": "Client-side Static Web Application (GitHub Pages: Vanilla HTML/CSS/ES Modules + Leaflet 1.9.4 + localStorage + JSON/Markdown Export)",
+    "source_matrix": "emergency/02_incident_action_matrix.json",
+    "source_playbook": "emergency/01_flood_ics_playbook_nongprue.md",
+    "transparency_policy": {
+      "require_demo_and_verification_labels": true,
+      "no_fabricated_equipment_or_official_shelters": true,
+      "unverified_shelter_badge_th": "รอตรวจรับรองหน้างาน",
+      "placeholder_pump_badge_th": "ค่าตั้งต้นแบบจำลอง (ปรับแก้ตามจริงได้)"
+    }
+  },
+  "ui_modules": [
+    {
+      "module_path": "js/models/icsEscalation.js",
+      "type": "model",
+      "responsibility": "ประเมินระดับเหตุการณ์ 0–3 แบบ Worst-Signal Escalation จาก 4 สัญญาณเฉพาะสมุทรปราการ (rain24hMm, maxCanalPumpLoadRatio, tideDownstreamLevel, waterLevelMsl) พร้อมระบุ Primary Trigger, คำนวณ AEP = 1/T และสร้างข้อความ SitRep/CBS/ประกาศประชาชน",
+      "exports": [
+        "evaluateWorstSignalEscalation(signals)",
+        "computeAnnualExceedanceProbability(returnPeriodYears)",
+        "buildSitRepText(state)",
+        "buildCbsRequestText(state)",
+        "buildCitizenAlertText(state)"
+      ]
+    },
+    {
+      "module_path": "js/ui/icsCommandPanel.js",
+      "type": "ui",
+      "responsibility": "เรนเดอร์แถบ Worst-Signal 4 สัญญาณ (รวมตัวเลือกสถานะน้ำทะเลหนุน–ชลหารพิจิตร), คำเตือน AEP/Model vs Forecast, ลิงก์ตรวจเทียบข้อมูลสด, แท็บบัญชาการ ICS (Checklist รายบทบาทบันทึกใน localStorage), SOP 5 จุดเสี่ยง, ตัวจัดการทรัพยากร/ศูนย์พักพิง, เครื่องมือสร้าง SitRep/CBS/ประกาศประชาชน และตารางสายด่วนบางพลี–สมุทรปราการ"
+    },
+    {
+      "module_path": "js/ui/citizenEmergencyView.js",
+      "type": "ui",
+      "responsibility": "มุมมองโหมดประชาชน (body.citizen-mode) แสดงสถานะ 3 หมู่บ้าน (ม.1 คลองหนองงูเห่า, ม.2 คลองควาย, ม.3 ร่วมใจพัฒนา), สถานะถนนเปิด/ปิด 5 จุด, ศูนย์พักพิง (แสดงเฉพาะที่ตรวจรับรองแล้ว หรือแจ้งรอ อบต.หนองปรือ ยืนยัน), และปุ่มสายด่วนโทรออก (02-300-9590, 1784, 1669, 1586, 1130, 1125)"
+    },
+    {
+      "module_path": "js/ui/gisMap.js",
+      "type": "ui_extension",
+      "responsibility": "เพิ่ม 4 operational ICS Leaflet layers (ics_command_posts, ics_shelter_candidates, ics_road_crossings, ics_pump_sandbag_deployments) และ focusCoordinates(lat, lon, zoom)"
+    },
+    {
+      "module_path": "js/ui/actionCenter.js",
+      "type": "ui_extension",
+      "responsibility": "อัปเกรด checkedIds จาก in-memory Set ให้บันทึกและกู้คืนจาก localStorage พร้อมเชื่อมต่อระดับ ICS ปัจจุบัน"
+    },
+    {
+      "module_path": "js/main.js",
+      "type": "controller_extension",
+      "responsibility": "เชื่อมสัญญาณผลจำลองเข้า icsEscalation, ฟัง event เปลี่ยนสถานะถนน/น้ำทะเลหนุน/ทรัพยากร/ศูนย์พักพิง, อัปเดตแผนที่และโหมดประชาชนแบบเรียลไทม์"
+    }
+  ],
+  "local_storage_schema": {
+    "storage_key": "nongprue_ics_ops_state_v1",
+    "version": 1,
+    "fields": {
+      "tide_downstream_level": "number (0 | 1 | 2 | 3)",
+      "tide_downstream_note": "string",
+      "checked_ics_tasks": "Record<string, { checked: boolean, checked_at: string }>",
+      "checked_action_center_tasks": "string[]",
+      "road_statuses": "Record<string, 'OPEN' | 'CAUTION_SMALL_CARS' | 'DETOUR_CLOSED'>",
+      "shelters": "Record<string, { verified_by_sao: boolean, checklist_5: boolean[], capacity_people: number, current_evacuees: number, note: string }>",
+      "custom_shelters": "Array<{ id: string, name_th: string, moo: number | null, lat: number | null, lon: number | null, verified_by_sao: boolean, capacity_people: number, current_evacuees: number }>",
+      "resources_by_zone": "Record<string, { pumps_count: number, total_pump_cms: number, pump_status: 'STANDBY' | 'RUNNING' | 'FAULT', sandbags_deployed: number, boats_count: number, trucks_count: number, is_user_verified_inventory: boolean }>"
+    }
+  },
+  "escalation_rules": {
+    "policy": "Worst-Signal Escalation (final_level = max(rain_level, canal_pump_lr_level, tide_downstream_level, msl_level))",
+    "levels": [
+      { "level": 0, "id": "level_0_normal", "code": "GREEN", "color": "#22c55e", "label_th": "ระดับ 0: ปกติ" },
+      { "level": 1, "id": "level_1_watch", "code": "YELLOW", "color": "#eab308", "label_th": "ระดับ 1: เฝ้าระวัง" },
+      { "level": 2, "id": "level_2_warning", "code": "ORANGE", "color": "#f97316", "label_th": "ระดับ 2: แจ้งเตือน / เปิด กอปภ." },
+      { "level": 3, "id": "level_3_critical_evacuation", "code": "RED", "color": "#ef4444", "label_th": "ระดับ 3: วิกฤต / อพยพ" }
+    ],
+    "signal_thresholds": {
+      "signal_1_rain_24h_mm": {
+        "level_0": "< 60.0",
+        "level_1": "60.0 - 89.9",
+        "level_2": "90.0 - 150.0",
+        "level_3": "> 150.0"
+      },
+      "signal_2_canal_pump_load_ratio": {
+        "monitored_points_8": [
+          { "id": "pt_khlong_nong_ngu_hao", "name_th": "คลองหนองงูเห่า (ม.1)", "is_demo_parameter": true },
+          { "id": "pt_khlong_khwai", "name_th": "คลองควาย (ม.2)", "is_demo_parameter": true },
+          { "id": "pt_khlong_nong_prue", "name_th": "คลองหนองปรือ (ช่วงวัดหนองปรือ–ซอยศรัทธาธรรม ม.2)", "is_demo_parameter": true },
+          { "id": "pt_udomsap_ruamjai8", "name_th": "ลำราง/ท่อระบายน้ำซอยอุดมทรัพย์ – ถ.หนองปรือร่วมใจพัฒนา 8 (ม.3)", "is_demo_parameter": true },
+          { "id": "pt_nayok_sukchat_kulap", "name_th": "ลำราง/ท่อระบายน้ำซอยนายกสุขชาติ – ซอยกุหลาบพัฒนา (ม.2)", "is_demo_parameter": true },
+          { "id": "pt_khlong_chorakhe_yai", "name_th": "คลองจระเข้ใหญ่ (จุดวัดน้ำวัดศรีวารีน้อย)", "is_demo_parameter": true },
+          { "id": "pt_khlong_samrong", "name_th": "คลองสำโรง (ช่วง อ.บางพลี)", "is_demo_parameter": true },
+          { "id": "pt_chonlaharn_prawet", "name_th": "โครงข่ายชลหารพิจิตร / คลองประเวศบุรีรมย์ (สถานีสูบน้ำชลหารพิจิตร 1–2)", "is_demo_parameter": true }
+        ],
+        "level_0": "ทุกจุด L_R < 0.80",
+        "level_1": "จุดใดจุดหนึ่ง L_R 0.80-0.99 หรือซอยลุ่มต่ำเริ่มมีน้ำขังรอระบาย",
+        "level_2": "คลอง/จุดระบายหลัก L_R >= 1.00 หรือสถานีสูบน้ำขัดข้อง/ไฟดับ",
+        "level_3": "L_R >= 1.50 หลายจุดพร้อมกัน หรือพนังกั้นน้ำ/กำแพงชุมชนรั่ว–พัง"
+      },
+      "signal_3_tide_and_downstream": [
+        { "level": 0, "label_th": "ปกติ (น้ำทะเลหนุนปกติ คลองสำโรง–ชลหารพิจิตร–คลองจระเข้ใหญ่ระบายได้)" },
+        { "level": 1, "label_th": "เฝ้าระวัง (น้ำทะเลหนุนปานกลาง ชลหารพิจิตร–คลองสำโรงเดินเครื่องสูบพร่องน้ำรับฝน)" },
+        { "level": 2, "label_th": "แจ้งเตือน (น้ำทะเลหนุนสูงต้องปิด ปตร. ช่วงน้ำขึ้น เกิด Backwater ในคลองสำโรง–จระเข้ใหญ่)" },
+        { "level": 3, "label_th": "วิกฤต (น้ำทะเลหนุนสูงป้อมพระจุลจอมเกล้าฯ 2.5–3.0 ม.รทก. ทับซ้อนฝนหนัก)" }
+      ],
+      "signal_4_water_level_msl": {
+        "level_0": "< +1.00",
+        "level_1": "+1.00 - +1.49",
+        "level_2": "+1.50 - +1.99",
+        "level_3": ">= +2.00 (ถึง +2.80+)"
+      }
+    }
+  },
+  "aep_return_periods": [
+    { "T_years": 2, "aep_pct": 50.0, "label_th": "รอบ 2 ปี (โอกาสเกิด 50%/ปี)" },
+    { "T_years": 5, "aep_pct": 20.0, "label_th": "รอบ 5 ปี (โอกาสเกิด 20%/ปี)" },
+    { "T_years": 10, "aep_pct": 10.0, "label_th": "รอบ 10 ปี (โอกาสเกิด 10%/ปี)" },
+    { "T_years": 25, "aep_pct": 4.0, "label_th": "รอบ 25 ปี (โอกาสเกิด 4%/ปี)" },
+    { "T_years": 50, "aep_pct": 2.0, "label_th": "รอบ 50 ปี (โอกาสเกิด 2%/ปี)" },
+    { "T_years": 100, "aep_pct": 1.0, "label_th": "รอบ 100 ปี (โอกาสเกิด 1%/ปี)" }
+  ],
+  "live_verification_links": [
+    { "id": "gistda_flood", "name_th": "GISTDA Flood (แผนที่น้ำท่วมดาวเทียม)", "url": "http://flood.gistda.or.th", "purpose_th": "ตรวจขอบเขตน้ำท่วมขังจริงจากดาวเทียม Near Real-Time" },
+    { "id": "thaiwater", "name_th": "ThaiWater / สสน. (สถานีคลองจระเข้ใหญ่-สมุทรปราการ)", "url": "https://www.thaiwater.net", "purpose_th": "ตรวจฝน 24 ชม., เรดาร์ฝน, และระดับน้ำวัดศรีวารีน้อย" },
+    { "id": "tmd", "name_th": "กรมอุตุนิยมวิทยา (TMD)", "url": "https://www.tmd.go.th", "purpose_th": "ติดตามพยากรณ์อากาศและประกาศเตือนภัยฝนตกหนัก" },
+    { "id": "rid_water", "name_th": "กรมชลประทาน (ชลหารพิจิตร / สมุทรปราการ)", "url": "https://water.rid.go.th", "purpose_th": "ติดตามการสูบน้ำ–ประตูระบายน้ำชลหารพิจิตรและคลองสำโรง" },
+    { "id": "navy_hydro_tide", "name_th": "กรมอุทกศาสตร์ กองทัพเรือ (น้ำขึ้น-น้ำลงป้อมพระจุลฯ)", "url": "https://www.navy.mi.th", "purpose_th": "ตรวจคาดการณ์เวลาน้ำทะเลหนุนสูงสุดอ่าวไทยตอนบน" },
+    { "id": "doh_hdms", "name_th": "กรมทางหลวง HDMS (ทล.34 เทพรัตน)", "url": "https://hdms.doh.go.th", "purpose_th": "ตรวจจุดน้ำท่วมสายทางหลวงแผ่นดินในเขตบางพลี" }
+  ],
+  "gis_operational_layers": [
+    {
+      "layer_id": "ics_command_posts",
+      "label_th": "ศูนย์บัญชาการ กอปภ.อบต.หนองปรือ และจุดสำรอง",
+      "default_visible": true,
+      "features": [
+        {
+          "id": "cmd_primary_sao_nongprue",
+          "name_th": "ศูนย์หลัก: สำนักงาน อบต.หนองปรือ (999/999 ม.1)",
+          "role": "PRIMARY_COMMAND_POST",
+          "lat": 13.66761,
+          "lon": 100.78569,
+          "dem_elevation_m_msl": null,
+          "phone": "02-300-9590",
+          "is_verified_location": true,
+          "note_th": "หากลานจอดรถชั้นล่างมีน้ำท่วมขัง ให้ย้ายห้องบัญชาการขึ้นชั้นบนหรือศูนย์สำรองที่ตรวจรับรองแล้ว"
+        },
+        {
+          "id": "cmd_backup_ratchawinit",
+          "name_th": "จุดพิจารณาเป็นศูนย์สำรอง: โรงเรียนราชวินิตสุวรรณภูมิ (ม.2)",
+          "role": "BACKUP_COMMAND_CANDIDATE",
+          "lat": 13.675061,
+          "lon": 100.779734,
+          "dem_elevation_m_msl": null,
+          "requires_field_verification_by_sao": true
+        }
+      ]
+    },
+    {
+      "layer_id": "ics_shelter_candidates",
+      "label_th": "สถานที่รอตรวจรับรองเป็นศูนย์พักพิงชั่วคราว (ต.หนองปรือ/บางพลี)",
+      "default_visible": true,
+      "verification_checklist_5": [
+        "1. ระดับพื้นอาคารชั้นพักพิงสูงพ้นระดับน้ำท่วมคาดการณ์และน้ำทะเลหนุน",
+        "2. เส้นทางเข้า–ออกด้วยรถยกสูง/เรือท้องแบนเข้าถึงได้ปลอดภัย",
+        "3. มีระบบน้ำประปา (กปน. MWA 1125) / น้ำดื่มและห้องสุขาเพียงพอ",
+        "4. มีไฟฟ้าปลอดภัย / เครื่องกำเนิดไฟฟ้าสำรอง (ประสาน กฟน. MEA 1130)",
+        "5. แยกโซนผู้สูงอายุ ผู้ป่วยติดเตียง และมีจุดคัดกรองส่งต่อ รพ.บางพลี (1669)"
+      ],
+      "features": [
+        {
+          "id": "shelter_cand_ratchawinit_suvarnabhumi",
+          "name_th": "โรงเรียนราชวินิตสุวรรณภูมิ (99/9 ม.2 ต.หนองปรือ)",
+          "moo": 2,
+          "lat": 13.675061,
+          "lon": 100.779734,
+          "dem_elevation_m_msl": null,
+          "suitability_tier": "PRIMARY_CANDIDATE_MULTISTORY",
+          "verified_by_sao": false,
+          "requires_field_verification_by_sao": true,
+          "default_capacity_people": null
+        },
+        {
+          "id": "shelter_cand_wat_nongprue",
+          "name_th": "วัดหนองปรือ (วัดราษฎร์นิมิตศรัทธาธรรม) & รร.วัดหนองปรือ (ม.2)",
+          "moo": 2,
+          "lat": 13.66932,
+          "lon": 100.76878,
+          "dem_elevation_m_msl": null,
+          "suitability_tier": "STAGING_AND_SECONDARY_CANDIDATE",
+          "verified_by_sao": false,
+          "requires_field_verification_by_sao": true,
+          "default_capacity_people": null
+        },
+        {
+          "id": "shelter_cand_hcu_external",
+          "name_th": "ม.หัวเฉียวเฉลิมพระเกียรติ (ถ.เทพรัตน กม.18 — นอกเขต ต.หนองปรือ)",
+          "moo": null,
+          "lat": 13.615841,
+          "lon": 100.752325,
+          "dem_elevation_m_msl": null,
+          "suitability_tier": "EXTERNAL_BACKUP_MOU_REQUIRED",
+          "verified_by_sao": false,
+          "requires_field_verification_by_sao": true,
+          "default_capacity_people": null
+        }
+      ]
+    },
+    {
+      "layer_id": "ics_road_crossings",
+      "label_th": "จุดเสี่ยงและสายทางจราจรสำคัญ (5 จุด)",
+      "default_visible": true,
+      "allowed_statuses": ["OPEN", "CAUTION_SMALL_CARS", "DETOUR_CLOSED"],
+      "features": [
+        {
+          "id": "road_udomsap_ruamjai8",
+          "name_th": "ซอยอุดมทรัพย์ – ถ.หนองปรือร่วมใจพัฒนา 8 (ม.3)",
+          "moo": "ม.3",
+          "lat": 13.675,
+          "lon": 100.785,
+          "coord_status": "estimated_zone_center_pending_rtk",
+          "source_note": "แผนเผชิญเหตุ อบต.หนองปรือ ปี 2568 (extracted_proposal.txt)",
+          "road_agency": "อบต.หนองปรือ (02-300-9590)",
+          "default_status": "OPEN"
+        },
+        {
+          "id": "road_satthatham_wat_nongprue",
+          "name_th": "ซอยศรัทธาธรรม – วัดหนองปรือ – รร.ราชวินิตสุวรรณภูมิ (ม.2)",
+          "moo": "ม.2",
+          "lat": 13.66932,
+          "lon": 100.76878,
+          "coord_status": "verified_temple_landmark",
+          "source_note": "แผนเผชิญเหตุ อบต.หนองปรือ ปี 2568 & พิกัดวัดหนองปรือ",
+          "road_agency": "อบต.หนองปรือ (02-300-9590)",
+          "default_status": "OPEN"
+        },
+        {
+          "id": "road_nayok_sukchat_kulap",
+          "name_th": "ซอยนายกสุขชาติ – ซอยกุหลาบพัฒนา – บ้านคลองควาย (ม.2)",
+          "moo": "ม.2",
+          "lat": 13.665,
+          "lon": 100.774,
+          "coord_status": "estimated_zone_center_pending_rtk",
+          "source_note": "แผนเผชิญเหตุ อบต.หนองปรือ ปี 2568 (extracted_proposal.txt)",
+          "road_agency": "อบต.หนองปรือ (02-300-9590)",
+          "default_status": "OPEN"
+        },
+        {
+          "id": "road_wat_siwaree_noi",
+          "name_th": "ถนน/ซอยวัดศรีวารีน้อย – สะพานคลองจระเข้ใหญ่ (รอยต่อบางเสาธง–ลาดกระบัง)",
+          "moo": "รอยต่อ ม.1–ม.2 / อ.บางเสาธง",
+          "lat": 13.66943,
+          "lon": 100.80058,
+          "coord_status": "verified_landmark_reach",
+          "source_note": "จุดเสี่ยงน้ำท่วมขัง 30–60 ซม. และสถานีวัดน้ำวัดศรีวารีน้อย",
+          "road_agency": "กรมทางหลวงชนบท (1146) / อบต.ศีรษะจรเข้ใหญ่ (02-312-8167 ถึง 9)",
+          "default_status": "OPEN"
+        },
+        {
+          "id": "road_thepharat_km18_kingkaew",
+          "name_th": "ทล.34 ถ.เทพรัตน (บางนา–ตราด กม.15–18 หน้า ม.หัวเฉียวฯ) – กิ่งแก้ว",
+          "moo": "ทางหลวงหลักรอบเขต ต.หนองปรือ",
+          "lat": 13.615841,
+          "lon": 100.752325,
+          "coord_status": "verified_landmark_reach",
+          "source_note": "แนวทางหลวงแผ่นดิน ทล.34 คู่ขนานและทางเชื่อมสุวรรณภูมิ–อบต.ราชาเทวะ",
+          "road_agency": "แขวงทางหลวงสมุทรปราการ (1586 / 02-397-4103) / อบต.ราชาเทวะ (02-312-4034 ถึง 7)",
+          "default_status": "OPEN"
+        }
+      ]
+    },
+    {
+      "layer_id": "ics_pump_sandbag_deployments",
+      "label_th": "จุดวางกำลังเครื่องสูบน้ำ & กระสอบทราย (ค่าตั้งต้นปรับได้)",
+      "default_visible": false,
+      "seed_zones": [
+        {
+          "zone_id": "zone_m1_khlong_nong_ngu_hao",
+          "name_th": "โซน ม.1 บ้านคลองหนองงูเห่า (สำนักงาน อบต.หนองปรือ)",
+          "lat": 13.652463,
+          "lon": 100.75656,
+          "model_default_pump_cms": 0.0,
+          "is_configurable_placeholder": true,
+          "note_th": "ค่าตั้งต้นแบบจำลอง (Demo) — กรุณากรอกจำนวนและกำลังเครื่องสูบน้ำจริงของ อบต. หน้างาน"
+        },
+        {
+          "zone_id": "zone_m2_khlong_khwai",
+          "name_th": "โซน ม.2 บ้านคลองควาย (ศรัทธาธรรม–นายกสุขชาติ–วัดหนองปรือ)",
+          "lat": 13.66932,
+          "lon": 100.76878,
+          "model_default_pump_cms": 0.0,
+          "is_configurable_placeholder": true,
+          "note_th": "ค่าตั้งต้นแบบจำลอง (Demo) — กรุณากรอกจำนวนและกำลังเครื่องสูบน้ำจริงของ อบต. หน้างาน"
+        },
+        {
+          "zone_id": "zone_m3_ruamjai_phatthana",
+          "name_th": "โซน ม.3 บ้านร่วมใจพัฒนา (ซอยอุดมทรัพย์–ร่วมใจพัฒนา 8)",
+          "lat": 13.675,
+          "lon": 100.785,
+          "model_default_pump_cms": 0.0,
+          "is_configurable_placeholder": true,
+          "note_th": "ค่าตั้งต้นแบบจำลอง (Demo) — กรุณากรอกจำนวนและกำลังเครื่องสูบน้ำจริงของ อบต. หน้างาน"
+        }
+      ]
+    }
+  ],
+  "report_templates": {
+    "sitrep_template_th": "รายงานสถานการณ์อุทกภัย (SitRep) — กอปภ.อบต.หนองปรือ อ.บางพลี จ.สมุทรปราการ\nวัน/เวลา: {{timestamp}}\nระดับบัญชาการเหตุการณ์: {{ics_level_label}} ({{ddpm_statutory_level}})\nสัญญาณหลักที่ยกระดับ (Worst-Signal): {{primary_trigger_reason}}\n1) ปริมาณฝน 24 ชม.: {{rain_24h_mm}} มม. | น้ำทะเลหนุน/ชลหารพิจิตร: {{tide_status_label}} | ระดับน้ำอ้างอิง: {{flood_msl}} ม.รทก.\n2) จุดคลอง/สถานีสูบน้ำที่มีภาระเกินเกณฑ์ (L_R >= 1.0): {{overflow_canals_summary}}\n3) สถานะเส้นทางจราจร: {{road_statuses_summary}}\n4) ทรัพยากรปฏิบัติงานและศูนย์พักพิง: {{resources_and_shelters_summary}}\n5) ข้อเสนอ/การประสานงานสนับสนุน: {{support_request}}\nผู้รายงาน: กอปภ.อบต.หนองปรือ (โทร. 02-300-9590)",
+    "cbs_request_template_th": "แบบคำขอส่งข้อความแจ้งเตือนภัยฉุกเฉิน Cell Broadcast Service (CBS)\nถึง: กรมป้องกันและบรรเทาสาธารณภัย (1784) / สำนักงาน ปภ.จ.สมุทรปราการ (02-382-6040 ถึง 2)\nพื้นที่เป้าหมาย: ต.หนองปรือ อ.บางพลี จ.สมุทรปราการ (ครอบคลุม ม.1 บ้านคลองหนองงูเห่า, ม.2 บ้านคลองควาย, ม.3 บ้านร่วมใจพัฒนา)\nระดับความรุนแรง: {{ics_level_label}} | สาเหตุ: {{primary_trigger_reason}}\nร่างข้อความแจ้งเตือนประชาชน (TH-ALERT): \"[กอปภ.อบต.หนองปรือ] เตือนภัยน้ำท่วมขังและน้ำทะเลหนุนระดับวิกฤต พื้นที่ ม.1-ม.3 ต.หนองปรือ อ.บางพลี โปรดยกของขึ้นที่สูง ตัดไฟจุดเสี่ยง (MEA 1130) หลีกเลี่ยงเส้นทาง {{closed_roads_short}} อพยพตามประกาศ อบต. โทร 02-300-9590 หรือ 1784\"\nผู้รับรองคำขอ: ผู้อำนวยการท้องถิ่น (นายก อบต.หนองปรือ)",
+    "citizen_announcement_template_th": "ประกาศแจ้งเตือนภัยน้ำท่วม — องค์การบริหารส่วนตำบลหนองปรือ (โทร. 02-300-9590)\nเวลา: {{timestamp}} | สถานะ: {{ics_level_label}}\nขอให้ประชาชน ม.1 บ้านคลองหนองงูเห่า, ม.2 บ้านคลองควาย, ม.3 บ้านร่วมใจพัฒนา เตรียมความพร้อม:\n- เส้นทางที่ควรหลีกเลี่ยง/ระมัดระวัง: {{road_statuses_summary}}\n- จุดอพยพ/ศูนย์พักพิง: {{verified_shelters_or_notice}}\n- เจ็บป่วยฉุกเฉินโทร 1669 / รพ.บางพลี 02-752-4500 | ไฟฟ้าขัดข้อง/ไฟรั่ว MEA 1130 (เขตบางพลี 02-769-5200) | น้ำประปา MWA 1125 | แจ้งภัย ปภ. 1784"
+  },
+  "citizen_view_spec": {
+    "villages": [
+      { "id": "moo1_khlong_nong_ngu_hao", "moo": 1, "name_th": "ม.1 บ้านคลองหนองงูเห่า", "main_roads": ["พื้นที่รอบ อบต.หนองปรือ", "แนวเชื่อม ถ.วัดศรีวารีน้อย"] },
+      { "id": "moo2_khlong_khwai", "moo": 2, "name_th": "ม.2 บ้านคลองควาย", "main_roads": ["ซอยศรัทธาธรรม", "ซอยนายกสุขชาติ", "ซอยกุหลาบพัฒนา", "วัดหนองปรือ–รร.ราชวินิตสุวรรณภูมิ"] },
+      { "id": "moo3_ruamjai_phatthana", "moo": 3, "name_th": "ม.3 บ้านร่วมใจพัฒนา", "main_roads": ["ซอยอุดมทรัพย์", "ถ.หนองปรือร่วมใจพัฒนา 8"] }
+    ],
+    "emergency_quick_dials": [
+      { "label_th": "อบต.หนองปรือ", "tel": "023009590", "display": "02-300-9590" },
+      { "label_th": "ปภ. แจ้งภัย 24 ชม.", "tel": "1784", "display": "1784" },
+      { "label_th": "กู้ชีพฉุกเฉิน / รพ.บางพลี", "tel": "1669", "display": "1669 / 02-752-4500" },
+      { "label_th": "การไฟฟ้านครหลวง (MEA)", "tel": "1130", "display": "1130 / 02-769-5200" },
+      { "label_th": "การประปานครหลวง (MWA)", "tel": "1125", "display": "1125" },
+      { "label_th": "ทางหลวง (ทล.34 เทพรัตน)", "tel": "1586", "display": "1586 / ทช. 1146" }
+    ],
+    "unverified_shelter_fallback_message_th": "อยู่ระหว่างรอ กอปภ.อบต.หนองปรือ ตรวจรับรองและประกาศศูนย์พักพิงชั่วคราวอย่างเป็นทางการ — กรุณาติดต่อ อบต.หนองปรือ 02-300-9590 เพื่อรับทราบจุดอพยพที่เปิดใช้งานจริงและตรวจสอบเส้นทางรถยกสูง/เรือรับส่ง"
+  }
+}

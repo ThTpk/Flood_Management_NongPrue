@@ -1,0 +1,1512 @@
+{
+  "metadata": {
+    "project_name": "ระบบ GIS และแบบจำลองทางคณิตศาสตร์วิเคราะห์จุดเสี่ยงน้ำท่วม–คาดการณ์การไหลของน้ำ อบต.หนองปรือ",
+    "target_area": {
+      "sao_name_th": "องค์การบริหารส่วนตำบลหนองปรือ (อบต.หนองปรือ)",
+      "subdistrict": "หนองปรือ (Nong Prue)",
+      "district": "บางพลี (Bang Phli)",
+      "province": "สมุทรปราการ (Samut Prakan)",
+      "dopa_code": "110309",
+      "postal_code": "10540 (10543 ในอาคารท่าอากาศยานสุวรรณภูมิ)",
+      "basin": "ลุ่มน้ำเจ้าพระยาตอนล่างฝั่งตะวันออก / พื้นที่โครงการส่งน้ำและบำรุงรักษาชลหารพิจิตร",
+      "area_sqkm_from_geometry": 27.844,
+      "population_approx": 3548,
+      "population_male": 1733,
+      "population_female": 1815,
+      "households_approx": 2163,
+      "population_source": "กรมพัฒนาที่ดิน (ldd.go.th) / ข้อมูลทะเบียนราษฎร์ 3 หมู่บ้าน",
+      "jurisdiction_note": "อบต.หนองปรือ ดูแลพื้นที่ ม.1 บ้านคลองหนองงูเห่า (664 ครัวเรือน, 946 คน), ม.2 บ้านคลองควาย (388 ครัวเรือน, 1,183 คน) และ ม.3 บ้านร่วมใจพัฒนา (1,111 ครัวเรือน, 1,419 คน); พื้นที่ส่วนใหญ่ครอบคลุมท่าอากาศยานสุวรรณภูมิฝั่งตะวันออก"
+    },
+    "methodology_template_source": "ข้อเสนอโครงการศึกษาแนวทางป้องกันและบรรเทาปัญหาอุทกภัย อบต.หนองปรือ อ.บางพลี จ.สมุทรปราการ โดย สจล. (extracted_proposal.txt) และแผนเผชิญเหตุอุทกภัย อบต.หนองปรือ ปี 2568",
+    "prepared_by": "Agent 1 (Flood Research & Modeling Analyst)",
+    "version": "1.0.0",
+    "last_updated": "2026-12-07",
+    "data_transparency_notice": "พิกัดจาก Nominatim/OSM, แนวเขต GeoThai/boundaries (110309), ลำน้ำ OSM Overpass, ความสูง DEM Copernicus GLO-90, สถิติประชากร ldd.go.th, สถิติภูมิอากาศ WMO กรุงเทพฯ/บางนา, กำลังสูบน้ำชลหารพิจิตร–สุวรรณภูมิ และตาราง CN/Manning เป็นข้อมูลจริง ส่วนจุดศูนย์กลาง ม.2 คลองควาย, พิกัดประมาณการจุดเสี่ยงในซอย, หน้าตัดคลองออกแบบ และสัมประสิทธิ์ IDF ทดลองเป็นค่าสาธิต (is_demo_parameter=true) จนกว่าจะสำรวจภาคสนามด้วย GNSS/RTK"
+  },
+  "spatial_reference": {
+    "crs": "EPSG:4326",
+    "recommended_metric_crs_for_gis": "EPSG:32647 (WGS 84 / UTM Zone 47N)",
+    "map_center": {
+      "lat": 13.676,
+      "lon": 100.766,
+      "zoom": 13
+    },
+    "verified_points": [
+      {
+        "id": "sao_nongprue_office",
+        "name_th": "สำนักงาน อบต.หนองปรือ",
+        "category": "administration",
+        "moo": 1,
+        "address": "999/999 หมู่ที่ 1 ถ.หนองปรือร่วมใจพัฒนา (ถ.วัดศรีวารีน้อย) ต.หนองปรือ อ.บางพลี จ.สมุทรปราการ 10540",
+        "lat": 13.666421,
+        "lon": 100.7645415,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim (อบต.หนองปรือ) & nongpruesao.go.th"
+      },
+      {
+        "id": "moo1_khlong_nong_ngu_hao",
+        "name_th": "ม.1 บ้านคลองหนองงูเห่า (จุดอ้างอิง: วัดหนองปรือ / วัดราษฎร์นิมิตศรัทธาธรรม)",
+        "category": "village",
+        "moo": 1,
+        "notes": "ชุมชนริมคลองหนองงูเห่า ใกล้สำนักงาน อบต.หนองปรือ (664 ครัวเรือน, 946 คน)",
+        "lat": 13.6689131,
+        "lon": 100.7675947,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim & watthai.co (วัดหนองปรือ)"
+      },
+      {
+        "id": "moo2_khlong_khwai",
+        "name_th": "ม.2 บ้านคลองควาย (พื้นที่ประมาณการโซนซอยศรัทธาธรรม–นายกสุขชาติ–กุหลาบพัฒนา)",
+        "category": "village",
+        "moo": 2,
+        "notes": "ชุมชนพื้นที่ลุ่มต่ำแนวคลองควาย (388 ครัวเรือน, 1,183 คน) — จุดเสี่ยงตามแผนเผชิญเหตุ 2568 ต้องยืนยันพิกัดซอยภาคสนาม",
+        "lat": 13.6585,
+        "lon": 100.772,
+        "is_demo_geometry": true,
+        "source": "ประมาณการศูนย์กลางโซน ม.2 บ้านคลองควาย ตามแนวคลองควาย (OSM way/1263432052) และแผนเผชิญเหตุ อบต.หนองปรือ 2568"
+      },
+      {
+        "id": "moo3_ruamjai_phatthana",
+        "name_th": "ม.3 บ้านร่วมใจพัฒนา (จุดอ้างอิง: รร.ราชวินิตสุวรรณภูมิ / ถ.ซอยอุดมทรัพย์)",
+        "category": "village",
+        "moo": 3,
+        "notes": "ชุมชนหนาแน่นที่สุดของตำบล (1,111 ครัวเรือน, 1,419 คน) ครอบคลุมซอยอุดมทรัพย์และ ถ.หนองปรือร่วมใจพัฒนา 8 ตามแผนเผชิญเหตุ 2568",
+        "lat": 13.675061,
+        "lon": 100.779734,
+        "is_demo_geometry": false,
+        "source": "maptons.com / yellowpages.co.th (รร.ราชวินิตสุวรรณภูมิ / ถ.อุดมทรัพย์)"
+      },
+      {
+        "id": "wat_srivaree_noi",
+        "name_th": "วัดศรีวารีน้อย (จุดเชื่อมต่อ ถ.วัดศรีวารีน้อย รอยต่อ ต.ศีรษะจรเข้ใหญ่)",
+        "category": "landmark",
+        "notes": "จุดเชื่อมต่อโครงข่ายคมนาคมและคลองจระเข้ใหญ่ฝั่งตะวันออก",
+        "lat": 13.6691621,
+        "lon": 100.7992583,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim"
+      },
+      {
+        "id": "suvarnabhumi_east_fz",
+        "name_th": "เขตปลอดอากร ท่าอากาศยานสุวรรณภูมิ (ฝั่งตะวันออก ต.หนองปรือ)",
+        "category": "infrastructure",
+        "notes": "พื้นที่คันล้อมสนามบินสุวรรณภูมิและบ่อหน่วงน้ำภายในเขตสนามบิน",
+        "lat": 13.7048899,
+        "lon": 100.749898,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim"
+      },
+      {
+        "id": "happy_healthy_bike_lane",
+        "name_th": "ทางเข้าสนามลู่ปั่นจักรยานเจริญสุขมงคลจิต (สกายเลน)",
+        "category": "landmark",
+        "lat": 13.7092319,
+        "lon": 100.7804413,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim"
+      },
+      {
+        "id": "bangna_trat_km18",
+        "name_th": "ทล.34 ถ.เทพรัตน (บางนา–ตราด ช่วงทางเข้า ถ.วัดศรีวารีน้อย)",
+        "category": "highway",
+        "lat": 13.606895,
+        "lon": 100.7709185,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim"
+      },
+      {
+        "id": "king_kaew_road",
+        "name_th": "ถนนกิ่งแก้ว (ฝั่งตะวันตก ท่าอากาศยานสุวรรณภูมิ)",
+        "category": "highway",
+        "lat": 13.6960183,
+        "lon": 100.7315316,
+        "is_demo_geometry": false,
+        "source": "OpenStreetMap Nominatim"
+      }
+    ],
+    "demo_schematic_polylines": {
+      "is_demo_geometry": true,
+      "warning_th": "แนวเส้นถนนสายหลักเป็นเส้นโครงร่างอ้างอิงจากพิกัดจุดสำคัญ (สำหรับคลองในพื้นที่ใช้เส้นจริง 267 features จาก nongprue_waterways.geojson เป็นหลัก)",
+      "highways": [
+        {
+          "id": "wat_srivaree_noi_rd",
+          "name_th": "ถ.วัดศรีวารีน้อย / ถ.หนองปรือร่วมใจพัฒนา (ซอยลาดกระบัง 54)",
+          "role": "ถนนสายหลักผ่ากลางเขต อบต.หนองปรือ เชื่อม ทล.34 บางนา-ตราด กับ ลาดกระบัง",
+          "coordinates": [
+            [
+              13.713,
+              100.779
+            ],
+            [
+              13.686,
+              100.776
+            ],
+            [
+              13.6664,
+              100.7645
+            ],
+            [
+              13.65,
+              100.768
+            ],
+            [
+              13.6069,
+              100.7709
+            ]
+          ]
+        },
+        {
+          "id": "hwy_34_bangna_trat",
+          "name_th": "ทล.34 ถ.เทพรัตน (บางนา–ตราด กม.15–22)",
+          "role": "ถนนสายหลักทางใต้เชื่อมต่อ ถ.กิ่งแก้ว – ถ.วัดศรีวารีน้อย – คลองบางโฉลง",
+          "coordinates": [
+            [
+              13.628,
+              100.722
+            ],
+            [
+              13.618,
+              100.748
+            ],
+            [
+              13.6069,
+              100.7709
+            ],
+            [
+              13.597,
+              100.804
+            ]
+          ]
+        },
+        {
+          "id": "king_kaew_rd",
+          "name_th": "ถนนกิ่งแก้ว (ฝั่งตะวันตกของสนามบินสุวรรณภูมิ)",
+          "role": "เส้นทางคมนาคมหลักแนวเหนือ–ใต้เชื่อมลาดกระบังกับบางพลี",
+          "coordinates": [
+            [
+              13.718,
+              100.732
+            ],
+            [
+              13.696,
+              100.7315
+            ],
+            [
+              13.658,
+              100.73
+            ],
+            [
+              13.628,
+              100.722
+            ]
+          ]
+        }
+      ],
+      "canals": [
+        {
+          "id": "khlong_nong_ngu_hao_link",
+          "canal_model_id": "khlong_nong_ngu_hao",
+          "name_th": "แนวคลองหนองงูเห่า (แนวเชื่อม ม.1–ม.3)",
+          "coordinates": [
+            [
+              13.68,
+              100.762
+            ],
+            [
+              13.6689,
+              100.7676
+            ],
+            [
+              13.66,
+              100.775
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "ahp_model": {
+    "description": "GIS-MCDA Analytic Hierarchy Process ปรับบริบทพื้นที่ราบลุ่มต่ำ อบต.หนองปรือ (Saaty 1980; Kazakis et al. 2015; Vojtek & Vojteková 2019)",
+    "is_demo_parameter": true,
+    "consistency": {
+      "n": 7,
+      "lambda_max": 7.07982,
+      "ci": 0.0133,
+      "ri": 1.32,
+      "cr": 0.01008,
+      "cr_threshold": 0.1,
+      "is_consistent": true
+    },
+    "factors": [
+      {
+        "id": "distance_from_river",
+        "name_th": "ระยะห่างจากลำน้ำ/คลอง",
+        "unit": "m",
+        "weight": 0.2541,
+        "reclass_rules": [
+          {
+            "range": "< 100 m",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "100 - 250 m",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "250 - 500 m",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "500 - 1000 m",
+            "score": 2,
+            "risk": "ต่ำ"
+          },
+          {
+            "range": "> 1000 m",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      },
+      {
+        "id": "slope",
+        "name_th": "ความลาดชันและแอ่งลุ่มต่ำ (Lowland Slope/DEM)",
+        "unit": "%",
+        "weight": 0.2209,
+        "reclass_rules": [
+          {
+            "range": "< 0.8% (หรือพื้นดิน <= 1.3 ม.รทก.)",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "0.8 - 1.5%",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "1.5 - 3.0%",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "3.0 - 5.0%",
+            "score": 2,
+            "risk": "ต่ำ"
+          },
+          {
+            "range": "> 5.0%",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      },
+      {
+        "id": "lulc",
+        "name_th": "การใช้ประโยชน์ที่ดิน (LULC / ผิวทึบน้ำ)",
+        "unit": "class",
+        "weight": 0.1681,
+        "reclass_rules": [
+          {
+            "range": "ซอยชุมชนหนาแน่น/คลังสินค้า/ลานจอด/ถนน",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "หมู่บ้านจัดสรร/ชุมชนกึ่งเมือง",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "พื้นที่เกษตรกรรม/บ่อเลี้ยงปลาเดิม",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "ทุ่งหญ้า/พื้นที่โล่งสนามบิน",
+            "score": 2,
+            "risk": "ต่ำ"
+          },
+          {
+            "range": "สวน/พื้นที่สีเขียวซึมน้ำสูง",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      },
+      {
+        "id": "twi",
+        "name_th": "ดัชนีความชื้นเชิงภูมิประเทศ (TWI)",
+        "unit": "dimensionless",
+        "formula": "ln(As / tan(beta))",
+        "weight": 0.1383,
+        "reclass_rules": [
+          {
+            "range": "> 13",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "10 - 13",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "7 - 10",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "4 - 7",
+            "score": 2,
+            "risk": "ต่ำ"
+          },
+          {
+            "range": "< 4",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      },
+      {
+        "id": "drainage_density",
+        "name_th": "ความหนาแน่นทางน้ำ/รางระบาย",
+        "unit": "km/km2",
+        "weight": 0.0856,
+        "reclass_rules": [
+          {
+            "range": "> 2.5",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "1.8 - 2.5",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "1.2 - 1.8",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "0.6 - 1.2",
+            "score": 2,
+            "risk": "ต่ำ"
+          },
+          {
+            "range": "< 0.6",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      },
+      {
+        "id": "rainfall",
+        "name_th": "ปริมาณน้ำฝน/ความเข้มฝน",
+        "unit": "mm/24hr",
+        "weight": 0.0725,
+        "reclass_rules": [
+          {
+            "range": "> 150",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "90 - 150",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "60 - 90",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "35 - 60",
+            "score": 2,
+            "risk": "ต่ำ"
+          },
+          {
+            "range": "< 35",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      },
+      {
+        "id": "soil_hsg",
+        "name_th": "กลุ่มดินอุทกวิทยา (HSG — ดินเหนียวเจ้าพระยา)",
+        "unit": "group",
+        "weight": 0.0605,
+        "reclass_rules": [
+          {
+            "range": "Group D (ดินเหนียวสมุทรปราการ/ถมบดอัด)",
+            "score": 5,
+            "risk": "สูงมาก"
+          },
+          {
+            "range": "Group C (ซึมช้า)",
+            "score": 4,
+            "risk": "สูง"
+          },
+          {
+            "range": "Group B (ดินร่วนปานกลาง)",
+            "score": 3,
+            "risk": "ปานกลาง"
+          },
+          {
+            "range": "Group A (ทรายระบายเร็ว)",
+            "score": 1,
+            "risk": "ต่ำมาก"
+          }
+        ]
+      }
+    ],
+    "pairwise_matrix_7x7": [
+      [
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        4.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        2.5,
+        3.0,
+        3.5
+      ],
+      [
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        2.5,
+        3.0
+      ],
+      [
+        0.5,
+        0.5,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      [
+        0.3333,
+        0.4,
+        0.5,
+        0.5,
+        1.0,
+        1.0,
+        2.0
+      ],
+      [
+        0.3333,
+        0.3333,
+        0.4,
+        0.5,
+        1.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.25,
+        0.2857,
+        0.3333,
+        0.5,
+        0.5,
+        1.0,
+        1.0
+      ]
+    ],
+    "fsi_classification": [
+      {
+        "level": 1,
+        "label_th": "เสี่ยงต่ำมาก",
+        "min": 1.0,
+        "max": 1.8,
+        "color": "#22c55e"
+      },
+      {
+        "level": 2,
+        "label_th": "เสี่ยงต่ำ",
+        "min": 1.8,
+        "max": 2.6,
+        "color": "#84cc16"
+      },
+      {
+        "level": 3,
+        "label_th": "เสี่ยงปานกลาง",
+        "min": 2.6,
+        "max": 3.4,
+        "color": "#eab308"
+      },
+      {
+        "level": 4,
+        "label_th": "เสี่ยงสูง",
+        "min": 3.4,
+        "max": 4.2,
+        "color": "#f97316"
+      },
+      {
+        "level": 5,
+        "label_th": "เสี่ยงสูงมาก",
+        "min": 4.2,
+        "max": 5.0,
+        "color": "#ef4444"
+      }
+    ]
+  },
+  "hydrology_and_hydraulics": {
+    "equations": {
+      "scs_cn": {
+        "S_mm": "(25400 / CN) - 254",
+        "Ia_mm": "0.2 * S",
+        "Q_mm": "P > Ia ? Math.pow(P - Ia, 2) / (P - Ia + S) : 0",
+        "amc_I": "(4.2 * CN2) / (10 - 0.058 * CN2)",
+        "amc_III": "(23 * CN2) / (10 + 0.13 * CN2)"
+      },
+      "rational_method": {
+        "Qp_cms": "0.278 * C_eq * I_mmhr * A_sqkm",
+        "Tc_kirpich_min": "0.0195 * Math.pow(L_m, 0.77) * Math.pow(S_ch, -0.385)"
+      },
+      "mannings_equation": {
+        "V_mps": "(1 / n) * Math.pow(R, 2 / 3) * Math.pow(S0, 0.5)",
+        "Q_cap_cms": "A_c * V",
+        "trapezoid_Ac": "(b + z * y) * y",
+        "trapezoid_Pw": "b + 2 * y * Math.sqrt(1 + z * z)",
+        "circular_full_Ac": "Math.PI * Math.pow(D, 2) / 4",
+        "circular_full_R": "D / 4"
+      }
+    },
+    "scs_cn_table_tr55": {
+      "source": "USDA-NRCS Technical Release 55 (TR-55, 1986) — AMC II",
+      "is_demo_parameter": false,
+      "classes": [
+        {
+          "id": "commercial",
+          "name_th": "ย่านพาณิชยกรรม/ตลาด (เช่น ย่านชุมชนซอยอุดมทรัพย์/วัดหนองปรือ)",
+          "impervious_pct": 85,
+          "A": 89,
+          "B": 92,
+          "C": 94,
+          "D": 95
+        },
+        {
+          "id": "industrial",
+          "name_th": "เขตอุตสาหกรรม/โรงงาน (โซน EEC)",
+          "impervious_pct": 72,
+          "A": 81,
+          "B": 88,
+          "C": 91,
+          "D": 93
+        },
+        {
+          "id": "residential_dense",
+          "name_th": "ที่อยู่อาศัยหนาแน่น/ทาวน์โฮม/บ้านจัดสรร (≤1/8 เอเคอร์)",
+          "impervious_pct": 65,
+          "A": 77,
+          "B": 85,
+          "C": 90,
+          "D": 92
+        },
+        {
+          "id": "residential_medium",
+          "name_th": "ที่อยู่อาศัยปานกลาง (1/4 เอเคอร์)",
+          "impervious_pct": 38,
+          "A": 61,
+          "B": 75,
+          "C": 83,
+          "D": 87
+        },
+        {
+          "id": "residential_rural",
+          "name_th": "ชุมชนชนบท/บ้านสวน (1 เอเคอร์)",
+          "impervious_pct": 20,
+          "A": 51,
+          "B": 68,
+          "C": 79,
+          "D": 84
+        },
+        {
+          "id": "agriculture_row",
+          "name_th": "เกษตรกรรม/พืชไร่ (ไม่มีมาตรการอนุรักษ์ดิน)",
+          "impervious_pct": 0,
+          "A": 72,
+          "B": 81,
+          "C": 88,
+          "D": 91
+        },
+        {
+          "id": "agriculture_orchard_good",
+          "name_th": "สวนไม้ยืนต้น/ยางพารา/ปาล์ม/ทุ่งหญ้า (สภาพดี)",
+          "impervious_pct": 0,
+          "A": 39,
+          "B": 61,
+          "C": 74,
+          "D": 80
+        },
+        {
+          "id": "forest_good",
+          "name_th": "พื้นที่สีเขียว/ชุ่มน้ำ/ทุ่งหญ้าธรรมชาติสภาพสมบูรณ์",
+          "impervious_pct": 0,
+          "A": 25,
+          "B": 55,
+          "C": 70,
+          "D": 77
+        },
+        {
+          "id": "paved_roads",
+          "name_th": "ถนนลาดยาง/คอนกรีต/ลานจอดรถ (ถ.วัดศรีวารีน้อย / ทล.34 เทพรัตน)",
+          "impervious_pct": 98,
+          "A": 98,
+          "B": 98,
+          "C": 98,
+          "D": 98
+        }
+      ]
+    },
+    "rational_c_table": {
+      "source": "Chow, Maidment & Mays (1988) Applied Hydrology & แนวทางกรมทางหลวง/กรมโยธาธิการและผังเมือง",
+      "is_demo_parameter": false,
+      "classes": [
+        {
+          "id": "commercial",
+          "name_th": "ย่านพาณิชยกรรม/ถนนคอนกรีต-แอสฟัลต์",
+          "min": 0.7,
+          "typical": 0.85,
+          "max": 0.95
+        },
+        {
+          "id": "industrial",
+          "name_th": "เขตอุตสาหกรรม/คลังสินค้า (EEC)",
+          "min": 0.5,
+          "typical": 0.8,
+          "max": 0.9
+        },
+        {
+          "id": "residential_dense",
+          "name_th": "บ้านจัดสรรหนาแน่น/อาคารแถว",
+          "min": 0.6,
+          "typical": 0.68,
+          "max": 0.75
+        },
+        {
+          "id": "residential_suburban",
+          "name_th": "บ้านเดี่ยวชานเมือง/ชุมชนกึ่งเมือง",
+          "min": 0.3,
+          "typical": 0.45,
+          "max": 0.6
+        },
+        {
+          "id": "agriculture",
+          "name_th": "พื้นที่เกษตรกรรม/พืชไร่ (สับปะรด/มันสำปะหลัง)",
+          "min": 0.3,
+          "typical": 0.45,
+          "max": 0.6
+        },
+        {
+          "id": "orchard_pasture",
+          "name_th": "สวนยางพารา/ปาล์ม/ทุ่งหญ้า",
+          "min": 0.15,
+          "typical": 0.3,
+          "max": 0.45
+        },
+        {
+          "id": "forest",
+          "name_th": "ป่าชุมชน/ป่าธรรมชาติ",
+          "min": 0.1,
+          "typical": 0.2,
+          "max": 0.3
+        }
+      ]
+    },
+    "mannings_n_table": {
+      "source": "Chow, V. T. (1959) Open-Channel Hydraulics",
+      "is_demo_parameter": false,
+      "classes": [
+        {
+          "id": "concrete_trowel",
+          "name_th": "คลอง/รางคอนกรีตขัดมัน",
+          "min": 0.011,
+          "normal": 0.013,
+          "max": 0.015
+        },
+        {
+          "id": "concrete_rough",
+          "name_th": "คลอง/ท่อคอนกรีตผิวหยาบ",
+          "min": 0.015,
+          "normal": 0.017,
+          "max": 0.02
+        },
+        {
+          "id": "earth_clean",
+          "name_th": "คลองดินตรง สะอาด ขุดลอกใหม่",
+          "min": 0.018,
+          "normal": 0.022,
+          "max": 0.025
+        },
+        {
+          "id": "earth_grass_weeds",
+          "name_th": "คลองดินคดเคี้ยว มีหญ้าและวัชพืชปานกลาง",
+          "min": 0.025,
+          "normal": 0.03,
+          "max": 0.033
+        },
+        {
+          "id": "earth_dense_weeds",
+          "name_th": "คลองดินไม่บำรุงรักษา/วัชพืชหนาแน่น",
+          "min": 0.05,
+          "normal": 0.08,
+          "max": 0.12
+        },
+        {
+          "id": "floodplain_crops",
+          "name_th": "พื้นที่น้ำท่วมหลาก (เกษตร/ทุ่งหญ้า)",
+          "min": 0.025,
+          "normal": 0.035,
+          "max": 0.05
+        },
+        {
+          "id": "floodplain_urban_brush",
+          "name_th": "พื้นที่น้ำท่วมหลาก (พุ่มไม้/สิ่งปลูกสร้างชุมชน)",
+          "min": 0.045,
+          "normal": 0.07,
+          "max": 0.12
+        }
+      ]
+    },
+    "demo_subcatchments_nongprue": {
+      "is_demo_parameter": true,
+      "warning_th": "ค่าพื้นที่รับน้ำย่อย 3 หมู่บ้าน (รวม 27.8 ตร.กม. เทียบเท่าพื้นที่จริง 27.844 ตร.กม.) และหน้าตัด/กำลังสูบเป็นค่าสาธิตตามบริบทดินเหนียว HSG D จนกว่าจะสำรวจภาคสนามด้วย GNSS/RTK",
+      "zones": [
+        {
+          "id": "zone_m1_khlong_nong_ngu_hao",
+          "name_th": "โซน ม.1 บ้านคลองหนองงูเห่า (อบต.หนองปรือ – เขตสนามบินสุวรรณภูมิฝั่งตะวันออก)",
+          "area_sqkm": 9.6,
+          "flow_length_m": 3200,
+          "slope_m_per_m": 0.0005,
+          "default_hsg": "D",
+          "composite_cn_amc2": 89,
+          "composite_c": 0.68,
+          "channel_type": "คลองหนองงูเห่า + ระบบรางระบายเขตสนามบิน/อบต.",
+          "channel_width_b_m": 6.5,
+          "channel_depth_y_m": 2.4,
+          "side_slope_z": 1.5,
+          "channel_slope_s0": 0.00035,
+          "mannings_n": 0.028,
+          "pump_capacity_cms": 3.5
+        },
+        {
+          "id": "zone_m2_khlong_khwai",
+          "name_th": "โซน ม.2 บ้านคลองควาย (ซอยศรัทธาธรรม – นายกสุขชาติ – กุหลาบพัฒนา)",
+          "area_sqkm": 8.4,
+          "flow_length_m": 2700,
+          "slope_m_per_m": 0.0006,
+          "default_hsg": "D",
+          "composite_cn_amc2": 87,
+          "composite_c": 0.64,
+          "channel_type": "คลองควาย – คลองบางน้ำจืด (คลองดินความลาดชันต่ำ)",
+          "channel_width_b_m": 5.5,
+          "channel_depth_y_m": 2.2,
+          "side_slope_z": 1.5,
+          "channel_slope_s0": 0.00045,
+          "mannings_n": 0.03,
+          "pump_capacity_cms": 2.5
+        },
+        {
+          "id": "zone_m3_ruamjai_phatthana",
+          "name_th": "โซน ม.3 บ้านร่วมใจพัฒนา (ซอยอุดมทรัพย์ – ถ.หนองปรือร่วมใจพัฒนา 8)",
+          "area_sqkm": 9.8,
+          "flow_length_m": 2900,
+          "slope_m_per_m": 0.0005,
+          "default_hsg": "D",
+          "composite_cn_amc2": 90,
+          "composite_c": 0.72,
+          "channel_type": "ท่อระบายน้ำชุมชนอุดมทรัพย์ + คลองเทวะตรง/ท้องคุ้ง",
+          "channel_width_b_m": 5.8,
+          "channel_depth_y_m": 2.3,
+          "side_slope_z": 1.5,
+          "channel_slope_s0": 0.0004,
+          "mannings_n": 0.028,
+          "pump_capacity_cms": 3.0
+        }
+      ]
+    }
+  },
+  "rainfall_and_idf_samutprakan": {
+    "wmo_climate_normals_1991_2020": {
+      "station": "กรุงเทพมหานคร / สถานีอ้างอิงบางนา–สุวรรณภูมิ (สมุทรปราการ)",
+      "source": "WMO / กรมอุตุนิยมวิทยา (1991–2020, Wikipedia Bangkok Climate Normals)",
+      "is_demo_parameter": false,
+      "annual_total_mm": 1702.1,
+      "wettest_month": {
+        "month": "September",
+        "mm": 335.9
+      },
+      "driest_month": {
+        "month": "December",
+        "mm": 11.6
+      },
+      "monthly_mm": {
+        "Jan": 23.6,
+        "Feb": 21.4,
+        "Mar": 51.0,
+        "Apr": 93.3,
+        "May": 216.8,
+        "Jun": 198.5,
+        "Jul": 189.7,
+        "Aug": 227.1,
+        "Sep": 335.9,
+        "Oct": 288.7,
+        "Nov": 44.6,
+        "Dec": 11.6
+      }
+    },
+    "idf_sherman_demo_baseline": {
+      "is_demo_parameter": true,
+      "warning_th": "สัมประสิทธิ์สมการ IDF (a=2050, m=0.18, b=18, n=0.82) เป็นค่าสาธิตเทียบระดับฝนลุ่มเจ้าพระยาตอนล่าง (กทม.–สมุทรปราการ) ต้องแทนที่ด้วยตาราง IDF ทางการของกรมชลประทาน/สำนักการระบายน้ำ",
+      "equation": "I = (a * Math.pow(T, m)) / Math.pow(t_min + b, n)",
+      "a": 2050.0,
+      "m": 0.18,
+      "b": 18.0,
+      "n": 0.82,
+      "return_periods": [
+        {
+          "T_years": 2,
+          "I_1hr_mmhr": 65.2,
+          "P_24hr_mm": 141.9,
+          "design_use": "ท่อระบายน้ำซอยชุมชน/ถนนสายรอง"
+        },
+        {
+          "T_years": 5,
+          "I_1hr_mmhr": 76.9,
+          "P_24hr_mm": 167.3,
+          "design_use": "รางระบายน้ำสายหลัก/หมู่บ้านจัดสรร"
+        },
+        {
+          "T_years": 10,
+          "I_1hr_mmhr": 87.1,
+          "P_24hr_mm": 189.5,
+          "design_use": "คลองระบายน้ำชุมชน/ถนนวัดศรีวารีน้อย"
+        },
+        {
+          "T_years": 25,
+          "I_1hr_mmhr": 102.8,
+          "P_24hr_mm": 223.5,
+          "design_use": "ระบบระบายน้ำ Polder/พื้นที่รอบสนามบิน"
+        },
+        {
+          "T_years": 50,
+          "I_1hr_mmhr": 116.4,
+          "P_24hr_mm": 253.2,
+          "design_use": "สถานีสูบน้ำและคันกั้นน้ำหลัก"
+        },
+        {
+          "T_years": 100,
+          "I_1hr_mmhr": 131.9,
+          "P_24hr_mm": 286.9,
+          "design_use": "โครงสร้างป้องกันน้ำท่วมสูงสุด/ประเมินความเสี่ยงวิกฤต"
+        }
+      ]
+    },
+    "presets_12h_15m": [
+      {
+        "id": "moderate_steady_12h",
+        "name_th": "1. ฝนหนักปานกลางสม่ำเสมอ (รวม 53.4 มม.)",
+        "total_mm": 53.4,
+        "max_15m_mm": 2.4,
+        "ref": "TMD เกณฑ์ฝนหนัก 35.1–90.0 มม./24 ชม. (WMO กรุงเทพฯ–สมุทรปราการ)",
+        "values_mm": [
+          0.5,
+          0.6,
+          0.8,
+          1.0,
+          1.2,
+          1.5,
+          1.7,
+          1.8,
+          2.0,
+          2.1,
+          2.2,
+          2.4,
+          2.4,
+          2.2,
+          2.1,
+          2.0,
+          1.9,
+          1.8,
+          1.7,
+          1.6,
+          1.5,
+          1.5,
+          1.4,
+          1.4,
+          1.3,
+          1.3,
+          1.2,
+          1.2,
+          1.1,
+          1.0,
+          1.0,
+          0.9,
+          0.9,
+          0.8,
+          0.7,
+          0.6,
+          0.5,
+          0.4,
+          0.3,
+          0.3,
+          0.2,
+          0.2,
+          0.1,
+          0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "front_loaded_squall_12h",
+        "name_th": "2. พายุฝนฟ้าคะนองหนักต้นช่วง (รวม 115.5 มม.)",
+        "total_mm": 115.5,
+        "max_15m_mm": 20.5,
+        "ref": "ศภช. >=90 มม. (Convective Front-Loaded Storm เขตปริมณฑล)",
+        "values_mm": [
+          3.0,
+          6.5,
+          14.5,
+          20.5,
+          17.0,
+          12.0,
+          8.5,
+          6.5,
+          4.5,
+          3.5,
+          2.8,
+          2.3,
+          1.9,
+          1.6,
+          1.4,
+          1.2,
+          1.0,
+          0.9,
+          0.8,
+          0.7,
+          0.6,
+          0.6,
+          0.5,
+          0.5,
+          0.4,
+          0.4,
+          0.3,
+          0.3,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "scs_type2_peak_12h",
+        "name_th": "3. พายุกระจุกช่วงกลาง SCS Type II (รวม 160.1 มม.)",
+        "total_mm": 160.1,
+        "max_15m_mm": 26.5,
+        "ref": "USDA SCS Type II / เกณฑ์วิกฤต ศภช. >150 มม. (~รอบปี 5 ปี สมุทรปราการ)",
+        "values_mm": [
+          0.4,
+          0.5,
+          0.7,
+          0.9,
+          1.1,
+          1.4,
+          1.7,
+          2.1,
+          2.5,
+          3.1,
+          4.0,
+          5.2,
+          6.8,
+          9.5,
+          14.0,
+          20.0,
+          26.5,
+          18.0,
+          11.5,
+          7.5,
+          5.2,
+          4.0,
+          3.0,
+          2.3,
+          1.8,
+          1.5,
+          1.2,
+          1.0,
+          0.8,
+          0.6,
+          0.5,
+          0.4,
+          0.3,
+          0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "double_peak_monsoon_12h",
+        "name_th": "4. พายุมรสุม 2 ระลอกวิกฤต (รวม 226.0 มม.)",
+        "total_mm": 226.0,
+        "max_15m_mm": 31.0,
+        "ref": "ศภช. วิกฤต >150 มม. / เทียบ IDF รอบปี ~25 ปี ลุ่มเจ้าพระยาตอนล่าง",
+        "values_mm": [
+          0.5,
+          0.8,
+          1.3,
+          2.0,
+          3.0,
+          4.8,
+          8.0,
+          12.5,
+          15.5,
+          11.0,
+          7.0,
+          4.5,
+          2.8,
+          2.0,
+          1.4,
+          1.1,
+          1.4,
+          2.0,
+          3.2,
+          5.0,
+          8.2,
+          13.5,
+          20.5,
+          31.0,
+          24.0,
+          14.5,
+          8.5,
+          5.5,
+          3.5,
+          2.4,
+          1.6,
+          1.2,
+          0.8,
+          0.6,
+          0.4,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "ews_warning_thresholds": {
+      "source": "ศูนย์เตือนภัยพิบัติแห่งชาติ (ศภช./ปภ.) และ สทนช.",
+      "is_demo_parameter": false,
+      "levels": [
+        {
+          "level": 1,
+          "name_th": "เฝ้าระวัง",
+          "color": "#eab308",
+          "rain_24h_min_mm": 60,
+          "rain_24h_max_mm": 89.9
+        },
+        {
+          "level": 2,
+          "name_th": "แจ้งเตือน / เตรียมพร้อม",
+          "color": "#f97316",
+          "rain_24h_min_mm": 90,
+          "rain_24h_max_mm": 150
+        },
+        {
+          "level": 3,
+          "name_th": "วิกฤต / อพยพ (CBS)",
+          "color": "#ef4444",
+          "rain_24h_min_mm": 150.1,
+          "rain_24h_max_mm": null
+        }
+      ]
+    }
+  },
+  "model_chain_config": {
+    "pipeline_steps": [
+      "1. Hyetograph 12-24 hr / Tide Tailwater Boundary",
+      "2. HEC-HMS (Lowland Rainfall-Runoff via SCS-CN HSG D)",
+      "3. EPA SWMM (Subdistrict Drains, Culverts & Polder Pumps)",
+      "4. HEC-RAS 1D/2D (Flat Canal Routing & Overland Accumulation)",
+      "5. GIS Flood Hazard & Lowland MSL Mapping"
+    ],
+    "calibration_validation_metrics": [
+      {
+        "metric": "NSE",
+        "full_name": "Nash-Sutcliffe Efficiency",
+        "acceptable_threshold": ">= 0.50 (Good >= 0.65)"
+      },
+      {
+        "metric": "R2",
+        "full_name": "Coefficient of Determination",
+        "acceptable_threshold": ">= 0.60"
+      },
+      {
+        "metric": "PBIAS",
+        "full_name": "Percent Bias",
+        "acceptable_threshold": "|PBIAS| < 25%"
+      },
+      {
+        "metric": "RMSE",
+        "full_name": "Root Mean Square Error",
+        "acceptable_threshold": "Minimize relative to depth"
+      }
+    ],
+    "uncertainty_sensitivity_bands": {
+      "cn_variation": "+/- 5",
+      "mannings_n_variation_pct": "+/- 15%",
+      "dem_resolution_note": "พื้นที่ราบสมุทรปราการมีความอ่อนไหวสูงต่อระดับความสูง <0.5 ม. จึงต้องสำรวจระดับฝาบ่อพักและถนนด้วย GNSS/RTK"
+    }
+  },
+  "scenarios_6_1": [
+    {
+      "id": "S1_baseline",
+      "group": "สถานการณ์ฐาน",
+      "name_th": "S1: สภาพพื้นที่และระบบระบายน้ำปัจจุบัน (Baseline)",
+      "description": "ฝนรอบปี 2 ปี ความชื้นดินปกติ (AMC II) ระดับน้ำคลองจระเข้ใหญ่ปกติ เครื่องสูบ Polder ทำงานปกติ",
+      "params": {
+        "return_period_years": 2,
+        "amc_mode": "AMC_II",
+        "tailwater_offset_m": 0.0,
+        "pipe_blockage_ratio": 0.0,
+        "mannings_n_multiplier": 1.0,
+        "pump_active": true,
+        "pump_multiplier": 1.0,
+        "channel_width_multiplier": 1.0,
+        "suds_cn_reduction": 0,
+        "detention_volume_m3": 0
+      }
+    },
+    {
+      "id": "S2_rainfall_extremes",
+      "group": "สถานการณ์ฝน",
+      "name_th": "S2: ฝนออกแบบคาบอุบัติซ้ำสูง (25 ปี / ฝนวิกฤต ก.ย.–ต.ค.)",
+      "description": "ฝนรอบปี 25 ปีในสภาพดินอิ่มน้ำฤดูฝน (AMC III) เกินเกณฑ์วิกฤต ศภช. >150 มม./24 ชม.",
+      "params": {
+        "return_period_years": 25,
+        "amc_mode": "AMC_III",
+        "tailwater_offset_m": 0.4,
+        "pipe_blockage_ratio": 0.0,
+        "mannings_n_multiplier": 1.0,
+        "pump_active": true,
+        "pump_multiplier": 1.0,
+        "channel_width_multiplier": 1.0,
+        "suds_cn_reduction": 0,
+        "detention_volume_m3": 0
+      }
+    },
+    {
+      "id": "S3_tailwater_high_tide",
+      "group": "สถานการณ์น้ำปลายทาง/น้ำทะเลหนุน",
+      "name_th": "S3: น้ำปลายทางคลองจระเข้ใหญ่–ชลหารพิจิตรสูง (น้ำทะเลหนุนสูงอ่าวไทย)",
+      "description": "น้ำทะเลหนุนสูงและน้ำเหนือ กทม.ฝั่งตะวันออกกดระดับปลายทาง (Backwater Effect) ลดแรงโน้มถ่วงระบายน้ำ",
+      "params": {
+        "return_period_years": 10,
+        "amc_mode": "AMC_III",
+        "tailwater_offset_m": 1.2,
+        "effective_slope_penalty_factor": 0.55,
+        "pipe_blockage_ratio": 0.0,
+        "mannings_n_multiplier": 1.05,
+        "pump_active": true,
+        "pump_multiplier": 1.0,
+        "channel_width_multiplier": 1.0,
+        "suds_cn_reduction": 0,
+        "detention_volume_m3": 0
+      }
+    },
+    {
+      "id": "S4_system_failure",
+      "group": "สถานการณ์ระบบขัดข้อง",
+      "name_th": "S4: ท่อซอยอุดตัน 40% + ผักตบชวาหนาแน่น + เครื่องสูบ Polder ดับ",
+      "description": "ขยะอุดตันท่อซอยอุดมทรัพย์/นายกสุขชาติ 40% คลองตื้นเขิน (n x 1.4) และเครื่องสูบน้ำหยุดทำงาน",
+      "params": {
+        "return_period_years": 10,
+        "amc_mode": "AMC_II",
+        "tailwater_offset_m": 0.5,
+        "pipe_blockage_ratio": 0.4,
+        "mannings_n_multiplier": 1.4,
+        "pump_active": false,
+        "pump_multiplier": 0.0,
+        "channel_width_multiplier": 0.85,
+        "suds_cn_reduction": 0,
+        "detention_volume_m3": 0
+      }
+    },
+    {
+      "id": "S5_mitigation_integrated",
+      "group": "สถานการณ์มาตรการแก้ไข",
+      "name_th": "S5: มาตรการผสมผสาน (ล้างท่อ/แก้คอขวด + เพิ่มสูบ 2x + แก้มลิงย่อย + SuDS)",
+      "description": "ขุดลอกคลอง/ล้างท่อลด n ขยายท่อแก้คอขวด +30% เพิ่มกำลังสูบ Polder 2 เท่า แก้มลิง 25,000 ลบ.ม. และ SuDS ลด CN 7 หน่วย",
+      "params": {
+        "return_period_years": 25,
+        "amc_mode": "AMC_III",
+        "tailwater_offset_m": 0.4,
+        "pipe_blockage_ratio": 0.0,
+        "mannings_n_multiplier": 0.78,
+        "pump_active": true,
+        "pump_multiplier": 2.0,
+        "channel_width_multiplier": 1.3,
+        "suds_cn_reduction": 7,
+        "detention_volume_m3": 25000
+      }
+    }
+  ],
+  "management_measures": {
+    "by_disaster_phase": {
+      "pre_flood": [
+        {
+          "type": "structural",
+          "title_th": "ลอกท่อ/ล้างบ่อพักซอยอุดมทรัพย์, ศรัทธาธรรม, นายกสุขชาติ, กุหลาบพัฒนา และ ถ.หนองปรือร่วมใจพัฒนา 8"
+        },
+        {
+          "type": "structural",
+          "title_th": "ขุดลอกผักตบชวาและตะกอนในคลองหนองงูเห่า คลองควาย คลองบางน้ำจืด และคลองเทวะตรง"
+        },
+        {
+          "type": "structural",
+          "title_th": "พัฒนาแก้มลิงย่อยและระบบ SuDS ควบคู่สถานีสูบน้ำ Polder + ประตูน้ำกันน้ำหนุน"
+        },
+        {
+          "type": "non_structural",
+          "title_th": "พร่องน้ำล่วงหน้า (Pre-drainage) ร่วมกับโครงการชลหารพิจิตรและสถานีสูบน้ำสุวรรณภูมิ"
+        }
+      ],
+      "during_flood": [
+        {
+          "type": "response",
+          "title_th": "ติดตามฝนสะสม ศภช. (90 / >150 มม.) และตารางน้ำทะเลหนุนอ่าวไทย"
+        },
+        {
+          "type": "response",
+          "title_th": "เดินเครื่องสูบน้ำ Polder เต็มกำลัง ปิดบานกันน้ำหนุน และระดมสูบจุดท่วมซ้ำ ม.1–ม.3"
+        },
+        {
+          "type": "response",
+          "title_th": "ประสาน ปภ.สมุทรปราการ (CBS/1784) และอพยพกลุ่มเสี่ยงสู่จุดสูง (>3.3 ม.รทก.)"
+        }
+      ],
+      "post_flood": [
+        {
+          "type": "recovery",
+          "title_th": "สูบระบายน้ำขังตกค้าง สำรวจความเสียหาย ม.1–ม.3 และเยียวยาตามระเบียบ มท."
+        },
+        {
+          "type": "build_back_better",
+          "title_th": "เก็บรอยคราบน้ำสอบเทียบแบบจำลอง และยกระดับคันกั้นน้ำ/ท่อซอยตามหลัก Build Back Better"
+        }
+      ]
+    },
+    "by_horizon": [
+      {
+        "horizon": "เร่งด่วน (0–1 ปี)",
+        "items": [
+          "ล้างท่อซอยเสี่ยงตามแผนเผชิญเหตุ 2568",
+          "กำจัดผักตบชวาคลองหนองงูเห่า/คลองควาย",
+          "ติดตั้งมาตรวัดน้ำคลองและจุดสูบเคลื่อนที่"
+        ]
+      },
+      {
+        "horizon": "ระยะกลาง (1–3 ปี)",
+        "items": [
+          "ขยายท่อเชื่อม ถ.วัดศรีวารีน้อย – ทล.34",
+          "เพิ่มสถานีสูบน้ำย่อย Polder พร้อมไฟสำรอง",
+          "พัฒนาแก้มลิงชุมชนและระบบ SuDS"
+        ]
+      },
+      {
+        "horizon": "ระยะยาว (3–5 ปี+)",
+        "items": [
+          "บูรณาการสูบระบายข้ามเขต (อบต.หนองปรือ–ทอท.สุวรรณภูมิ–ชป.ชลหารพิจิตร–กทม.)",
+          "บังคับใช้เกณฑ์ On-site Detention ในผังเมือง"
+        ]
+      }
+    ]
+  },
+  "workplan_6_months": [
+    {
+      "id": 1,
+      "activity_th": "เริ่มโครงการ / ประชุม / รวบรวมข้อมูลเดิม",
+      "months": [
+        1
+      ]
+    },
+    {
+      "id": 2,
+      "activity_th": "สำรวจภาคสนาม (GNSS/หน้าตัดคลอง/ท่อ) และจัดทำฐานข้อมูล GIS",
+      "months": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 3,
+      "activity_th": "วิเคราะห์ฝน–น้ำท่าและพัฒนาแบบจำลอง (HEC-HMS / SWMM / HEC-RAS)",
+      "months": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 4,
+      "activity_th": "ปรับเทียบ/ตรวจสอบความถูกต้อง และจำลอง 5 สถานการณ์",
+      "months": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": 5,
+      "activity_th": "วิเคราะห์มาตรการ จัดทำแผนที่เสี่ยง และแผนแม่บท",
+      "months": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": 6,
+      "activity_th": "รับฟังความเห็น / ปรับปรุง / ถ่ายทอดเทคโนโลยี / ส่งมอบ",
+      "months": [
+        5,
+        6
+      ]
+    }
+  ],
+  "deliverables_6": [
+    {
+      "id": 1,
+      "title_th": "ฐานข้อมูล GIS อบต.หนองปรือ (ม.1–ม.3)",
+      "format": "GeoPackage / Shapefile / GeoJSON + Metadata"
+    },
+    {
+      "id": 2,
+      "title_th": "รายงานสำรวจสภาพปัจจุบันและจุดเสี่ยงซอยย่อย",
+      "format": "รายงานฉบับสมบูรณ์ + พิกัด GNSS/RTK + ภาพถ่าย"
+    },
+    {
+      "id": 3,
+      "title_th": "แบบจำลองคณิตศาสตร์ 1D–2D Polder",
+      "format": "ไฟล์แบบจำลอง + Calibration/Validation + คู่มือ"
+    },
+    {
+      "id": 4,
+      "title_th": "แผนที่เสี่ยงภัยและผลจำลอง 5 สถานการณ์",
+      "format": "PDF + GIS Layers + Web GIS Dashboard"
+    },
+    {
+      "id": 5,
+      "title_th": "แผนแม่บทป้องกันและบรรเทาน้ำท่วม อบต.หนองปรือ",
+      "format": "รายการโครงการเร่งด่วน–กลาง–ยาว + กรอบงบประมาณ"
+    },
+    {
+      "id": 6,
+      "title_th": "การถ่ายทอดเทคโนโลยีแก่บุคลากร อบต.หนองปรือ",
+      "format": "อบรมการใช้งาน GIS/แบบจำลอง + คู่มือปฏิบัติ"
+    }
+  ],
+  "risks_and_limitations_4": [
+    {
+      "id": 1,
+      "risk_th": "ข้อมูลระดับ/ขนาดท่อและบ่อพักซอยย่อยไม่ครบถ้วน",
+      "mitigation_th": "สำรวจ GNSS/RTK จุดเสี่ยง (อุดมทรัพย์, ศรัทธาธรรม, นายกสุขชาติ) และติดป้ายสมมติฐานชัดเจน"
+    },
+    {
+      "id": 2,
+      "risk_th": "ข้อมูลเหตุการณ์น้ำท่วมสำหรับปรับเทียบมีจำกัด",
+      "mitigation_th": "ใช้รอยคราบน้ำ ภาพถ่าย บันทึกสูบน้ำ และสัมภาษณ์ชุมชน ม.1–ม.3 พร้อมระบุช่วงความไม่แน่นอน"
+    },
+    {
+      "id": 3,
+      "risk_th": "ระบบระบายน้ำมีหลายหน่วยงานดูแล (อบต.–ชป.ชลหารพิจิตร–ทอท.–ทล.–กทม.)",
+      "mitigation_th": "ตั้งคณะทำงานร่วมและจัดทำแผนผังจุดเชื่อมต่อการไหล/ประตูระบายน้ำ"
+    },
+    {
+      "id": 4,
+      "risk_th": "ความแม่นยำขึ้นกับความละเอียด DEM ในที่ราบลุ่ม (<0.5 ม.)",
+      "mitigation_th": "ห้ามใช้ผลจำลองจาก DEM 90 ม. แทนการสำรวจระดับพื้นที่จริงก่อนออกแบบก่อสร้าง"
+    }
+  ],
+  "references": [
+    {
+      "id": "nongprue2568",
+      "citation": "องค์การบริหารส่วนตำบลหนองปรือ (2568). แผนเผชิญเหตุอุทกภัย. https://www.nongpruesao.go.th/upload/20250909111300.pdf"
+    },
+    {
+      "id": "ldd_nongprue",
+      "citation": "กรมพัฒนาที่ดิน (ldd.go.th). ข้อมูลพื้นฐาน ต.หนองปรือ อ.บางพลี จ.สมุทรปราการ (3 หมู่บ้าน, 2,163 ครัวเรือน, 3,548 คน)."
+    },
+    {
+      "id": "rid_chonlahan",
+      "citation": "กรมชลประทาน (โครงการส่งน้ำและบำรุงรักษาชลหารพิจิตร สชป.11) — สถานีสูบน้ำสุวรรณภูมิ (100 ลบ.ม./วินาที) และชลหารพิจิตร 3 (60 ลบ.ม./วินาที)."
+    },
+    {
+      "id": "wmo_bkk",
+      "citation": "WMO / กรมอุตุนิยมวิทยา. สถิติภูมิอากาศปกติ 1991–2020 กรุงเทพมหานคร (1,702.1 มม./ปี; ก.ย. 335.9 มม.)."
+    },
+    {
+      "id": "geothai_copernicus",
+      "citation": "GeoThai/boundaries (DOPA 110309), OpenStreetMap Overpass API, Copernicus DEM GLO-90."
+    },
+    {
+      "id": "hydrolit",
+      "citation": "Saaty (1980); Chow (1959; 1988); USDA-NRCS TR-55 (1986); Moriasi et al. (2007); Kazakis et al. (2015); Vojtek & Vojteková (2019)."
+    }
+  ]
+}

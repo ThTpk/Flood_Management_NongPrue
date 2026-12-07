@@ -1,0 +1,252 @@
+{
+  "metadata": {
+    "title": "โครงข่ายแม่น้ำ การระบายน้ำในพื้นที่ลุ่มต่ำ และพฤติกรรมการระบายน้ำตามระดับฝน อบต.หนองปรือ อ.บางพลี จ.สมุทรปราการ",
+    "version": "1.0.0",
+    "last_updated": "2026-12-07",
+    "prepared_by": "Agent 1 (Flood Research & Modeling Analyst)",
+    "data_transparency_notice": "โครงข่ายคลอง (267 features OSM Overpass), กำลังสูบสถานีชลหารพิจิตร 3 (60 ลบ.ม./วินาที) และสถานีสูบน้ำสุวรรณภูมิ (100 ลบ.ม./วินาที), ระดับน้ำทะเลหนุนอ่าวไทย (~3.5–3.7 ม.รทก.) และเกณฑ์ฝน 5 ระดับ TMD/ศภช. เป็นข้อมูลอ้างอิงจริง ส่วนหน้าตัดท่อ/คลองและพื้นที่แอ่งน้ำขังรายหมู่บ้านที่ติดป้าย is_demo_parameter=true เป็นค่าสาธิตตามวรรณกรรมจนกว่าจะสำรวจ GNSS/RTK"
+  },
+  "river_basin_chain": {
+    "main_basin_th": "ลุ่มน้ำเจ้าพระยาตอนล่างฝั่งตะวันออก (Lower Eastern Chao Phraya Floodplain)",
+    "sub_basin_th": "พื้นที่โครงการส่งน้ำและบำรุงรักษาชลหารพิจิตร – คลองจระเข้ใหญ่ – คลองระบายน้ำสุวรรณภูมิ",
+    "sub_basin_note": "พื้นที่ราบลุ่มต่ำริมฝั่งอ่าวไทย (ระดับ DEM 0.00–10.19 ม.รทก., มัธยฐาน 1.30 ม.รทก.) ต้องอาศัยประตูระบายน้ำกันน้ำเค็ม/น้ำหนุนและสถานีสูบน้ำหลัก",
+    "source_note": "กรมชลประทาน (rid.go.th, opsmoac.go.th), OpenStreetMap Overpass API, สำนักข่าวฐานเศรษฐกิจ / อปท.นิวส์",
+    "nodes": [
+      {
+        "order": 1,
+        "id": "nongprue_local_drains",
+        "name_th": "ระบบท่อซอยย่อยและคลองสาขาในเขต ต.หนองปรือ (คลองหนองงูเห่า / คลองควาย / คลองบางน้ำจืด / คลองเทวะตรง)",
+        "type": "local_polder_network",
+        "flow_behavior": "รับน้ำฝนจากซอยอุดมทรัพย์, ศรัทธาธรรม, นายกสุขชาติ, กุหลาบพัฒนา และพื้นที่รอบสนามบินสุวรรณภูมิฝั่งตะวันออก ไหลด้วยความลาดชันต่ำมาก (S ~ 0.0003–0.0010) ผ่านระบบท่อ/รางระบาย",
+        "is_demo_parameter": false,
+        "source": "OSM Overpass API & แผนเผชิญเหตุ อบต.หนองปรือ 2568"
+      },
+      {
+        "order": 2,
+        "id": "connecting_canals_bangphli",
+        "name_th": "คลองสายหลักเชื่อมต่อระดับอำเภอ (คลองจระเข้ใหญ่ / คลองบางโฉลง / คลองลาดกระบัง / คลองประเวศบุรีรมย์)",
+        "type": "district_receiving_canals",
+        "flow_behavior": "คลองจระเข้ใหญ่ (L=11,828 ม.) และคลองบางโฉลง (L=5,772 ม.) รับน้ำจากหนองปรือ–บางพลี และรับน้ำหลากจากฝั่งตะวันออก กทม. ผ่านคลองประเวศบุรีรมย์–คลองลาดกระบัง",
+        "is_demo_parameter": false,
+        "source": "OSM Overpass API & กรมชลประทาน (opsmoac.go.th)"
+      },
+      {
+        "order": 3,
+        "id": "suvarnabhumi_and_chonlahan_pumps",
+        "name_th": "คลองระบายน้ำสุวรรณภูมิ – คลองชลหารพิจิตร และสถานีสูบน้ำขนาดใหญ่สู่อ่าวไทย",
+        "type": "pumping_and_coastal_outlet",
+        "flow_behavior": "ด่านสุดท้ายในการยกน้ำข้ามระดับน้ำทะเลหนุนอ่าวไทย (สูงถึง 3.5–3.7 ม.รทก.) โดยปิดประตูกันน้ำเค็มย้อนกลับและเดินเครื่องสูบยกน้ำออกสู่ทะเล",
+        "pumping_stations": [
+          {
+            "id": "suvarnabhumi_pump_station",
+            "name_th": "สถานีสูบน้ำสุวรรณภูมิ (ปลายคลองระบายน้ำสุวรรณภูมิ)",
+            "capacity_cms": 100.0,
+            "configuration": "เครื่องสูบน้ำขนาด 25 ลบ.ม./วินาที จำนวน 4 เครื่อง",
+            "source": "ฐานเศรษฐกิจ (thansettakij.com) / กรมชลประทาน"
+          },
+          {
+            "id": "chonlahan_phichit_3",
+            "name_th": "สถานีสูบน้ำชลหารพิจิตร 3 (คลองด่าน อ.บางบ่อ จ.สมุทรปราการ)",
+            "capacity_cms": 60.0,
+            "configuration": "เครื่องสูบน้ำขนาด 15 ลบ.ม./วินาที จำนวน 4 เครื่อง (~5.18 ล้าน ลบ.ม./วัน)",
+            "source": "opt-news.com / โครงการส่งน้ำและบำรุงรักษาชลหารพิจิตร"
+          }
+        ],
+        "is_demo_parameter": false
+      }
+    ]
+  },
+  "drainage_zones": [
+    {
+      "zone_id": "zone_m1_khlong_nong_ngu_hao",
+      "moo": 1,
+      "name_th": "ม.1 บ้านคลองหนองงูเห่า (อบต.หนองปรือ – วัดหนองปรือ – เขตสนามบิน)",
+      "receiving_water_th": "คลองหนองงูเห่า → คลองบางน้ำจืด / คลองลาดกระบัง → คลองประเวศฯ / ชลหารพิจิตร",
+      "road_crossings": [
+        "ถ.หนองปรือร่วมใจพัฒนา",
+        "ถ.วัดศรีวารีน้อย"
+      ],
+      "bottlenecks_and_issues_th": [
+        "พื้นที่ปิดล้อมระหว่างคันถนนรอบสนามบินสุวรรณภูมิกับ ถ.วัดศรีวารีน้อย ต้องพึ่งพาประตูน้ำและเครื่องสูบ",
+        "ระดับพื้นดินสำนักงาน อบต.หนองปรือ ~1.89 ม.รทก. ขณะที่พื้นที่ลุ่มข้างเคียง ~0.65–1.50 ม.รทก."
+      ],
+      "demo_hydraulics": {
+        "is_demo_parameter": true,
+        "area_sqkm": 9.6,
+        "composite_cn_amc2": 89,
+        "composite_c": 0.68,
+        "channel_capacity_qcap_cms": 16.5,
+        "pump_capacity_cms": 3.5,
+        "ponding_area_m2": 420000,
+        "base_detention_m3": 12000
+      }
+    },
+    {
+      "zone_id": "zone_m2_khlong_khwai",
+      "moo": 2,
+      "name_th": "ม.2 บ้านคลองควาย (ซอยศรัทธาธรรม – ซอยนายกสุขชาติ – ซอยกุหลาบพัฒนา)",
+      "receiving_water_th": "คลองควาย → คลองบางนา / คลองบางน้ำจืด → คลองจระเข้ใหญ่ / คลองบางโฉลง",
+      "road_crossings": [
+        "ซอยศรัทธาธรรม",
+        "ซอยนายกสุขชาติ",
+        "ซอยกุหลาบพัฒนา",
+        "ทางเชื่อม ทล.34"
+      ],
+      "bottlenecks_and_issues_th": [
+        "ระดับพื้นดินต่ำสุดในตำบล (~0.6–1.3 ม.รทก.) น้ำระบายตามแรงโน้มถ่วงได้ช้ามากเมื่อคลองจระเข้ใหญ่หนุนสูง",
+        "ขนาดท่อระบายในซอยแคบและมีจุดคอขวดก่อนเชื่อมออกคลองควาย/คลองบางน้ำจืด"
+      ],
+      "demo_hydraulics": {
+        "is_demo_parameter": true,
+        "area_sqkm": 8.4,
+        "composite_cn_amc2": 87,
+        "composite_c": 0.64,
+        "channel_capacity_qcap_cms": 13.8,
+        "pump_capacity_cms": 2.5,
+        "ponding_area_m2": 390000,
+        "base_detention_m3": 10000
+      }
+    },
+    {
+      "zone_id": "zone_m3_ruamjai_phatthana",
+      "moo": 3,
+      "name_th": "ม.3 บ้านร่วมใจพัฒนา (ซอยอุดมทรัพย์ – ถ.หนองปรือร่วมใจพัฒนา 8)",
+      "receiving_water_th": "คลองเทวะตรง / คลองท้องคุ้ง → คลองหนองงูเห่า / คลองจระเข้ใหญ่",
+      "road_crossings": [
+        "ซอยอุดมทรัพย์",
+        "ถ.หนองปรือร่วมใจพัฒนา 8",
+        "ถ.วัดศรีวารีน้อย"
+      ],
+      "bottlenecks_and_issues_th": [
+        "ชุมชนหนาแน่นที่สุดของตำบล (1,111 ครัวเรือน) ผิวทึบน้ำสูง (CN ~90)",
+        "จุดท่วมซ้ำตามแผนเผชิญเหตุ 2568 (ซอยอุดมทรัพย์ และ ถ.หนองปรือร่วมใจพัฒนา 8) ท่อระบายล้นเร็วเมื่อฝนหนักช่วงสั้น"
+      ],
+      "demo_hydraulics": {
+        "is_demo_parameter": true,
+        "area_sqkm": 9.8,
+        "composite_cn_amc2": 90,
+        "composite_c": 0.72,
+        "channel_capacity_qcap_cms": 15.2,
+        "pump_capacity_cms": 3.0,
+        "ponding_area_m2": 450000,
+        "base_detention_m3": 14000
+      }
+    }
+  ],
+  "rainfall_tiers": [
+    {
+      "tier": 1,
+      "id": "light_rain",
+      "name_th": "ฝนเล็กน้อย (Light Rain)",
+      "standard_source": "เกณฑ์ปริมาณน้ำฝนรายวัน กรมอุตุนิยมวิทยา (TMD)",
+      "rain_24h_min_mm": 0.1,
+      "rain_24h_max_mm": 10.0,
+      "representative_rain_mm": 6.0,
+      "color": "#22c55e",
+      "load_ratio_range": "< 0.25",
+      "drainage_status_th": "ปกติ (ระบายคล่อง)",
+      "runoff_behavior_th": "น้ำฝนส่วนใหญ่ถูกกักเก็บเบื้องต้น (P <= Ia) แม้ดินเหนียว HSG D จะซึมช้า",
+      "estimated_drain_time_hr": "< 0.5 ชม.",
+      "demo_estimated_depth_cm": "0 ซม.",
+      "sao_action_th": "ติดตามพยากรณ์อากาศและตารางน้ำขึ้น–น้ำลงตามปกติ"
+    },
+    {
+      "tier": 2,
+      "id": "moderate_rain",
+      "name_th": "ฝนปานกลาง (Moderate Rain)",
+      "standard_source": "เกณฑ์ปริมาณน้ำฝนรายวัน กรมอุตุนิยมวิทยา (TMD)",
+      "rain_24h_min_mm": 10.1,
+      "rain_24h_max_mm": 35.0,
+      "representative_rain_mm": 25.0,
+      "color": "#84cc16",
+      "load_ratio_range": "0.25 - 0.60",
+      "drainage_status_th": "ปกติ (ท่อและเครื่องสูบรับได้)",
+      "runoff_behavior_th": "ซอยอุดมทรัพย์และพื้นที่ทึบน้ำสูงเริ่มมีน้ำไหลลงรางระบาย คลองหนองงูเห่าและคลองควายยังรองรับได้",
+      "estimated_drain_time_hr": "1 - 3 ชม.",
+      "demo_estimated_depth_cm": "0 - 8 ซม. (แอ่งผิวถนน)",
+      "sao_action_th": "ตรวจตะแกรงดักขยะปากท่อในซอยเสี่ยงและพร่องน้ำในคลองเตรียมไว้"
+    },
+    {
+      "tier": 3,
+      "id": "heavy_rain",
+      "name_th": "ฝนหนัก (Heavy Rain)",
+      "standard_source": "เกณฑ์ปริมาณน้ำฝนรายวัน กรมอุตุนิยมวิทยา (TMD)",
+      "rain_24h_min_mm": 35.1,
+      "rain_24h_max_mm": 90.0,
+      "representative_rain_mm": 65.0,
+      "color": "#eab308",
+      "load_ratio_range": "0.60 - 1.05",
+      "drainage_status_th": "เฝ้าระวัง (ท่อซอยเริ่มเต็ม/จุดต่ำมีน้ำขังรอระบาย)",
+      "runoff_behavior_th": "ดินเหนียว HSG D อิ่มตัวเร็ว น้ำท่าหลากลงท่อซอยอุดมทรัพย์–นายกสุขชาติ–ศรัทธาธรรม หากคลองจระเข้ใหญ่หนุนสูงจะระบายช้า",
+      "estimated_drain_time_hr": "3 - 8 ชม.",
+      "demo_estimated_depth_cm": "15 - 30 ซม. (ซอยลุ่มต่ำ/คอขวด)",
+      "sao_action_th": "ระดับ 1 เฝ้าระวัง: เดินเครื่องสูบน้ำ Polder ประสานโครงการชลหารพิจิตรและสถานีสูบน้ำสุวรรณภูมิ"
+    },
+    {
+      "tier": 4,
+      "id": "very_heavy_rain_alert",
+      "name_th": "ฝนหนักมาก / เกณฑ์เฝ้าระวัง ศภช. (Very Heavy Rain)",
+      "standard_source": "เกณฑ์ TMD (>=90.1 มม.) + เกณฑ์เฝ้าระวังน้ำท่วมฉับพลัน ศภช. (>=90 มม.)",
+      "rain_24h_min_mm": 90.1,
+      "rain_24h_max_mm": 150.0,
+      "representative_rain_mm": 120.0,
+      "color": "#f97316",
+      "load_ratio_range": "1.05 - 1.55",
+      "drainage_status_th": "แจ้งเตือน / ท่อล้นบ่อพักและคลองสายย่อยล้นตลิ่ง",
+      "runoff_behavior_th": "ท่อระบายซอยเข้าสู่ภาวะ Surcharge เต็มระบบ คลองหนองงูเห่า คลองควาย และคลองบางน้ำจืดเริ่มล้นตลิ่งเข้าพื้นที่ต่ำ (<1.5 ม.รทก.)",
+      "estimated_drain_time_hr": "8 - 24 ชม.",
+      "demo_estimated_depth_cm": "30 - 60 ซม. (ชุมชนลุ่มต่ำ ม.1–ม.3)",
+      "sao_action_th": "ระดับ 2 แจ้งเตือน: เปิดศูนย์บัญชาการเหตุการณ์ อบต.หนองปรือ เตือนซอยอุดมทรัพย์–คลองควาย–นายกสุขชาติ ยกของขึ้นที่สูง และระดมสูบ"
+    },
+    {
+      "tier": 5,
+      "id": "critical_extreme_storm",
+      "name_th": "ฝนวิกฤต / พายุรุนแรงร่วมน้ำทะเลหนุน (Extreme Storm)",
+      "standard_source": "เกณฑ์วิกฤต ศภช./ปภ. (>150 มม./24 ชม.) และเทียบเท่าพายุฝนรอบปี 10–100 ปี กทม.–สมุทรปราการ",
+      "rain_24h_min_mm": 150.1,
+      "rain_24h_max_mm": null,
+      "representative_rain_mm": 195.0,
+      "color": "#ef4444",
+      "load_ratio_range": "> 1.55",
+      "drainage_status_th": "วิกฤต (ล้นตลิ่งพื้นที่ปิดล้อม + Tide-Locked)",
+      "runoff_behavior_th": "น้ำล้นคลองสายหลักและสายรองท่วมพื้นที่ลุ่มต่ำ (<2.0 ม.รทก.) หากเกิดพร้อมน้ำทะเลหนุนสูงอ่าวไทย (3.5–3.7 ม.รทก.) ต้องปิดประตูระบายน้ำและพึ่งพากำลังสูบทั้งหมด",
+      "estimated_drain_time_hr": "24 - 72+ ชม.",
+      "demo_estimated_depth_cm": "60 - 120+ ซม. (จุดลุ่มต่ำสุด)",
+      "sao_action_th": "ระดับ 3 วิกฤต: อพยพกลุ่มเปราะบางสู่จุดสูง (>3.3 ม.รทก.) ประสาน ปภ. ส่ง CBS และขอสนับสนุนเครื่องสูบน้ำระยะไกลจาก ชป./ปภ."
+    }
+  ],
+  "drainage_balance_equations": {
+    "description": "สมการสมดุลน้ำท่วม–การระบายน้ำสำหรับคำนวณบนเว็บ GIS (Chow et al. 1988; Rossman/SWMM; USDA TR-55)",
+    "load_ratio": "L_R = Q_peak_in / Q_cap_effective",
+    "effective_capacity_cms": "Q_cap_effective = (1 - blockage_ratio) * Q_manning_effective + Q_pump_active",
+    "overflow_volume_m3": "V_overflow = Math.max(0, V_runoff_m3 - (Q_cap_effective * storm_duration_sec) - V_detention_m3)",
+    "average_flood_depth_m": "h_flood = V_overflow / ponding_area_m2",
+    "drain_time_hours": "T_drain_hr = V_overflow / (3600 * Q_drain_net_cms)"
+  },
+  "references": [
+    {
+      "id": "tmd",
+      "title": "เกณฑ์ปริมาณน้ำฝนรายวัน 24 ชม. & ภูมิอากาศปกติ กรุงเทพฯ–สมุทรปราการ",
+      "organization": "กรมอุตุนิยมวิทยา (TMD)",
+      "url": "https://www.tmd.go.th"
+    },
+    {
+      "id": "thaiwater",
+      "title": "เกณฑ์เฝ้าระวังและวิกฤตน้ำท่วม (90 และ >150 มม./24 ชม.)",
+      "organization": "ศภช. / สสน.",
+      "url": "https://www.thaiwater.net"
+    },
+    {
+      "id": "rid_chonlahan",
+      "title": "ข้อมูลโครงการส่งน้ำและบำรุงรักษาชลหารพิจิตร สถานีสูบน้ำสุวรรณภูมิ (100 ลบ.ม./วินาที) และชลหารพิจิตร 3 (60 ลบ.ม./วินาที)",
+      "organization": "กรมชลประทาน / สป.กษ.",
+      "url": "https://www.opsmoac.go.th"
+    },
+    {
+      "id": "nongprue2568",
+      "title": "แผนเผชิญเหตุอุทกภัย อบต.หนองปรือ ปี 2568",
+      "organization": "อบต.หนองปรือ",
+      "url": "https://www.nongpruesao.go.th/upload/20250909111300.pdf"
+    }
+  ]
+}
