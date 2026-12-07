@@ -6,7 +6,7 @@
 
 import { loadJson } from './models/dataLoader.js?v=20261207np';
 import { computeScsCnRunoff } from './models/hydrology.js?v=20261207np';
-import { mountTheory3dStage } from './ui/theory3dStage.js?v=20261207np';
+import { mountTheory3dStage } from './ui/theory3dStage.js?v=20261207np3d';
 
 const FALLBACK_AHP_FACTORS = [
   { name_th: 'ระยะห่างจากลำน้ำ/คลอง', weight: 0.2541 },
